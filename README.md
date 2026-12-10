@@ -87,7 +87,7 @@ G37, G38, G41-G51) and the optional MUMPS.jl (G94); checks whose requirement is 
 ## Reproducing the paper
 
 `scripts/paper/REPRODUCE.md` gives the command for every table and figure of the main text of the paper. The stored
-results of the paper's runs are in the data archive `PoroWave-1.0-paper-results.tar.gz` of the release (extract it
+results of the paper's runs are in the data archive `PoroWave-1.0-paper-results.tar.gz` of the release, archived at [doi.org/10.5281/zenodo.25033108](https://doi.org/10.5281/zenodo.25033108) (extract it
 into `results/paper/`). The inclined SV, body-wave, partially permeable liner and u-p studies of the Supplementary
 Material, and checks G57, G58, G59 and G61, are given as stored results only; their drivers are not part of the
 release. The El Centro record is not redistributed: `examples/04_earthquake/get_record.jl` downloads it and checks its

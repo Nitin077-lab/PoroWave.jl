@@ -11,8 +11,8 @@ command given is reconstructed from the script options and the name of the store
 
 ## 1. Stored results
 
-The results of the paper are in the data archive `PoroWave-1.0-paper-results.tar.gz` (attached to the release and
-archived on Zenodo). Extract it so that its folders lie in `results/paper/`:
+The results of the paper are in the data archive `PoroWave-1.0-paper-results.tar.gz` (archived at https://doi.org/10.5281/zenodo.25033108 and
+attached to the release). Extract it so that its folders lie in `results/paper/`:
 
 ```bash
 mkdir -p results/paper
