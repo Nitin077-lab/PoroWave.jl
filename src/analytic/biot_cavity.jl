@@ -1,7 +1,8 @@
 """
-Independent modal primitives for the full-space Biot cavity reference (G52 work).
-No PoroWave assembly/material/mode helper is imported. Modal primitives and
-the dynamic annulus/interface system are under qualification; G52 is not closed.
+Modal primitives of the full-space Biot cavity series, the reference of the lined-cavity comparisons (check G58,
+stored results). No PoroWave assembly, material or mode routine is used. Precision: the dispersion relation is solved
+in BigFloat arithmetic (256 bits by default, at least 128); the wall traces (Bessel and Hankel functions), the
+integration across the liner annulus and the interface system use double-precision complex arithmetic (ComplexF64).
 Convention exp(-i*omega*t), relative displacement w=n*(W-u), pressure positive
 in compression, total stress=lambda*div(u)*I+2G*epsilon-alpha*p*I.
 """

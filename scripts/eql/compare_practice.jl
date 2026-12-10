@@ -21,16 +21,16 @@
 include(joinpath(@__DIR__, "common.jl"))
 include(joinpath(@__DIR__, "levels.jl"))
 const NFFT = 4096; const MW = 6.9
-# Revision R1 (Dec 2026): EQL_RG overrides the effective-strain ratio (default strain_ratio(MW)); tag _rg<value>
+# EQL_RG overrides the effective-strain ratio (default strain_ratio(MW)); tag _rg<value>
 const RG = haskey(ENV, "EQL_RG") ? parse(Float64, ENV["EQL_RG"]) : P.strain_ratio(MW)
-# EQL_TOL (revision R1; default 0.02): convergence tolerance of the 2-D update (largest relative change of G and xi); tag _tol
+# EQL_TOL (default 0.02): convergence tolerance of the 2-D update (largest relative change of G and xi); tag _tol
 const EQLTOL = parse(Float64, get(ENV, "EQL_TOL", "0.02"))
-# Revision R1: CMP_NOLOCAL=1 -> FULL Biot (same kD, hydraulics) with the strain-compatible properties of the coupled
+# CMP_NOLOCAL=1 -> FULL Biot (same kD, hydraulics) with the strain-compatible properties of the coupled
 # 1-D column held fixed in the 2-D model (no 2-D update); separates coupling from local softening. Tag _nolocal
 const NOLOCAL = get(ENV, "CMP_NOLOCAL", "0") == "1"
-# Revision R1: EQL_GAMMA = mohr (default) | xy | octahedral: 2-D strain measure of the update (tags _gxy, _goct)
+# EQL_GAMMA = mohr (default) | xy | octahedral: 2-D strain measure of the update (tags _gxy, _goct)
 const GAMMA = Symbol(get(ENV, "EQL_GAMMA", "mohr"))
-# Revision R1: EQL_GMAX = <m> (default none): stress-dependent small-strain modulus above the tunnel axis,
+# EQL_GMAX = <m> (default none): stress-dependent small-strain modulus above the tunnel axis,
 # Gmax(z) = G0 (max(z, 0.5 m) / H0)^m for z < H0 and G0 below (G0 = 60 MPa at and below the axis); tag _gmax<m>
 const GMAXM = haskey(ENV, "EQL_GMAX") ? parse(Float64, ENV["EQL_GMAX"]) : 0.0
 # EQL_GMAX_REF = reference depth [m] where Gmax = G0 (default H0, the tunnel axis); EQL_GMAX_BELOW = constant (default:
@@ -49,10 +49,10 @@ const ZONE = let p = split(ZONE_SPEC, ":")
     (b0=parse(Float64, p[2]), bt=parse(Float64, p[3]))
 end
 const ZTAG = ZONE == (b0=2.0, bt=2.0) ? "" : "_ramp_" * join([replace(string(x), r"\.0$" => "") for x in (ZONE.b0, ZONE.bt)], "_")
-# CMP_SURF = <z0>:<zt> (revision R1; default 0:0 = none): surface zone of the update, weight 0 above depth z0 [m], cosine
+# CMP_SURF = <z0>:<zt> (default 0:0 = none): surface zone of the update, weight 0 above depth z0 [m], cosine
 # ramp to 1 at z0 + zt (the near-surface soil keeps the strain-compatible properties of the free-field column); tag _surf_
 const SURF = let p = parse.(Float64, split(get(ENV, "CMP_SURF", "0:0"), ":")); (z0=p[1], zt=p[2]) end
-# CMP_RADIAL = <r0>:<rt> (revision R1; default none): full update within r0 [m] of the centre of the opening, cosine
+# CMP_RADIAL = <r0>:<rt> (default none): full update within r0 [m] of the centre of the opening, cosine
 # ramp to 0 at r0 + rt [m]; tag _rad_
 const RADZ = let v = get(ENV, "CMP_RADIAL", ""); isempty(v) ? (r0=Inf, rt=0.0) : (p = parse.(Float64, split(v, ":")); (r0=p[1], rt=p[2])) end
 const RTAGZ = isfinite(RADZ.r0) ? "_rad_" * join([replace(replace(string(x), r"\.0$" => ""), "." => "p") for x in (RADZ.r0, RADZ.rt)], "_") : ""
@@ -64,11 +64,11 @@ const RTAG = RELAX == 1 ? "" : "_relax_" * replace(get(ENV, "EQL_RELAX", "1"), "
 const MAXIT = parse(Int, get(ENV, "EQL_MAXIT", "20"))
 const DTAG = (EQLTOL == 0.02 ? "" : "_tol" * replace(string(EQLTOL), "." => "p")) * get(ENV, "EQL_DIAG", "") * (NOLOCAL ? "_nolocal" : "") * (haskey(ENV, "EQL_RG") ? "_rg" * replace(ENV["EQL_RG"], "." => "p") : "") *
              (GAMMA === :xy ? "_gxy" : GAMMA === :octahedral ? "_goct" : "") * (GMAXM > 0 ? "_gmax" * replace(string(GMAXM), "." => "p") * (haskey(ENV, "EQL_GMAX_REF") ? "_gref" * replace(ENV["EQL_GMAX_REF"], "." => "p") : "") * (get(ENV, "EQL_GMAX_BELOW", "constant") == "power" ? "_gfull" : "") : "")
-# Plan Phase 2 (11 Nov 2026): EQL_AVERAGE = element (default) | patch; EQL_ANDERSON = depth (default 0 = off);
+# EQL_AVERAGE = element (default) | patch; EQL_ANDERSON = depth (default 0 = off);
 # EQL_MEASURE = max (default) | weighted. Non-default values add _avg_patch, _and<m>, _wrms to the output name.
 const AVG = Symbol(get(ENV, "EQL_AVERAGE", "element")); const AVGL = parse(Float64, get(ENV, "EQL_AVG_LENGTH", "0")); const AND = parse(Int, get(ENV, "EQL_ANDERSON", "0"))
 const MEAS = Symbol(get(ENV, "EQL_MEASURE", "max"))
-# Plan Phase 2b (11 Nov 2026): EQL_VARIABLE = props (default) | strain (log-strain iteration); EQL_CONT = comma list of
+# EQL_VARIABLE = props (default) | strain (log-strain iteration); EQL_CONT = comma list of
 # intermediate PGAs [g] (e.g. 0.2,0.3): the strongest target starts from the converged state of the previous target and
 # passes through these levels (load continuation). Tags _var_strain, _cont_<list>.
 const VAR = Symbol(get(ENV, "EQL_VARIABLE", "props"))
@@ -84,7 +84,7 @@ pga_proc = maximum(abs, processed_record(rec.acc, rec.dt; N=NFFT))
 scaled(target_g) = P.RecordSpectrum(spec0.dt, spec0.N, spec0.nt, spec0.f, spec0.X .* (target_g * 9.80665 / pga_proc))
 curve_at0(m, z) = DarendeliCurves(; sigma_m=max(P.geostatic_mean_stress(m, z), SIGMA_FLOOR))   # SIGMA_FLOOR = 0 by default (common.jl)
 curve_at(m, z) = GMAXM == 0 ? curve_at0(m, z) : P.GmaxScaled(curve_at0(m, z), gmaxf(z))
-# CMP_PGA (default "0.1,0.4"): target PGAs of the run, e.g. "0.1" (review, Nov 2026); non-default lists tag the name
+# CMP_PGA (default "0.1,0.4"): target PGAs of the run, e.g. "0.1"; non-default lists tag the name
 const PGAS = parse.(Float64, split(get(ENV, "CMP_PGA", "0.1,0.4"), ","))
 const GTAG = PGAS == [0.1, 0.4] ? "" : "_pga" * join(replace.(string.(PGAS), "." => "p"), "_")
 pressure_free_sand(kD) = (s = eql_sand(kD=kD); Biot(s.G, s.nu, s.n, s.rho_s, s.rho_f, s.alpha, Inf, kD, s.g, s.tau, s.inertia))
@@ -96,7 +96,7 @@ pressure_free_sand(kD) = (s = eql_sand(kD=kD); Biot(s.G, s.nu, s.n, s.rho_s, s.r
     (vcat(PoroWave.fd_observe(md, x, inc; strains), x[dofs]), PoroWave.FD_FALLBACKS[] - fb)
 end
 "Sweep returning [fd_observe (strains) ; raw x at dofs] per frequency (extra columns after the observation layout);
-the solver fallbacks of the workers are added to FD_FALLBACKS (revision R1: before, those of the workers were lost)."
+the solver fallbacks of the workers are added to FD_FALLBACKS, so the reported count includes all workers."
 function sweep(md, freqs, incfun, dofs; strains)
     mbe = P.FD_MAX_BACKWARD_ERROR[]
     res = nprocs() == 1 ? [_cmp_row(md, incfun, f, dofs, strains, mbe) for f in freqs] :
@@ -209,7 +209,7 @@ for target in PGAS
         c = column_of(soil, yl, sp)
         ex = extra_dofs(md)
         w = P.eql_zone_weights(md; b0=ZONE.b0, bt=ZONE.bt, z0=SURF.z0, zt=SURF.zt, r0=RADZ.r0, rt=RADZ.rt)
-        # EQL_TRACE=1 (revision R1): record the peak forces of every iteration of the 2-D update
+        # EQL_TRACE=1: record the peak forces of every iteration of the 2-D update
         trace = Any[]
         trsp = Ref(sp)         # spectrum of the current stage (continuation stages trace with their own amplitude)
         tr(m, fc, incfun; strains, verbose) = begin
@@ -272,7 +272,7 @@ for target in PGAS
             d["full"]["diag_GG_final"] = r.GG
             d["full"]["diag_GG_hist"] = [h.GG for h in r.history[max(1, end - 2):end]]
             d["full"]["diag_dG_hist"] = [h.max_dG for h in r.history]
-            if get(ENV, "EQL_DIAG_ALL", "0") == "1"    # revision R1: every iteration's G/G0 and peak strain per element
+            if get(ENV, "EQL_DIAG_ALL", "0") == "1"    # every iteration's G/G0 and peak strain per element
                 d["full"]["diag_GG_all"] = [h.GG for h in r.history]
                 d["full"]["diag_xi_all"] = [h.xi for h in r.history]          # damping used in each solve (frozen replays)
                 d["full"]["diag_gamma_all"] = [h.gamma_max for h in r.history]
@@ -280,7 +280,7 @@ for target in PGAS
                 d["full"]["diag_weight"] = w
             end
         end
-        # EQL_JACOBIAN = k (revision R1): Arnoldi estimate (k solves) of the dominant eigenvalues of the Jacobian of the
+        # EQL_JACOBIAN = k: Arnoldi estimate (k solves) of the dominant eigenvalues of the Jacobian of the
         # update in log effective strain at the last state; |lambda| > 1 means the plain iteration cannot converge there
         JACK = parse(Int, get(ENV, "EQL_JACOBIAN", "0"))
         if JACK > 0
@@ -331,7 +331,7 @@ for target in PGAS
                     d["full"]["jacobian"]["fixed_point_residual_max"],
                     join([@sprintf("(%.2f,%.2f)", cen[j][1], cen[j][2]) for j in 1:min(5, length(top))], " "), time() - tj); flush(stdout)
         end
-        # revision R1: row (column), unweighted target (requested by the strain of the last solve) and assigned properties,
+        # row (column), unweighted target (requested by the strain of the last solve) and assigned properties,
         # and their differences by weight class, area-weighted (acceptance of a restricted update zone)
         ar = [P.corner_area(md.mesh, e) for e in md.soil_int]
         if !isempty(DTAG)
@@ -366,4 +366,4 @@ for target in PGAS
 end
 out["seconds"] = time() - t00; out["peak_rss_gib"] = peak_rss_gib(); out["worker_peak_rss_gib"] = worker_peaks()
 PRTAG = haskey(ENV, "EQL_PML_RATIO") ? "_pr" * replace(ENV["EQL_PML_RATIO"], "." => "p") : ""
-save("C_" * join(args, "_") * "_L$(LEVEL)" * ZTAG * STAG * (parse(Int, get(ENV, "EQL_JACOBIAN", "0")) > 0 ? "_jac" : "") * BTAG * RTAG * PTAG * DTAG * GTAG * PRTAG * review_tag(), out)
+save("C_" * join(args, "_") * "_L$(LEVEL)" * ZTAG * STAG * (parse(Int, get(ENV, "EQL_JACOBIAN", "0")) > 0 ? "_jac" : "") * BTAG * RTAG * PTAG * DTAG * GTAG * PRTAG * variant_tag(), out)

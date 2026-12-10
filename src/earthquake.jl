@@ -77,8 +77,7 @@ the slip topology (`meshkw` slip = true); its spring matrix (`interface_spring_p
 """
 function fd_model(; soil::Biot, liner=nothing, meshkw, hydraulics=Dict(:wall => :sealed, :surface => :sealed),
                   surface_x=Float64[], points=Tuple{Float64,Float64}[], pmlmat::Biot=soil, interface_stiffness=nothing)
-    # the mesh takes the hydraulic conditions of the solve (refinement next to drained boundaries); before revision R1
-    # the mesh used those of `meshkw` (sealed by default), so a drained wall was solved on the sealed-wall mesh
+    # the mesh takes the hydraulic conditions of the solve (refinement next to free-draining boundaries)
     mhyd = Dict{Symbol,Symbol}(k => v for (k, v) in hydraulics if v in (:sealed, :drained))
     mesh = opening_mesh(; meshkw..., hydraulics=mhyd)
     hyd = Dict(k => v for (k, v) in hydraulics if haskey(mesh.sets, k) && !isempty(mesh.sets[k]))
@@ -142,11 +141,11 @@ function mesh_ylines(md::FDModel)
 end
 
 """Multiaxial ratio of the PML of every earthquake-path model built by fd_model (layered or homogeneous; default
-0.02; 0 gives the classical PML). With the classical layer, refining only the layer of a soft-over-stiff layered model
-changed the lining moment by up to 3 % in a 16 m box and the equivalent-linear update with local properties did not
-converge; with p = 0.02, 0.05 or 0.1 the moment is the same to 4-5 digits for 32-64 layers, the local update converges
-monotonically in every box, and the bias against the classical 48 m box grows with p (1 Hz: about 0.1 % at 0.02,
-0.2 % at 0.05, 0.3 % at 0.1); 0.02 is the smallest ratio tested (revision R1, Dec 2026; gate G100). The other paths
+0.02; 0 gives the classical PML). In the soft-over-stiff layered models tested (check G100), refining only the
+classical layer changed the lining moment by up to 3 % in a 16 m box, and the equivalent-linear update with local
+properties did not converge; with p = 0.02, 0.05 or 0.1 the moment was the same to 4-5 digits for 32-64 layers, the
+local update converged monotonically in each tested box, and the bias against the classical 48 m box grew with p
+(1 Hz: about 0.1 % at 0.02, 0.2 % at 0.05, 0.3 % at 0.1); 0.02 is the smallest ratio tested. The other paths
 (Rayleigh, body-wave, problem files) keep the classical layer."""
 const FD_PML_RATIO = Ref(0.02)
 
@@ -429,8 +428,7 @@ end
 Row (column) material of every interior soil element, its underlying Biot skeleton material, and the row modulus
 ratio and damping relative to that skeleton. Rows that are `Biot` materials keep their own properties; `EQBiot` rows
 use the small-strain material they were built on (`m.base`), so layered columns keep every row's material. For a
-homogeneous column (all rows built on `col.base`) the result is identical to using `col.base` for every element (revision R1; before, every element was rebuilt
-from `col.base`, which replaced the material of a layered row inside the updated region).
+homogeneous column (all rows built on `col.base`) the result is identical to using `col.base` for every element.
 """
 function eql_rows(md::FDModel, col::BiotColumn)
     base = col.base
@@ -473,13 +471,14 @@ buffer next to the DRM boundary), weight 1 is the plain update (default: all 1, 
 `relax` (in (0, 1], default 1): under-relaxation of the property update, G and xi <- old + relax (new - old), where
 new is the strain-compatible (and weighted) value; relax = 1 is the plain update. The convergence test always
 compares the strain-compatible values with the current ones, so it does not depend on `relax`. Under strong shaking
-(G/Gmax of order 0.1) the plain update can oscillate; relax = 0.5 was used then (PROTOCOL addendum 10).
-`variable` (plan Phase 2b): `:props` (default) iterates on (G/Gmax, xi); `:strain` iterates on s = log(gamma_eff) per
+(G/Gmax of order 0.1) the plain update may oscillate, and relax = 0.5 is then an option. The 0.4 g analyses of the
+paper converged with the plain update; relax = 0.5 was evaluated there as a separate check.
+`variable`: `:props` (default) iterates on (G/Gmax, xi); `:strain` iterates on s = log(gamma_eff) per
 element, with G/Gmax and xi always read from the curves at the same strain (then weighted), so the two cannot drift
 apart under acceleration. The first iteration is the plain update; relaxation and Anderson acceleration act on s.
 The convergence test is unchanged (strain-compatible G and xi against the current ones), except that with
 `variable = :strain` the strain-compatible values are read at the clamped effective strain clamp(gamma_eff,
-GAMMA_FLOOR, 1) that the update uses (revision R1, Dec 2026), so that a run at a fixed point on a clamp is reported
+GAMMA_FLOOR, 1) that the update uses, so that a run at a fixed point on a clamp is reported
 converged; `:props` is unchanged.
 """
 function eql_tunnel(md::FDModel, col::BiotColumn, curves_of, spec::RecordSpectrum, fc; input=:acceleration,
@@ -583,7 +582,7 @@ function eql_tunnel(md::FDModel, col::BiotColumn, curves_of, spec::RecordSpectru
 end
 
 # ---------------------------------------------------------------------------------------------------------------
-# Extent of the updated region (revision R1, Dec 2026): zone weights, run summary and convergence verdict.
+# Extent of the updated region: zone weights, run summary and convergence verdict.
 
 """
     eql_zone_weights(md; b0, bt, z0=0, zt=0) -> Vector{Float64}
@@ -607,11 +606,11 @@ function eql_zone_weights(md::FDModel; b0::Real, bt::Real, z0::Real=0.0, zt::Rea
     ramp(s, a, t) = s <= a ? 0.0 : (t == 0 || s >= a + t) ? 1.0 : 0.5 - 0.5cos(pi * (s - a) / t)
     [begin
         w = ramp(drm_distance(md, e), b0, bt)
-        # surface zone (revision R1): the soil within depth z0 of the ground surface (element centroid) keeps the
+        # surface zone: the soil within depth z0 of the ground surface (element centroid) keeps the
         # strain-compatible properties of the free-field column, with a cosine ramp to the full update at z0 + zt
         c = centroid(md.mesh, e)
         z0 + zt > 0 && (w *= ramp(-c[2], z0, zt))
-        # radial zone (revision R1): full update within r0 of the centre of the opening, cosine ramp to 0 at r0 + rt,
+        # radial zone: full update within r0 of the centre of the opening, cosine ramp to 0 at r0 + rt,
         # the column properties beyond
         isfinite(r0) && (w *= 1 - ramp(hypot(c[1] - xc, c[2] - yc), r0, rt))
         w
@@ -650,9 +649,8 @@ end
 Relative changes of the eql_summary quantities for runs with an increasing updated region (larger box or smaller
 boundary zone), in that order: successive (`changes`) and every run against the largest (`cumulative`). `converged`
 is true only when every run converged (summaries carry `converged`) and every cumulative change is below tol, so a
-drift spread over several steps is not hidden (revision R1; before, only the last two runs were compared).
-Practical check of reviewer request R1-3: enlarge the fully updated region until the peak moment and the properties
-near the crown change by less than the tolerance.
+drift spread over several steps is not hidden. Practical use: enlarge the fully updated region until the peak moment
+and the properties near the crown change by less than the tolerance (the paper uses tol = 0.01).
 """
 function eql_region_convergence(summaries; tol::Real=0.05, keys=(:M, :N, :GG_min_near, :GG_crown))
     length(summaries) >= 2 || throw(ArgumentError("At least two runs are needed"))
@@ -680,7 +678,7 @@ end
 
 Row-normalised sparse operator over the interior soil elements `md.soil_int`: (S g)[i] is the area-weighted mean of
 g over element i and the interior soil elements that share at least one node with it (its patch). Used to average
-the effective shear strain before the property update (plan Phase 2), which removes element-to-element alternation;
+the effective shear strain before the property update, which removes element-to-element alternation;
 the patch shrinks with the mesh, so the averaged strain tends to the element strain under refinement.
 """
 function patch_average_operator(md::FDModel)
@@ -796,7 +794,7 @@ weight of nonlocal continua; r_ij: distance of the element centroids, A_j: eleme
 opening and the DRM boundary the weights are renormalised over the soil elements that exist. Unlike the patch
 average, the averaging region does not shrink with the mesh, so the strain that enters the property update, and with
 it the converged equivalent-linear state, is intended not to depend on the element size once the elements are smaller
-than l. (Revision R1: this does not stabilize the update on refined meshes near the free surface; see eql_tunnel.)
+than l. In the layered models tested, this averaging did not stabilize the update on refined meshes near the free surface.
 """
 function length_average_operator(md::FDModel, l::Real)
     elems = md.soil_int; n = length(elems)
@@ -876,9 +874,10 @@ function relaxed_update(old::AbstractVector, new::AbstractVector, relax::Real)
 end
 
 # ---------------------------------------------------------------------------------------------------------------
-# Newton-Krylov solution of the equivalent-linear fixed point and continuation in the input amplitude (revision R1,
-# Dec 2026). The plain update s <- F(s) of the log effective strain cannot converge where the Jacobian of F has real
-# eigenvalues above one (refined meshes); the fixed point R(s) = s - F(s) = 0 is then solved directly.
+# Newton-Krylov solution of the equivalent-linear fixed point and continuation in the input amplitude (optional; not
+# used for the analyses of the paper, whose plain update converged). The plain update s <- F(s) of the log effective
+# strain cannot converge where the Jacobian of F has real eigenvalues above one; the fixed point R(s) = s - F(s) = 0
+# is then solved directly.
 
 "Vector part of a strain-map value: the value itself, or its field `s` (eql_strain_map returns a NamedTuple)."
 _map_vector(y::NamedTuple) = Float64.(collect(y.s))

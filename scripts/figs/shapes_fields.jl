@@ -1,8 +1,8 @@
-# Field output of the shapes demonstration (paper figures 2 and 7): horseshoe (hs_sv) or circle (ci_sv) of equal area,
+# Field output of the shapes demonstration (Figures 2 and 8 of the paper): horseshoe (hs_sv) or circle (ci_sv) of equal area,
 # finest dynamic level rho = 1.6, vertical SV at 0.33 Hz, kD = 1e-5 m/s, impermeable lining and surface. The problem
 # file and Gmsh mesh are those of the stored campaign (copied, not regenerated); one harmonic solve, then export of the
 # mesh, the nodal pore pressure and the lining forces (default general-wall observer) along the lining.
-# Usage (src = shapes-branch tree, commit 3f5b663): POROWAVE_RESULTS=<out> julia shapes_fields.jl <meshdir> hs_sv|ci_sv
+# Usage (PW_SRC = root of the PoroWave source tree): POROWAVE_RESULTS=<out> julia --project=. shapes_fields.jl <meshdir> hs_sv|ci_sv
 include(joinpath(ENV["PW_SRC"], "test", "shapes_common.jl"))
 using Serialization
 const MDIR = ARGS[1]; const KEY = ARGS[2]; const RHO = 1.6

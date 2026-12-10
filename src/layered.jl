@@ -1,5 +1,4 @@
-# Free field of layered ground under an inclined plane wave (work package 4 of
-# planning/ROBUST_SOLVER_PLAN_20261113.md).
+# Free field of layered ground under an inclined plane wave.
 #
 # Ground: horizontal layers over a half-space, surface y = 0. Every layer is a saturated (Biot or equivalent-linear
 # Biot) or a single-phase (Elastic) material; a single-phase layer above a saturated one is ground above the water

@@ -179,7 +179,7 @@ for (g, f) in GATES
             if occursin("pending", msg)
                 "no stored values yet"
             elseif occursin("numerical regression failed", msg)
-                "differs beyond 1e-8 (expected on another computer; see $(g)_regression.json)"
+                "differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see $(g)_regression.json)"
             else
                 @warn "gate $g: comparison with the stored results failed" exception = e
                 ok = false

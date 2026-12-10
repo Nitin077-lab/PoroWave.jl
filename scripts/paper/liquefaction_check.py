@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Liquefaction triggering check of the sand of the comparison with standard practice (internal review, 13 Nov 2026).
+"""Liquefaction triggering check of the sand of the comparison with standard practice (Section 6.1).
 Free field of the standard analysis (total-stress SHAKE-type column, <RAW>/Bb_column_<pga>g_profile.csv and
 C_std_L0.json). Cyclic resistance: Andrus and Stokoe (2000), clean sand (Vs1* = 215 m/s), Mw = 7.5, scaled to Mw = 6.9
 with MSF = 10^2.24 / Mw^2.56 (Youd et al. 2001). Cyclic stress: (i) simplified procedure 0.65 amax sigma_v/sigma'_v rd
 with the computed surface PGA and rd = 1 - 0.00765 z; (ii) 0.65 tau_max / sigma'_v with tau_max = G_sec gamma_max of
-the column row. Water table at the surface; sand of Table 2 (G_max = 60 MPa, n = 0.38, rho_s = 2650 kg/m3).
+the column row. Water table at the surface; sand of Table 4 (G_max = 60 MPa, n = 0.38, rho_s = 2650 kg/m3).
 Run from the repository root (RAW as in closed_form_rows.py; default results/paper/eql_raw):
     python3 scripts/paper/liquefaction_check.py [RAW] > liquefaction_check_output.txt
 """

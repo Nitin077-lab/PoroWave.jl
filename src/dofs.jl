@@ -167,7 +167,7 @@ function transformation(dm::Union{DofMap,DofMap25}, c::Constraints; tol=1e-13)
 end
 
 "Gauss order (per direction) of the elements of the absorbing layers in `assemble` (default 3, the order of all other
-elements). The stretch s(d) varies strongly across these elements at low frequency; revision R1 study (Dec 2026)."
+elements). The stretch s(d) varies strongly across these elements at low frequency."
 const PML_NQ = Ref(3)
 
 """Assemble the raw dynamic matrix. mats: material per id; pml: stretch function or nothing.
@@ -262,7 +262,7 @@ function check_max_backward_error(limit)
     Float64(limit)
 end
 
-"Further refinement steps of solve_constrained while the backward error exceeds the acceptance limit (revision R1)."
+"Further refinement steps of solve_constrained while the backward error exceeds the acceptance limit."
 const EXTRA_REFINE = 8
 
 "Final-solution acceptance: finite values and finite componentwise backward error <= limit."

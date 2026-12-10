@@ -70,7 +70,7 @@
     "case_identity_contract": [
     ],
     "source": {
-        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "baseline_class": "new gate, first reference (December 2026)",
         "host": "reference computer",
         "run_id": "20261210T003521057_222291",
         "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003521057_222291",

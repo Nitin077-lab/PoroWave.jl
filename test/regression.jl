@@ -77,7 +77,7 @@ end
 """
 A contract whose numbers have not yet been frozen (`"values_status": "pending"`, entry values `null`) defines the
 record name, metric paths and tolerances only. It is never a regression pass: the comparison stops here with an
-explicit error until test/freeze_pending_references.jl has written the values (see ref/README.md, revision R1 gates).
+explicit error until test/freeze_pending_references.jl has written the values (see ref/README.md).
 """
 function require_frozen(ref)
     status = String(get(ref, :values_status, "frozen"))
@@ -191,7 +191,7 @@ function compare_gate_references(refs, record; io=stdout, record_producer_sha256
 end
 
 """
-Owner-approved host reference family (11 November 2026): with POROWAVE_REFERENCE_FAMILY=<name> the gates listed in
+Host reference family (11 November 2026): with POROWAVE_REFERENCE_FAMILY=<name> the gates listed in
 `ref/<name>/policy.json` are compared against `ref/<name>/<gate>.json` (SHA-bound in the policy) on the declared host;
 the Reference references are still compared and reported, non-blocking. Gates not listed keep their Reference reference.
 Returns `nothing` when no family is selected or the gate is not in it.

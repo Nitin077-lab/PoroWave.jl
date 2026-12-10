@@ -71,8 +71,8 @@ function PoroWave.backend_solve(F::DirectFactor,b)
 end
 PoroWave.release_backend(F::DirectFactor)=MUMPS.finalize!(F.handle)
 
-# Opt-in reuse of the symbolic analysis across solves with one reduced pattern (PoroWave.SolveCache; revision R1,
-# Dec 2026). The instance stays in the cache; only the numerical factorization (MUMPS JOB=2) is repeated.
+# Opt-in reuse of the symbolic analysis across solves with one reduced pattern (PoroWave.SolveCache).
+# The instance stays in the cache; only the numerical factorization (MUMPS JOB=2) is repeated.
 struct CachedFactor
     handle::MUMPS.Mumps
 end

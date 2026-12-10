@@ -1,4 +1,4 @@
-# Revision R1 (Dec 2026): diagnosis of the absorbing layers of the earthquake model, frequency by frequency.
+# Diagnosis of the absorbing layers of the earthquake model, frequency by frequency.
 # Standard undrained and drained tunnel models with the column properties held fixed (as compare_practice.jl std), for
 # the level, box and absorbing layers of the environment (CMP_LEVEL, CMP_BOX, CMP_PML). For every frequency of PD_FREQS:
 #   - the stretch coefficient of the absorbing layer (beta) and its largest modulus;

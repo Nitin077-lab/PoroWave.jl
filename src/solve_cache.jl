@@ -1,6 +1,6 @@
 # Reuse across repeated constrained solves with one constraint matrix T and a fixed sparsity pattern of A (frequency
 # sweeps of one model): the reduction T' A T as a fixed sparse map of the values of A, and, with MUMPS, the symbolic
-# analysis of the reduced matrix. Opt-in (revision R1, Dec 2026): `cache` of solve_constrained, FD_REUSE for fd_solve.
+# analysis of the reduced matrix. Opt-in: `cache` of solve_constrained, FD_REUSE for fd_solve.
 # The default path is unchanged. The reused path gives the same system up to the summation order of T' A T and the
 # pivot sequence of the first analysis; every solve passes the same backward-error acceptance as the default path.
 

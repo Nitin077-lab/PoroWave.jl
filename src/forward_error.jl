@@ -1,4 +1,4 @@
-# Forward-error estimate of the reduced linear solve (work package 12 of planning/ROBUST_SOLVER_PLAN_20261113.md).
+# Forward-error estimate of the reduced linear solve.
 #
 # `solve_constrained` accepts a solution on its componentwise backward error. That number says the computed solution
 # solves a nearby system; it does not say the solution is close to the exact one. In saturated ground of low

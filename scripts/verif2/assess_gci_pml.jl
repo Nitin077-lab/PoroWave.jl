@@ -79,7 +79,7 @@ for case in ("h2_kD1e-5", "h2_kD1e-3")
             end
             # consecutive changes
             qq["changes"] = [abs(f[i+1] - f[i]) / abs(f[end]) for i in 1:length(f)-1]
-            for (name, idx) in (("all6", 1:length(f)), ("finest5", 2:length(f)), ("finest4", max(1, length(f) - 3):length(f)), ("finest4_256", max(1, length(f) - 3):length(f)))
+            for (name, idx) in (("all$(length(f))", 1:length(f)), ("finest$(length(f) - 1)", 2:length(f)), ("finest4", max(1, length(f) - 3):length(f)), ("finest4_256", max(1, length(f) - 3):length(f)))
                 src = name == "finest4_256" ? f256 : f
                 ff = reverse(src[idx]); hh = reverse(sqrt.(nd[end] ./ nd[idx]))   # finest first
                 u = ls_uncertainty(hh, ff)

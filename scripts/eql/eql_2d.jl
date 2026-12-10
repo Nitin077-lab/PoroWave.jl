@@ -16,7 +16,7 @@ rec = elcentro()
 spec0 = P.record_spectrum(rec.acc, rec.dt; N=NFFT)
 pga_proc = maximum(abs, processed_record(rec.acc, rec.dt; N=NFFT))
 scaled(target_g) = P.RecordSpectrum(spec0.dt, spec0.N, spec0.nt, spec0.f, spec0.X .* (target_g * 9.80665 / pga_proc))
-sand = eql_sand(kD=parse(Float64, get(ENV, "EQL_SAND_KD", "1e-4")))   # default unchanged; revision R1 option
+sand = eql_sand(kD=parse(Float64, get(ENV, "EQL_SAND_KD", "1e-4")))   # default unchanged
 liner = reference_liner(sand)
 meshkw(level; R=R0, box=BOX) = level_kw(level; R, yrows=load_rows(level), box)
 curve_at(m, z) = DarendeliCurves(; sigma_m=P.geostatic_mean_stress(m, z))
@@ -113,9 +113,9 @@ out = Dict{String,Any}("step" => stepname, "zone" => ZONE, "Rgamma" => RG, "freq
                        "sand" => Dict("Gmax" => sand.G, "n" => sand.n, "kD" => sand.kD, "nu" => sand.nu))
 if stepname == "ff"
     # free-field box with the column DRM field: both backends give backward errors of 1.0-1.3e-9 at some
-    # frequencies; acceptance relaxed to 1e-8 for this step (protocol addendum 4)
-    P.FD_MAX_BACKWARD_ERROR[] = parse(Float64, get(ENV, "EQL_FF_LIMIT", "1e-8"))   # 1e-9 with EQL_RELATIVE=1 (Phase 1 rerun)
-    # revision R1: EQL_FF_LEVEL (default 0), EQL_FF_PGA (default 0.4), EQL_FF_QUICK=1: only check (i) at the converged
+    # frequencies; acceptance relaxed to 1e-8 for this step
+    P.FD_MAX_BACKWARD_ERROR[] = parse(Float64, get(ENV, "EQL_FF_LIMIT", "1e-8"))   # 1e-9 with EQL_RELATIVE=1
+    # EQL_FF_LEVEL (default 0), EQL_FF_PGA (default 0.4), EQL_FF_QUICK=1: only check (i) at the converged
     # column state (one 2-D solve with the column properties), with the top-row errors by |x|
     FFL = parse(Int, get(ENV, "EQL_FF_LEVEL", "0")); sp = scaled(parse(Float64, get(ENV, "EQL_FF_PGA", "0.4")))
     # same rows as the tunnel mesh of the level (B_rows.json), no opening

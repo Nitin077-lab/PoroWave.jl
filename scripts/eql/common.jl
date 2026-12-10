@@ -11,14 +11,14 @@ end
 @everywhere begin
     using PoroWave
     PoroWave.FD_BACKEND[] = Symbol(get(ENV, "EQL_BACKEND", "mumps"))
-    # EQL_RELATIVE=1: factorise with the relative unknowns w = W - U (plan Phase 1; gate G72)
+    # EQL_RELATIVE=1: factorise with the relative unknowns w = W - U (gate G72)
     PoroWave.FD_RELATIVE_UNKNOWNS[] = get(ENV, "EQL_RELATIVE", "0") == "1"
     PoroWave.FD_REFINE[] = parse(Int, get(ENV, "EQL_REFINE", "1"))   # refinement steps of fd_solve
-    # EQL_BULK=constant_K: strain-compatible skeleton keeps its small-strain drained bulk modulus (review, Nov 2026)
+    # EQL_BULK=constant_K: strain-compatible skeleton keeps its small-strain drained bulk modulus
     PoroWave.EQL_CONSTANT_BULK[] = get(ENV, "EQL_BULK", "nu") == "constant_K"
     # EQL_ASSEMBLY=planned: reuse one AssemblyPlan per model (bitwise identical matrices; default original)
     PoroWave.FD_ASSEMBLY[] = Symbol(get(ENV, "EQL_ASSEMBLY", "original"))
-    # EQL_REUSE=1: reuse the reduction map and the MUMPS analysis across frequencies (revision R1, Dec 2026; gate G94)
+    # EQL_REUSE=1: reuse the reduction map and the MUMPS analysis across frequencies (gate G94)
     PoroWave.FD_REUSE[] = get(ENV, "EQL_REUSE", "0") == "1"
     # EQL_PML_RATIO: multiaxial ratio of the PML (default the solver default, 0.02; 0 = classical PML)
     haskey(ENV, "EQL_PML_RATIO") && (PoroWave.FD_PML_RATIO[] = parse(Float64, ENV["EQL_PML_RATIO"]))
@@ -62,7 +62,7 @@ jsonable(x) = x
 function save(name, d)
     d isa AbstractDict && (d["fd_mumps_fallbacks"] = P.FD_FALLBACKS[]; d["pml_ratio"] = P.FD_PML_RATIO[])
     path = joinpath(OUT, name * ".json")
-    # revision R1: never replace an existing result silently (concurrent runs with the same configuration);
+    # Never replace an existing result silently (concurrent runs with the same configuration);
     # EQL_OVERWRITE=1 allows it; the temporary file is unique to the process
     ow = get(ENV, "EQL_OVERWRITE", "0") == "1"
     isfile(path) && !ow && error("result exists: $path (set EQL_OVERWRITE=1 to replace)")
@@ -96,8 +96,8 @@ rss_gib() = parse(Int, split(read("/proc/self/statm", String))[2]) * 4096 / 2^30
 peak_rss_gib() = (for l in eachline("/proc/self/status"); startswith(l, "VmHWM") && return parse(Int, split(l)[2]) / 2^20; end; NaN)
 
 const R0 = 2.0; const H0 = 4.0
-# CMP_LINER = reference (default: E_l = 100 E_d, t = 0.05 R, the liner of the paper) | concrete (review, Nov 2026:
-# E_l = 30 GPa, t = CMP_TL, default 0.3 m, flexibility ratio of order 1-10). Non-default liners tag the output names.
+# CMP_LINER = reference (default: E_l = 100 E_d, t = 0.05 R, the liner of the paper) | concrete
+# (E_l = 30 GPa, t = CMP_TL, default 0.3 m, flexibility ratio of order 1-10). Non-default liners tag the output names.
 const LINER_KIND = get(ENV, "CMP_LINER", "reference")
 LINER_KIND in ("reference", "concrete") || error("CMP_LINER must be reference or concrete")
 const TL = LINER_KIND == "concrete" ? parse(Float64, get(ENV, "CMP_TL", "0.3")) : 0.05R0
@@ -105,8 +105,8 @@ reference_liner(soil) = LINER_KIND == "concrete" ? Elastic(E=30e9, nu=0.2, rho=2
                         Elastic(E=100 * 2soil.G * (1 + soil.nu), nu=0.2, rho=2500.0)
 # EQL_SIGMA_FLOOR [kPa] (default 0 = none): lower bound of the geostatic mean effective stress used in the soil curves
 const SIGMA_FLOOR = 1e3 * parse(Float64, get(ENV, "EQL_SIGMA_FLOOR", "0"))
-"Output-name tag of the review options (empty for the configuration of the paper)."
-review_tag() = (LINER_KIND == "concrete" ? "_concrete_t" * replace(string(TL), "." => "p") : "") *
+"Output-name tag of the sensitivity options (empty for the configuration of the paper)."
+variant_tag() = (LINER_KIND == "concrete" ? "_concrete_t" * replace(string(TL), "." => "p") : "") *
                (SIGMA_FLOOR > 0 ? "_floor" * replace(string(SIGMA_FLOOR / 1e3), r"\.0$" => "") : "") *
                (get(ENV, "EQL_BULK", "nu") == "constant_K" ? "_constK" : "") *
                (get(ENV, "CMP_INTERFACE", "bonded") == "slip" ? "_slip" : "") *

@@ -1,4 +1,4 @@
-# Shapes S2b verdict: PoroWave static path (finest level) against the independent P2/Taylor-Hood code (finest mesh).
+# Shapes S2b verdict: PoroWave static path (finest level) against the independent P2 code (P2+bubble with discontinuous P1 pressure in the undrained limit; finest mesh).
 # Protocol addendum 4: PoroWave default observer (Barlow-point recovery `Nr`, `Mr`, recovered wall hoop `hoop_r`) against
 # the patch-recovered (SPR) quantities of the independent code (`N_spr`, `M_spr`, `hoop_spr`); the direct PoroWave
 # sections and the pointwise independent values are reported as diagnostics.

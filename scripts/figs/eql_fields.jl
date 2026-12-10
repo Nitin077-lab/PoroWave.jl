@@ -1,5 +1,6 @@
-# Field output for the comparison with standard practice (paper figures 2 and 6): El Centro NS scaled to 0.4 g,
-# level-0 rows mesh, shallow lined tunnel (H/R = 2), impermeable lining and surface.
+# Field output for Figures 2 and 6 of the paper: El Centro NS scaled to FIG_PGA (default 0.4 g in the default
+# 16 x 12 m box: Figure 2, meshes only; Figure 6 uses FIG_PGA=0.1 and CMP_BOX=32:16, a 64 x 16 m box), level-0 rows
+# mesh, shallow lined tunnel (H/R = 2), impermeable lining and surface.
 #   full : saturated Biot EQL with partial drainage (sand, kD = 1e-4 m/s), interior soil properties = the converged
 #          2-D EQL state stored in B_Gfield_L0_0.4g_ramp_2_2.csv (zone ramp:2:2), elsewhere the kD = 1e-4 column rows.
 #   full5: FULL case of the comparison with standard practice (compare_practice.jl full:1e-5:impermeable, zone ramp:2:2):
@@ -8,8 +9,9 @@
 #   std  : standard practice, undrained: total-stress EQL column (kD = 1e-8) held fixed in a Biot model with kD = 1e-7.
 # No new iteration: one frequency sweep (110 frequencies) of the stored converged state, returning the pressure at every
 # node of the window and the element strains. The peak N, M and wall p are recomputed and compared with the stored runs.
-# The figure runs used the earthquake-branch tree at e6724b1 (same solver source; literal hydraulic keys in place of IMPERMEABLE).
-# Usage (src = earthquake-branch tree): EQL_OUT=<dir with B_rows.json and the G field csv> julia eql_fields.jl full|full5|std
+# The stored figure data were computed with the same solver source (an earlier tree with literal hydraulic keys in
+# place of IMPERMEABLE).
+# Usage (PW_SRC = repository root): EQL_OUT=<dir with B_rows.json and the G field csv> julia eql_fields.jl full|full5|std
 include(joinpath(ENV["PW_SRC"], "scripts", "eql", "common.jl"))
 include(joinpath(ENV["PW_SRC"], "scripts", "eql", "levels.jl"))
 using DelimitedFiles, Serialization
@@ -23,8 +25,8 @@ spec0 = P.record_spectrum(rec.acc, rec.dt; N=NFFT)
 pga_proc = maximum(abs, processed_record(rec.acc, rec.dt; N=NFFT))
 scaled(target_g) = P.RecordSpectrum(spec0.dt, spec0.N, spec0.nt, spec0.f, spec0.X .* (target_g * 9.80665 / pga_proc))
 curve_at(m, z) = DarendeliCurves(; sigma_m=P.geostatic_mean_stress(m, z))
-# FIG_PGA (default 0.4, the figure of the paper before the review): target PGA; FIG_REF = optional stored run (json) whose
-# peaks are compared; non-default PGA or CMP_BOX tag the output names (review, Nov 2026).
+# FIG_PGA (default 0.4; Figure 6 uses 0.1): target PGA; FIG_REF = optional stored run (json) whose
+# peaks are compared; non-default PGA or CMP_BOX tag the output names.
 const PGA = parse(Float64, get(ENV, "FIG_PGA", "0.4"))
 const FTAG = (PGA == 0.4 ? "" : "_pga" * replace(string(PGA), "." => "p")) * (isempty(get(ENV, "CMP_BOX", "")) ? "" : "_box_" * replace(ENV["CMP_BOX"], ":" => "_"))
 const GKEY = "$(PGA)g"

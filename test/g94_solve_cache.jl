@@ -1,5 +1,5 @@
-# G94 reuse of the constraint reduction and of the MUMPS symbolic analysis across frequencies (FD_REUSE, solve_cache.jl),
-# revision R1 (Dec 2026). Shallow lined tunnel in saturated sand (as G93), vertical SV, five frequencies, then the same
+# G94 reuse of the constraint reduction and of the MUMPS symbolic analysis across frequencies (FD_REUSE, solve_cache.jl).
+# Shallow lined tunnel in saturated sand (as G93), vertical SV, five frequencies, then the same
 # frequencies on a layered copy of the model (set_layered: same T, other materials). Checks:
 #  (a) the cached reduction equals T' A T to round-off;
 #  (b) every observation group of the reused path (liner N, liner M, wall p, ground displacement, soil strains) equals

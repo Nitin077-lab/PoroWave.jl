@@ -13,7 +13,7 @@ Returns
   ceil(fraction * L * |1 + beta| / lambda_min) (|s| is largest at the outer edge);
 - `attenuation_longest`: one-way attenuation Im(k x~(L)) in nepers of the longest wave
   (smallest Re k) across the layer, including physical damping.
-The rule is a sufficient condition in the PML line-force study (planning/PML_REPORT_20261017.txt);
+The rule is a sufficient condition in the PML line-force study of the authors;
 it is not necessary, and with beta_i set by the longest wave it requires
 O(fraction * attenuation * (m+1)/(2pi) * lambda_longest/lambda_min) layers.
 """

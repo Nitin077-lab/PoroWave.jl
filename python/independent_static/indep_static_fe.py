@@ -8,7 +8,8 @@
 * mesh: unstructured 6-node triangles from Gmsh (curved boundary edges on the exact arcs), graded by distance to
   the wall and to the curvature jumps; outer circle R_out;
 * elements: P2 displacement; ground drained (nu < 0.5, displacement only) or ideal undrained (nu = 0.5,
-  Taylor-Hood P2/P1 with continuous pressure in the ground only); lining P2 displacement only;
+  Crouzeix-Raviart P2+bubble displacement with discontinuous P1 pressure, INDEP_P=1, the default; INDEP_P=0 gives
+  discontinuous P0 pressure); lining P2 displacement only;
 * loading: outer-circle displacement of the uniform far field (no opening), traction-free intrados;
 * outputs: lining thrust N, moment M (about the mid-surface, + = tension on the ground-side fibre) and shear V
   on sections along the local wall normal at prescribed wall arc-length stations, ground-side wall hoop stress
@@ -246,7 +247,7 @@ def solve(X, Es, El, outer, soil, liner, ubc):
     res = np.linalg.norm(Aff @ x - rhs) / max(np.linalg.norm(rhs), 1e-300)
     u = g.copy(); u[free] = x
     return u, (bub, pre), dict(dofs=int(len(free)), solve_s=time.time() - t0, residual=float(res), undrained=undrained,
-                               ground_element='Crouzeix-Raviart P2+bubble/P1disc' if undrained else 'P2')
+                               ground_element=('Crouzeix-Raviart P2+bubble/P1disc' if PORDER == 1 else 'P2+bubble/P0disc') if undrained else 'P2')
 
 # ------------------------------------------------------------------ evaluation
 class Locator:
@@ -445,7 +446,7 @@ def main(case_path, out_path):
             chords.append(dict(theta=th, delta_d=float((hit(e) - hit(-e)) @ e)))
     out = dict(case=case, rows=rows, chords=chords, nodes=int(X.shape[0]), triangles_soil=int(len(Es)), triangles_liner=int(len(El)),
                perimeter=wall.L, joins=wall.joins, elapsed_s=time.time() - t0, **info,
-               scope='Independent P2 (Taylor-Hood P2/P1 undrained) plane-strain static FE; own geometry, mesh and section integration')
+               scope='Independent plane-strain static FE: P2 displacement; ideal-undrained ground P2+bubble displacement with discontinuous pressure (see ground_element); own geometry, mesh and section integration')
     json.dump(out, open(out_path, 'w'), indent=1)
 
 if __name__ == '__main__':

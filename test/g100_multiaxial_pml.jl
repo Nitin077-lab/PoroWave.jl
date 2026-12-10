@@ -1,4 +1,4 @@
-# G100 absorbing layers of the layered earthquake model, revision R1 (Dec 2026).
+# G100 absorbing layers of the layered earthquake model.
 # A lined tunnel (R = 2 m, H = 4 m) in a soft layered profile over a stiffer half-space (G/G0 = 0.25, 0.5, 0.75 in
 # 4 m layers over G0, damping 6, 4, 2 %, G0 below 12 m), vertical SV from the layered column (outcrop control; the
 # column spans every mesh row down to the base of the box, so the DRM layer is inside it). Two cases, the two worst of

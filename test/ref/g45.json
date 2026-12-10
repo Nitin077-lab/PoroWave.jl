@@ -118,7 +118,7 @@
     "record_name": "g45_interface_resolution_replayed_v1.json",
     "record_sha256": "1a30fb437beb9dfbeaaf1be756beb7374ff46f5b645bedcfe6bd8b8efbdd206e",
     "catalog_commit": "28ef661",
-    "baseline_class": "saved solution replay; original batch failed",
+    "baseline_class": "observations recomputed from the saved solutions after the original batch failed",
     "scope_note": "Archived numeric regression; not blanket physical acceptance.",
     "completion_receipt": "results/interface_power_20261012/recovery_evidence/replay_v1/results/replay_completion_v1.json",
     "record_run_provenance": "results/interface_power_20261012/recovery_evidence/replay_v1/results/replay_provenance_v1.json",

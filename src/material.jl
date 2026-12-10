@@ -120,7 +120,7 @@ pressure_free(m::Biot) = m.invM == Inf
 pressure_free(m::Elastic) = true
 biotM(m::Biot) = 1 / m.invM
 
-"Production soil of the Abaqus campaign (current_status.json 'production_material'):
+"Reference soil of the paper ('production_material'):
 Ks = 36 GPa, Kf = 2.2 GPa, k = 1e-5 m/s, G = 10 MPa, nu = 0.3, n = 0.35."
 function production_material(; kD=1e-5, Ks=36e9, Kf=2.2e9, tau=1.0, inertia=:full, Sr=1.0, pg=nothing, drag_model=:constant, MJ=1.0)
     !isnan(Ks) && Ks > 0 && !isnan(Kf) && Kf > 0 ||
@@ -134,7 +134,7 @@ function production_material(; kD=1e-5, Ks=36e9, Kf=2.2e9, tau=1.0, inertia=:ful
     Biot(G=G, nu=nu, n=n, rho_s=2650.0, rho_f=1000.0, alpha=a, M=M, kD=kD, tau=tau, inertia=inertia, drag_model=drag_model, MJ=MJ)
 end
 
-"Hydraulic diffusivity c_h = (kD/gamma_w) M(lam+2G)/(lam+2G+aB^2 M) (research plan Eq. chi)."
+"Hydraulic diffusivity c_h = (kD/gamma_w) M(lam+2G)/(lam+2G+aB^2 M)."
 function diffusivity(m::Biot)
     pressure_free(m) && return 0.0
     P = lame(m) + 2m.G
@@ -142,7 +142,7 @@ function diffusivity(m::Biot)
     m.invM == 0 ? kw * P / m.alpha^2 : kw * biotM(m) * P / (P + m.alpha^2 * biotM(m))
 end
 
-"Regime numbers of the research plan: omega/omega_c, chi_R, chi_lambda, delta/R."
+"Regime numbers: omega/omega_c, chi_R, chi_lambda, delta/R."
 function regime(m::Biot, omega, R, lambda)
     T = 2pi / omega
     ch = diffusivity(m)

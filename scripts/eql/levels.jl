@@ -3,9 +3,10 @@
 #   h_row <= min(hmax, lambda_S / nlambda),  lambda_S = sqrt(G_sc / rho_sat) / FMAX,
 # G_sc = strain-compatible secant modulus of the 0.4 g column; the column layers are these rows (one element each)
 # and the 2-D model uses the same rows everywhere (interior, DRM layer, exterior and PML strips).
-# CMP_BOX = "<a>:<d>" [m] enlarges the DRM box (half-width a, depth d; addendum 10); the exterior keeps Lx - a = 4R0,
-# and Ly and Lpml are unchanged. Default: the box of the paper (a = 8 m, d = 12 m).
-# CMP_PML = "<Lpml>:<Npml>" (revision R1, absorbing-layer check): thickness [m] and number of element layers of the
+# CMP_BOX = "<a>:<d>" [m] sets the DRM box (half-width a, depth d); the exterior keeps Lx - a = 4R0, and Ly and Lpml
+# are unchanged. Default: a = 8 m, d = 12 m (16 x 12 m box: Figure 2 and Section 6.3); Section 6.1 and Table 6 use
+# CMP_BOX=32:16 (64 x 16 m).
+# CMP_PML = "<Lpml>:<Npml>" (absorbing-layer check): thickness [m] and number of element layers of the
 # absorbing layers (default 8R0 and the Npml of the level).
 const BOX = let s = get(ENV, "CMP_BOX", ""), q = get(ENV, "CMP_PML", "")
     b = isempty(s) ? (a=4R0, d=6R0, Lx=8R0, Ly=10R0, Lpml=8R0) :
@@ -13,8 +14,8 @@ const BOX = let s = get(ENV, "CMP_BOX", ""), q = get(ENV, "CMP_PML", "")
     isempty(q) ? b : (w = split(q, ":"); (; b..., Lpml=parse(Float64, w[1]), Npml=parse(Int, w[2])))
 end
 const FMAX_B = 8.0
-# CMP_INTERFACE = bonded (default, no-slip) | slip (full-slip liner interface; review, Nov 2026)
-#               | spring:<k_n>:<k_s> (interface of finite stiffness [Pa/m], k_n may be Inf; revision R1, Dec 2026)
+# CMP_INTERFACE = bonded (default, no-slip) | slip (full-slip liner interface)
+#               | spring:<k_n>:<k_s> (interface of finite stiffness [Pa/m], k_n may be Inf)
 const IFACE = get(ENV, "CMP_INTERFACE", "bonded")
 const SLIP = (IFACE in ("bonded", "slip") || startswith(IFACE, "spring:")) ? IFACE != "bonded" : error("CMP_INTERFACE must be bonded, slip or spring:<k_n>:<k_s>")
 "Interface stiffness (k_n, k_s) of CMP_INTERFACE = spring:<k_n>:<k_s>, nothing otherwise."

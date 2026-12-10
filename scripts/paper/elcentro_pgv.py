@@ -1,4 +1,4 @@
-"""Revision R1-5: peak ground velocity of the processed (tapered, unscaled) El Centro NS record and the free-field
+"""Peak ground velocity of the processed (tapered, unscaled) El Centro NS record and the free-field
 strain estimate PGV/Vs in the reference soil (G = 10 MPa, n = 0.35).
 Run from the repository root: python3 scripts/paper/elcentro_pgv.py [examples/04_earthquake/elcentro_NS.dat]"""
 import sys

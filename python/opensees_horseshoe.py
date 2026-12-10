@@ -1,4 +1,4 @@
-"""Revision R1 (Dec 2026), reviewer 1 point 2: lined horseshoe opening (check S2b of the paper: static, plane strain,
+"""Static horseshoe comparison with OpenSees (Table 5 of the paper): lined horseshoe opening (static, plane strain,
 drained soil, far-field shear and uniaxial stress) solved with OpenSees (OpenSeesPy, an independently maintained
 structural/geotechnical FE program) on an independent mapped mesh of 9-node quadrilaterals (quad9n) for the soil
 and the lining. The geometry is rebuilt here from its definition (crown radius r, depth, invert radius Ri, fillet
@@ -202,9 +202,11 @@ def main(csvdir, dst, levels):
             pw = np.genfromtxt(f"{csvdir}/indep_hs_drained_{load}.csv", delimiter=",", names=True)
             sq = pw["s_wall"]
             Ni = interp_periodic(s, N, mesh["L"], sq); Mi = interp_periodic(s, Mm, mesh["L"], sq)
-            # sign conventions: N tension positive in both; M sign aligned by the correlation (reported)
-            sgn = float(np.sign(np.dot(Mi, pw["M_PW"])))
-            Mi = sgn * Mi
+            # sign conventions, fixed by definition: N tension positive in both programs; M = sum(eta sigma_tt dA)
+            # about the mid-surface with eta toward the ground (Msec of solve), i.e. positive for tension on the
+            # ground-side fibre, the convention of PoroWave (src/postprocess.jl) and of the in-house code.
+            # M_sign_alignment is kept in the output and is +1 by definition.
+            sgn = 1.0
             rel = lambda a, b: float(np.max(np.abs(a - b)) / np.max(np.abs(b)))
             res["levels"][str(lev)][load] = {
                 "dofs": ndof, "solve_s": secs, "M_sign_alignment": sgn,

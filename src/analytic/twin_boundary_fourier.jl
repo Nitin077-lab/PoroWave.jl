@@ -1,8 +1,9 @@
-"""Experimental global boundary-Fourier scattering, source preparation only.
+"""Second implementation of the coupling between two lined openings (reference of check G61, stored results).
 
-No paper twin/Graf/T-matrix code is imported. Cross-opening waves are evaluated
+The Graf-addition implementation is not used. Cross-opening waves are evaluated
 directly at physical points, rotated to the target frame, then Fourier projected.
-Biot dispersion and each single-circle/liner trace retain shared G52 lineage.
+The Biot dispersion, the single-opening wall traces and the liner ODE are those of
+biot_cavity.jl, shared with the single-opening series.
 Convention exp(in*theta-i*omega*t); soil stress is TOTAL, w=n*(W-u).
 """
 module TwinBoundaryFourier
@@ -292,7 +293,7 @@ function response(m,omega,R,centers;liner,interface=:bonded,hydraulic=:sealed,nm
       incident_centers=[incident.sample(c...).potential for c in centers],
       modal_k=[w.k for w in waves],annulus_steps=[a.steps for a in annuli],
       direct_trace_checks=trace_checks,
-      lineage="Direct pointwise cross-opening Hankel fields + global boundary Fourier solve; shares G52 dispersion/soil traces/liner ODE; no paper twin/Graf/T-matrix import",
-      scope="Experimental direct global reference; caller must qualify physical residuals/truncation. Singular material limits/half-space/unequal circles/general incidence unsupported")
+      lineage="Direct pointwise cross-opening Hankel fields + global boundary Fourier solve; dispersion, soil traces and liner ODE of biot_cavity.jl; no Graf-addition code imported",
+      scope="Direct global reference; physical residuals and truncation are recorded for qualification. Singular material limits, half-space, unequal circles and general incidence unsupported")
 end
 end

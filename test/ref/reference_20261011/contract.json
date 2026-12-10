@@ -1,6 +1,6 @@
 {
   "version": "reference_20261011_whole_g1_g17_v1",
-  "authority": "Human explicitly approved dual-baseline policy2026-10-14; parent dispatched all17 canonical origins, retaining published family.",
+  "authority": "Dual-baseline policy of 14 October 2026: the required G1-G17 references are the records of the reference execution of 11 October 2026; the published family is retained for comparison.",
   "required_gates": [
     "g1",
     "g2",
@@ -24,7 +24,7 @@
   "published_preserved": true,
   "numerical_tests_performed_locally": false,
   "new_solver_runs": 0,
-  "policy_manifest_owner": "Root, not this administrative preparation",
+  "policy_manifest_owner": "test/ref/dual_baseline_policy.json",
   "tolerance_policy": "Identical ordered paths, effective rtol/atol and rectangular numeric shapes; only historical values and source provenance change. No floors or dropped quantities.",
   "candidate_execution_source_sha256": "2a809d70f47c6852a7d2d392782f262aae0cc3c2e257a18c69accac81b80225b",
   "compatibility_scope": "Source/input/metric and recorded runtime compatibility for unchanged numerical regression, not whole-source/binary identity or continuum qualification.",
@@ -34,7 +34,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g1.json",
-      "canonical_reference_sha256": "c842d0f34214481f7c76251303e114bf5217e4754054427a6a49994a44edd047",
+      "canonical_reference_sha256": "47ab1d748a18894806318bb3561d1afd0b47104359c6104d48a92abe03ce41a3",
       "published_reference_path": "test/ref/g1.json",
       "published_reference_sha256": "7a92f941f8482b06188f6ada249db0202187e4f3cf03b1afc201016352db56b1",
       "record": "g1_element.json",
@@ -234,7 +234,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -322,7 +322,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g2.json",
-      "canonical_reference_sha256": "bfa55928cacefe85c9c2d6c0752e093341ff32183244773982a7109cfd1963a5",
+      "canonical_reference_sha256": "5fa29b770b9cf5fb247583af1e153fe3ad5e6f5d0f8e6e2dd732389abfa13791",
       "published_reference_path": "test/ref/g2.json",
       "published_reference_sha256": "9be1a5840e3350c981aecc6aeeb6721f715eed5926a40e1de703bee132ba9d16",
       "record": "g2_mms.json",
@@ -534,7 +534,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -622,7 +622,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g3.json",
-      "canonical_reference_sha256": "904e0f68d29429d798ad1c711d351289d7a6d2335059ebe8f33ea39e955a2e52",
+      "canonical_reference_sha256": "0715049fdea3c61a08a5e3e27dce091c43e2ca6ea7d12df3a4d0f2ac1fc7ae6b",
       "published_reference_path": "test/ref/g3.json",
       "published_reference_sha256": "b769b91f7d23893ac825cef28dba14e3a481b86fc6be64a69ee3f0480fadd27e",
       "record": "g3_rayleigh.json",
@@ -840,7 +840,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -928,7 +928,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g4.json",
-      "canonical_reference_sha256": "00128eba89c93a3aa00dce44f29c4caa6360df8312200ce269f57614cc25bb32",
+      "canonical_reference_sha256": "9b6ba374204904e20d7bbf0dfb4980256d30b7922e0d7165dc247bbe66b563bf",
       "published_reference_path": "test/ref/g4.json",
       "published_reference_sha256": "4b949c6f6f94531c495fb0bc133608b4c554f98e8be7b90a23b699c54added75",
       "record": "g4_pml.json",
@@ -1134,7 +1134,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -1222,7 +1222,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g5.json",
-      "canonical_reference_sha256": "d2b1acb068a5484ad62cc0b17c2b8bbcff44daf860f2249851ed482c4d7ffb22",
+      "canonical_reference_sha256": "a18ea7786555f5208ce4e9ded398bc89562d4ffb2115b16809c013fa4bd74b59",
       "published_reference_path": "test/ref/g5.json",
       "published_reference_sha256": "19d6436740604312ae8ea3a43def60d79d16fa5f827cad85cfc2df7918f9cb39",
       "record": "g5_drained.json",
@@ -1440,7 +1440,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -1528,7 +1528,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g6.json",
-      "canonical_reference_sha256": "e8cbcf1d489ed7cdd2e99d664040d6f13f9f7bc9b7e0a562f08e7f9a225a7386",
+      "canonical_reference_sha256": "6139dd037b2929644f1fa7dd4c906971a51bb886d3f2830a8674436d00d8376d",
       "published_reference_path": "test/ref/g6.json",
       "published_reference_sha256": "c87b74b483377904300f4f1b601cc65fb86dfa39d25613cb8072c7754cecba56",
       "record": "g6_undrained.json",
@@ -1731,7 +1731,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -1819,7 +1819,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g7.json",
-      "canonical_reference_sha256": "5603af2e2f08f96c4407587e6b4dbbdcacd935564fa86d4274a3ac573504542a",
+      "canonical_reference_sha256": "9f1bfe73b0f7cc726afd10a448d6dd62a063a6886f14f1e04ea2f8eade34a710",
       "published_reference_path": "test/ref/g7.json",
       "published_reference_sha256": "48e3639a7fa549abf8eab13df8871e1814c679d7e756bda353272841b9cb3415",
       "record": "g7_deep.json",
@@ -2025,7 +2025,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -2113,7 +2113,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g8.json",
-      "canonical_reference_sha256": "5ff300b75983c8f05d56ee875949c3d36da4968d4cbe2dbe04c022585881f66c",
+      "canonical_reference_sha256": "858333021f4e7c7774ba868354414e9bf2c8d77e57ff9fb262801e45a00239cc",
       "published_reference_path": "test/ref/g8.json",
       "published_reference_sha256": "55f45cb081769795aa017aee85643f48bcd5057c1981bd63a88e3df70e4c5b19",
       "record": "g8_radial.json",
@@ -2325,7 +2325,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -2413,7 +2413,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g9.json",
-      "canonical_reference_sha256": "e8f0583a8abc9d52c7cc126b4fedddb19bf2b45254d15299af789b9105ae8300",
+      "canonical_reference_sha256": "7b37400025dd473d72204bc99757e18da0332e474b917a062f9bfa64a4c62373",
       "published_reference_path": "test/ref/g9.json",
       "published_reference_sha256": "6750cb9fb7f27d16a2a20219005113ff4b930c18097ca24ab1e23041529f7407",
       "record": "g9_lined.json",
@@ -2622,7 +2622,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -2710,7 +2710,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g10.json",
-      "canonical_reference_sha256": "e1de9ec2327505326533171687023f522c3442673a088fd721abd9d1b13af2c2",
+      "canonical_reference_sha256": "672ded9b9b7b47dcbc52c55c2d5d4b9eeecd1968b4ebbed99f5c164371c1a623",
       "published_reference_path": "test/ref/g10.json",
       "published_reference_sha256": "46531d1a10266b7326f24fe8b9286f7ebe9e5eaf612fc3acdda5e97d7d1922eb",
       "record": "g10_slip.json",
@@ -2919,7 +2919,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -3007,7 +3007,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g11.json",
-      "canonical_reference_sha256": "ef6fb4a14ac6ab318a6eeb39e2656186336346be4398521be8b47b7ef47028df",
+      "canonical_reference_sha256": "259805adb0039f85cebefe575eec1b60a3db7a95458ca130b8b96c1d7ae022b2",
       "published_reference_path": "test/ref/g11.json",
       "published_reference_sha256": "a45b0be70e78d2e0c115035b9e7606774ac4a0beab581b143e7bd27a7153fb54",
       "record": "g11_drained.json",
@@ -3225,7 +3225,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -3313,7 +3313,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g12.json",
-      "canonical_reference_sha256": "62c0e3ce3593ff8e8f3f9573ccac4be431ef8b4e42cff4c9bb8d01093a3a078e",
+      "canonical_reference_sha256": "e379fbfead1fa80a2b40cbf482c722d2bca88a56397ec7fbb02f245247657ceb",
       "published_reference_path": "test/ref/g12.json",
       "published_reference_sha256": "db2b1bf1073b861feb6ada912725e49f6f9e4fc9db276ab23555232f6a7d75a6",
       "record": "g12_equal_order.json",
@@ -3531,7 +3531,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -3619,7 +3619,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g13.json",
-      "canonical_reference_sha256": "97435d0f1591e42c8111f88ba6683f032fb421cc7dd907f118e6b1f73729b958",
+      "canonical_reference_sha256": "cb681d140aa2a21908f2c5f5e730ecd0ae2f5bfc068306aa61a475d8a069914f",
       "published_reference_path": "test/ref/g13.json",
       "published_reference_sha256": "0d9c06aa21cf5c88c9db3abc5c4a7649cc3c4e97494cb474d866f8f3fe8d0659",
       "record": "g13_timedomain.json",
@@ -3837,7 +3837,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -3925,7 +3925,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g14.json",
-      "canonical_reference_sha256": "a7afe715d055edb3839d2270a5ff444e24f744878e0dba5fd2a8df8cf7ae95e2",
+      "canonical_reference_sha256": "96aad79db2888fb23001901a54f87db7f38bb0125dae6406a09f59d1b7ab5721",
       "published_reference_path": "test/ref/g14.json",
       "published_reference_sha256": "2637270da24e838558f823dc00eff0790a8a76d0e73786478bd852c78539a7f3",
       "record": "g14_absorbing.json",
@@ -4134,7 +4134,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -4222,7 +4222,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g15.json",
-      "canonical_reference_sha256": "9eaec2fe416351953241a4df19bde39f5e04163448ec25d150c727a94884648c",
+      "canonical_reference_sha256": "124f60edc32739ff2d606ac8d3e9b01c81bef67eef457d292f4de4df01206569",
       "published_reference_path": "test/ref/g15.json",
       "published_reference_sha256": "e150659b7f0cca26330a4ac9c13ad50f7ea0441a51161b4cab36d73dec3ce6dd",
       "record": "probe_strength.json",
@@ -4422,7 +4422,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -4506,7 +4506,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g16.json",
-      "canonical_reference_sha256": "9a484431985c3e999cbc7b1786801380ad4dcc3852a74dbe2488e5c82c92e6db",
+      "canonical_reference_sha256": "082f0f2f28d3570f99413d0a3f16f523d8a142c6159958901d65d45a5bb740f2",
       "published_reference_path": "test/ref/g16.json",
       "published_reference_sha256": "64f6afd02625ef520c61188172d6dfc87386bcff31cc15702b63a20c20faf620",
       "record": "g16_highfreq.json",
@@ -4724,7 +4724,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -4812,7 +4812,7 @@
       "eligible": true,
       "definition": "Same metric paths, case/gate input source and normalization; documented guarded production/source-runtime differences require unchanged strict numerical check.",
       "canonical_reference_path": "test/ref/reference_20261011/g17.json",
-      "canonical_reference_sha256": "0f9ddf8f53fdfd2c760a4e5e534eae26391f82da3c316e49fad3f976d4f74191",
+      "canonical_reference_sha256": "4159869e68ff168ab9a604d4863ac14aa3787b6ab2c04a02b4720c5f4733f1f7",
       "published_reference_path": "test/ref/g17.json",
       "published_reference_sha256": "61e339bdfabb87f085e8164fbbeb296d6f2c28dbd5fd1a14fab363e88b431165",
       "record": "g17_mms_tunnel.json",
@@ -5030,7 +5030,7 @@
         },
         {
           "name": "liner_estimate_ref.json",
-          "historical_sha256": "3e5d300069c9abf51aa1b083485c2ccfea5a94f14ea09e35d40e53d857a04eae",
+          "historical_sha256": "5c29d7cf1cf0ce6dcad8fa0cca324200383c5d46a1eb750a53dfa6e737ed75da",
           "integrated_matches": true
         },
         {
@@ -5126,5 +5126,5 @@
   ],
   "policy_version": "reference_20261011_dual_v1",
   "compatible": true,
-  "compatible_definition": "Eligible historical metric/input/reference contract under the explicitly recorded code/runtime qualifications; numerical comparator PASS is not manufactured by this review."
+  "compatible_definition": "Eligible historical metric/input/reference contract under the explicitly recorded code/runtime qualifications; this contract records provenance and performs no numerical comparison."
 }

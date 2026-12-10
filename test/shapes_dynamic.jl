@@ -1,5 +1,6 @@
 # Shapes S3 (dynamic): general-shape lined tunnels through the schema-2 problem file (Gmsh mesh), four levels.
-# SHAPES_CASE = one of the keys of DYN_CASES; SHAPES_LEVELS = comma-separated rho values (default all four).
+# SHAPES_CASE = one of the keys of DYN_CASES; SHAPES_LEVELS = comma-separated rho values (default: the four levels
+# 0.8, 1.0, 1.25, 1.6 of Table 8; the six-mesh uncertainty of hs_sv and hs_ray uses 0.8,1.0,1.25,1.6,2.0,2.5).
 include(joinpath(@__DIR__, "shapes_common.jl"))
 
 const BOX = Dict{String,Any}("halfspace" => true, "a" => 8.0, "d" => 12.0, "top" => 12.0, "Lx" => 16.0, "Ly" => 20.0, "Lpml" => 16.0, "hmax" => 0.8)
@@ -13,7 +14,7 @@ const DYN_CASES = Dict(
     "ci_sv" => (; geometry=circle_geometry, kD=1e-5, wave="SV", wall="sealed", f=:sv),
     "hs_kd3_imp" => (; geometry=horseshoe_geometry, kD=1e-3, wave="SV", wall="sealed", f=3.3),
     "hs_kd3_drn" => (; geometry=horseshoe_geometry, kD=1e-3, wave="SV", wall="drained", f=3.3),
-    # revision R1 (Dec 2026): alternative horseshoe profiles (equal area), fillet radius and curved side walls
+    # alternative horseshoe profiles (equal area), fillet radius and curved side walls
     "hs_sv_rc050" => (; geometry=() -> horseshoe_geometry(rc=0.5), kD=1e-5, wave="SV", wall="sealed", f=:sv),
     "hs_sv_rc0125" => (; geometry=() -> horseshoe_geometry(rc=0.125), kD=1e-5, wave="SV", wall="sealed", f=:sv),
     "hs_sv_ri2_rc050" => (; geometry=() -> horseshoe_geometry(rc=0.5, Ri=2.0), kD=1e-5, wave="SV", wall="sealed", f=:sv),

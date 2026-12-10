@@ -79,13 +79,13 @@
     "case_identity_contract": [
     ],
     "source": {
-        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "baseline_class": "new gate, first reference (December 2026)",
         "host": "reference computer",
         "run_id": "20261210T003531034_222445",
         "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003531034_222445",
         "commit": "8722515",
         "record_sha256": "ac383bed32c9561c74868ca91cca75a2759d6c13c84f22d1dafe5ee293925fcb",
-        "producer_sha256": "e7ee250271139f46a0efe5fe1521976f061c5f05e8f9bbccf4c28ad88d9d3962",
+        "producer_sha256": "0f4e056ec61888dc33234c10e6197f5ed0997812dec092f4471dac4cd1ad3750",
         "pending_contract_sha256": "20eea472ec30278d1cdcd1589aca135589b2e2b1682eee7b3c8d4ec9bfe472ec",
         "julia": "1.12.7",
         "blas": "LBTConfig([ILP64] libopenblas64_.so)",

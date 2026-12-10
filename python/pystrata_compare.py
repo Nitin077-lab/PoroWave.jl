@@ -1,4 +1,4 @@
-"""Revision R1 (Dec 2026), reviewer 1 point 2: total-stress EQL soil column of PoroWave vs pyStrata (A. Kottke,
+"""Total-stress EQL soil column of PoroWave vs pyStrata (A. Kottke,
 https://github.com/arkottke/pystrata), an established, independently maintained site-response program.
 
 Input: column_export.json written by scripts/eql/column_export.jl (same rows, Vs, unit weight, sigma'_m, Darendeli
@@ -54,8 +54,8 @@ def main(src, dst):
         acc_g = np.array(r["outcrop_acc"]) / G_STD
         motion = pystrata.motion.TimeSeriesMotion("elcentro_ns_processed", key, d["dt"], acc_g)
         profile = pystrata.site.Profile(layers)
-        # pyStrata's tolerance is in percent; PoroWave's (exported tol_relative) is relative. Both are run tight (revision
-        # R1 audit): pyStrata at the same tolerance as PoroWave and at a ten times tighter one, to show that stopping does
+        # pyStrata's tolerance is in percent; PoroWave's (exported tol_relative) is relative. Both are run tight:
+        # pyStrata at the same tolerance as PoroWave and at a ten times tighter one, to show that stopping does
         # not enter the comparison.
         tol_pct = 100.0 * float(r.get("tol_relative", 0.02))
         # independent layer objects per run (pyStrata layers are mutable and shared by profiles); results captured at once

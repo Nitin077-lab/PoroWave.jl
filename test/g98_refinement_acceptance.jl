@@ -1,4 +1,4 @@
-# G98 revision R1 (Dec 2026): iterative refinement and acceptance of solve_constrained.
+# G98: iterative refinement and acceptance of solve_constrained.
 #  (a) unchanged: a solution that meets the default limit after `refine` steps is bitwise that of a run with the limit
 #      Inf, in which no extra step can occur;
 #  (b) recovery, deterministic: the unrefined backward error e0 (refine = 0, limit Inf) and the one-step error e1

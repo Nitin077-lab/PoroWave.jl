@@ -46,7 +46,7 @@ EQL_CONSTANT_BULK[] (default false): bulk modulus of the strain-compatible skele
 false: the drained Poisson ratio is kept, lambda* = 2 G* nu / (1 - 2 nu), so the drained bulk modulus softens with G and
        carries the same hysteretic damping (the model of the paper, unchanged).
 true:  the drained bulk modulus is kept at its small-strain real value K_d, lambda* = K_d - 2 G*/3, so only the shear
-       modulus softens and only the shear response is damped (sensitivity study of the review, Nov 2026).
+       modulus softens and only the shear response is damped (sensitivity option).
 """
 const EQL_CONSTANT_BULK = Ref(false)
 lame(m::EQBiot) = EQL_CONSTANT_BULK[] ? (lame(m.base) + 2m.base.G / 3) - 2m.G / 3 : 2m.G * m.nu / (1 - 2m.nu)

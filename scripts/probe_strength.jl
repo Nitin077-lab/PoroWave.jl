@@ -166,7 +166,7 @@ for (name, soil, mode) in (("undrained_kD1e-12", Biot(G=TUST_SOIL.G, nu=TUST_SOI
                     "wall_wr_minus_ur_over_ur" => maximum(abs.(w1.wr_minus_ur)) / maximum(abs.(w1.ur)))
     @printf("  %-22s dofs %d  w/wc %.1e  |A| spread %.1e  compwise resid LU %.1e -> refined %.1e | extra refinement step changes stt %.1e p %.1e ur %.1e | wall (W-U).n/u %.1e\n",
             name, size(Ar, 1), rg.omega_over_omegac, amax / amin, comp0, comp, dstt, dp, dur, p4[name]["wall_wr_minus_ur_over_ur"])
-    # Same system factorised in relative unknowns w = W - U (plan of 10 Nov 2026, Phase 1; G72): residual, refinement
+    # Same system factorised in relative unknowns w = W - U (G72): residual, refinement
     # and componentwise residual are evaluated on the original reduced system Ar, exactly as above.
     Q = P.relative_transform(T, P.relative_pairs(res.dm)); Qt = sparse(transpose(Q))
     FQ = lu(sparse(Qt * Ar * Q)); qsolve(v) = Q * (FQ \ (Qt * v))
@@ -178,7 +178,7 @@ for (name, soil, mode) in (("undrained_kD1e-12", Biot(G=TUST_SOIL.G, nu=TUST_SOI
     @printf("    relative unknowns: compwise resid %.1e | wall stt vs absolute form %.1e\n", compq, dq)
     # the 2-norm residual is dominated by the drag rows (entries ~1e15 w); the componentwise residual and the change
     # from an extra refinement step (roundoff floor ~5e-8 at k_D = 1e-12, < 1e-10 otherwise) are the meaningful measures.
-    # At k_D = 1e-12 the absolute-form residual is limited by the singular U-W drag block (Phase 1 finding; 1.2e-12 on
+    # At k_D = 1e-12 the absolute-form residual is limited by the singular U-W drag block (1.2e-12 on
     # second reference computer, at the limit): there the 1e-12 limit applies to the relative form, and the absolute form must agree
     # with it and be stable under an extra refinement step. All other soils keep the absolute-form limit as well.
     absok = name == "undrained_kD1e-12" ? true : comp < 1e-12

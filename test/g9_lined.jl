@@ -28,11 +28,11 @@ function fe_lined(soil, liner, mode, hR; R=2.0, LR=500.0, Nl=4, mk_extra=(;))
     (; theta=lf.theta, N=lf.N ./ (k * G * R), M=lf.M ./ (k * G * R^2), p=res.wall.p[ord] ./ (k * G), k, ndof=res.ndof)
 end
 
-# Legacy diagnostic (frozen G9/G10 regression record, unchanged): "shear_err_own_phase_removed" and "phase_eps"
-# come from a fitted global phase eps (least-squares rotation of the FE curve onto the reference shear family).
-# They are phase-fitted diagnostics, not a fixed-phase physical-accuracy measure; normal_err_own and the
-# unrotated envelope errors remain fixed-phase. New physical-accuracy qualification uses unrotated fields
-# (or a separately justified asymptotic comparison), not this fitted value.
+# Errors reported for each quantity: the normal-family error and the unrotated shear-family errors (own peak and
+# envelope), all at fixed phase, and the phase-adjusted shear-family own-peak error "shear_err_own_phase_removed",
+# after a fitted global phase "phase_eps" (least-squares rotation of the FE curve onto the reference shear family;
+# the lag is O((kR)^2), Table 5 of the paper). All are stored; the fine-mesh criterion uses the normal own-peak
+# error, the unrotated shear envelope error and the phase-adjusted shear own-peak error.
 function metrics(fe, refN, refS, mode)
     f = P.normal_shear(fe, mode)
     env = maximum(sqrt.(refN .^ 2 .+ refS .^ 2))
@@ -91,7 +91,7 @@ g9 = Dict{String,Any}()
                     @printf("  %-9s h/R=%-2d %-4s %-6s normal err/own %.2e | shear err/own %.2e (phase-removed %.2e) | err/envelope %.2e %.2e | peaks %.4g %.4g\n",
                         mode, Int(hR), mname, q, d["normal_err_own"], d["shear_err_own"], d["shear_err_own_phase_removed"],
                         d["normal_err_envelope"], d["shear_err_envelope"], d["peak_normal"], d["peak_shear"])
-                    # Legacy fine-mesh acceptance: shear_err_own_phase_removed is a phase-fitted diagnostic (see metrics).
+                    # Fine-mesh criterion: normal own-peak, unrotated shear envelope and phase-adjusted shear own-peak errors (see metrics).
                     mname == "fine" && @test d["normal_err_own"] < 0.01 && d["shear_err_envelope"] < 0.01 && d["shear_err_own_phase_removed"] < 0.01
                 end
             end

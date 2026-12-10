@@ -1,9 +1,10 @@
-# Problem layer: a declarative description of a PoroWave run (roadmap 2.2-2.3, schema "porowave-problem/1"),
+# Problem layer: a declarative description of a PoroWave run (schema "porowave-problem/1"),
 # parsed from JSON or a Dict with strict validation, and serialised back with `to_json`.
 #
-# The present version drives the verified tunnel path only: mesh generator `tunnel_mesh`, the Rayleigh incident wave
-# through the DRM, PML truncation, harmonic analysis, sealed/drained hydraulic conditions on "surface" and "wall",
-# bonded or full-slip liner. The JSON Gmsh mesh form is refused; the separate read_gmsh API has its own narrower scope.
+# Schema "porowave-problem/1" uses the built-in circular tunnel mesh (`tunnel_mesh`), the Rayleigh incident wave
+# through the DRM, PML truncation, harmonic analysis, impermeable or free-draining conditions on "surface" and "wall",
+# and a bonded or full-slip liner. Imported Gmsh meshes, general openings and body-wave input use schema
+# "porowave-problem/2" (geometry_problem.jl); `Problem` dispatches on the schema.
 # SI units, time factor e^{-i omega t}; complex numbers are written as [re, im].
 using JSON3
 
@@ -18,7 +19,7 @@ perr(args...) = throw(ProblemError(string(args...)))
 # ---------------------------------------------------------------------------------------------------------------------
 # Specification types
 
-"Mesh source. `kind` is :generator (`generator`, `params` = keyword arguments) or :gmsh (`file`; not yet available)."
+"Mesh source. `kind` is :generator (`generator`, `params` = keyword arguments) or :gmsh (`file`; not accepted in schema porowave-problem/1, use schema porowave-problem/2)."
 struct MeshSpec
     kind::Symbol
     generator::String
@@ -188,7 +189,7 @@ cplx_out(z::Complex) = [real(z), imag(z)]
 function parse_mesh(d, where)
     d isa AbstractDict || perr(where, " must be an object")
     if haskey(d, "gmsh")
-        perr("mesh form {\"gmsh\": ...} is not yet available in this version (read_gmsh is a separate API); ",
+        perr("mesh form {\"gmsh\": ...} is not part of schema porowave-problem/1; use schema porowave-problem/2 for Gmsh meshes, or ",
              "use {\"generator\": \"tunnel_mesh\", \"params\": {...}}")
     end
     check_keys(d, ("generator", "params"), where)
@@ -455,7 +456,7 @@ default_outputs(lined) = (o = OutputSpec[OutputSpec(:wall, "wall.json", Dict{Str
     Problem(path::AbstractString)
     Problem(d::AbstractDict)
 
-Parse and validate a problem definition (schema "porowave-problem/1", roadmap 2.3). Throws `ProblemError` with the
+Parse and validate a problem definition (schema "porowave-problem/1"). Throws `ProblemError` with the
 offending key on any inconsistency. Sections: mesh, materials, assign, regions (optional), bcs, loading, pml, analysis,
 solver (optional), outputs (optional), meta (optional, free).
 """

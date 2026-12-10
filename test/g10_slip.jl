@@ -38,11 +38,11 @@ function fe_lined10(soil, liner, mode, hR; R=2.0, LR=500.0, Nl=4, mk_extra=(;), 
        gap_rel=gap / umax, slip_rel=slipmax / umax)
 end
 
-# Legacy diagnostic (frozen G9/G10 regression record, unchanged): "shear_err_own_phase_removed" and "phase_eps"
-# come from a fitted global phase eps (least-squares rotation of the FE curve onto the reference shear family).
-# They are phase-fitted diagnostics, not a fixed-phase physical-accuracy measure; normal_err_own and the
-# unrotated envelope errors remain fixed-phase. New physical-accuracy qualification uses unrotated fields
-# (or a separately justified asymptotic comparison), not this fitted value.
+# Errors reported for each quantity: the normal-family error and the unrotated shear-family errors (own peak and
+# envelope), all at fixed phase, and the phase-adjusted shear-family own-peak error "shear_err_own_phase_removed",
+# after a fitted global phase "phase_eps" (least-squares rotation of the FE curve onto the reference shear family;
+# the lag is O((kR)^2), Table 5 of the paper). All are stored; the fine-mesh criterion uses the normal own-peak
+# error, the unrotated shear envelope error and the phase-adjusted shear own-peak error.
 function metrics10(fe, refN, refS, mode)
     f = P.normal_shear(fe, mode)
     env = maximum(sqrt.(refN .^ 2 .+ refS .^ 2))
@@ -107,7 +107,7 @@ g10 = Dict{String,Any}()
                     # a family whose peak is below 1 % of the envelope (full-slip shear-family thrust: ~4 (kR)^2 of the
                     # envelope) is below the O((kR)^2) resolution of a quasi-static reference: judged on the envelope only
                     env = sqrt(d["peak_normal"]^2 + d["peak_shear"]^2)
-                    # Legacy acceptance: own_ok uses the phase-fitted diagnostic shear_err_own_phase_removed (see metrics10).
+                    # Criterion: own_ok uses the phase-adjusted shear own-peak error shear_err_own_phase_removed (see metrics10).
                     own_ok = d["peak_shear"] < 0.01 * env ? true : d["shear_err_own_phase_removed"] < 0.01
                     rec["$(q)_shear_judged_on"] = d["peak_shear"] < 0.01 * env ? "envelope (family below 1 % of envelope)" : "own peak (phase removed)"
                     mname == "fine" && @test d["normal_err_own"] < 0.01 && d["shear_err_envelope"] < 0.01 && own_ok

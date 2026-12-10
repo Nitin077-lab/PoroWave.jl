@@ -1,4 +1,4 @@
-"""Table 6 rows, ratios and text numbers of Section 6.1 from results_dump.tsv (final campaign, level 0, box 32 x 16)."""
+"""Table 6 rows, ratios and text numbers of Section 6.1 from results_dump.tsv (level 0, 0.1 g, 64 x 16 m box: CMP_BOX=32:16)."""
 import csv, sys
 R = {}
 for r in csv.DictReader(open(sys.argv[1] if len(sys.argv) > 1 else 'results_dump.tsv'), delimiter='\t'):

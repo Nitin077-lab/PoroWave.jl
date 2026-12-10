@@ -1,8 +1,8 @@
-# Revision R1 (Dec 2026), reviewer 1 point 3: is the fully updated region large enough? Reads the outputs of
+# Region check of the equivalent-linear update: is the fully updated region large enough? Reads the outputs of
 # compare_practice.jl (full analyses with the region_summary) for an increasing updated region, in the order given,
 # and applies eql_region_convergence (default tolerance 5 %): every run against the largest, all runs converged. The runs
 # must share level, case and PGA; box size and zone define the region (box width also moves the lateral absorbing layers).
-#   julia region_check.jl C_full_..._box_16_16_pga0p1.json C_full_..._box_24_16_pga0p1.json ... [REGION_TOL=0.05]
+#   REGION_TOL=0.01 julia region_check.jl C_full_..._box_32_16_pga0p1.json C_full_..._box_48_16_pga0p1.json ...  (default 0.05; the paper uses 0.01)
 include(joinpath(@__DIR__, "common.jl"))
 tol = parse(Float64, get(ENV, "REGION_TOL", "0.05"))
 sums = Any[]

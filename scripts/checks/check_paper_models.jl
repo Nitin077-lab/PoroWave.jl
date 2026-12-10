@@ -1,6 +1,7 @@
-# Model checks (check_model) applied to the earthquake models of the paper: level-0 mesh, box from CMP_BOX,
-# strain-compatible row properties typical of the 0.1 g analyses (G/Gmax 0.5-0.9), conductivities and wall
-# conditions of Table 4. Output: $EQL_OUT/check_paper_models.json.
+# Model checks (check_model) on the level-0 mesh of the earthquake models, box from CMP_BOX (the stored result used
+# CMP_BOX=16:16, a 32 x 16 m box), with prescribed row moduli G/Gmax = 0.5-0.9 (not the converged equivalent-linear
+# state), the conductivities and wall conditions of Table 4. Elements of the absorbing layers are not counted.
+# Output: $EQL_OUT/check_paper_models.json.
 include(joinpath(@__DIR__, "..", "eql", "common.jl"))
 include(joinpath(@__DIR__, "..", "eql", "levels.jl"))
 out = Any[]

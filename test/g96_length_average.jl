@@ -1,4 +1,4 @@
-# G96 revision R1 (Dec 2026): averaging of the effective shear strain over a fixed physical length (eql_tunnel
+# G96: averaging of the effective shear strain over a fixed physical length (eql_tunnel
 # average = :length). length_average_operator(md, l):
 #  (a) rows are nonnegative and sum to 1; a constant field is reproduced to round-off;
 #  (b) support: S[i,j] > 0 exactly when the centroid distance is below l; the weight is the bell (1 - r^2/l^2)^2 A_j;

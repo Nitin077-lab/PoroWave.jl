@@ -1,4 +1,4 @@
-# Revision R1 (Dec 2026), reviewer 1 point 2: export of the total-stress EQL column of the comparison with standard
+# Export of the total-stress EQL column of the comparison with standard
 # practice (rows of the 32 x 16 m box, level 0; El Centro NS processed and scaled to 0.1 g and 0.4 g, outcrop at the
 # base of the 20 m column) for the comparison with an established site-response program (python/pystrata_compare.py).
 # Writes column_export.json: rows, unit weight, Vs, sigma'_m per layer, processed outcrop motion, and the PoroWave
@@ -10,7 +10,7 @@ rec = elcentro()
 spec0 = P.record_spectrum(rec.acc, rec.dt; N=NFFT)
 proc = processed_record(rec.acc, rec.dt; N=NFFT)
 pga_proc = maximum(abs, proc)
-# revision R1 (audit): the complete processed input of the frequency-domain analysis (all NFFT samples, including the
+# The complete processed input of the frequency-domain analysis (all NFFT samples, including the
 # tail of the zero-phase filter), so that both programs receive the same motion; and a tight convergence tolerance of
 # the column (EQL_COL_TOL, relative; default 0.001 = 0.1 %) so that stopping rules do not enter the comparison
 procfull = let sp = P.record_spectrum(rec.acc, rec.dt; N=NFFT); P.inverse_real([sp.X[k] * eq_taper(sp.f[k]) for k in eachindex(sp.f)], NFFT) end

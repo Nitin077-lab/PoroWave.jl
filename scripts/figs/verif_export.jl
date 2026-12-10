@@ -1,7 +1,7 @@
-# Geometry and exact references for the verification figure (paper figure 4), no FE solve:
+# Geometry and exact references for the verification figure (Figure 5 of the paper), no FE solve:
 #  - horseshoe wall stations (x, y) and curvature jumps for the independent static comparison (stations of the stored csv);
 #  - ellipse (a = 2, b = 1 m) wall stations and the exact Inglis hoop stress for the stored finest-level static results.
-# Usage (src = shapes-branch tree, commit 3f5b663): julia verif_export.jl <indep csv> <inglis json> <out dir>
+# Usage (PW_SRC = root of the PoroWave source tree): julia --project=. verif_export.jl <indep csv> <inglis json> <out dir>
 include(joinpath(ENV["PW_SRC"], "test", "shapes_common.jl"))
 include(joinpath(ENV["PW_SRC"], "test", "reference", "inglis_independent.jl"))
 using DelimitedFiles

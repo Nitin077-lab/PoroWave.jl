@@ -1,5 +1,5 @@
-# G93 ground-liner interface of finite stiffness in the earthquake model (fd_model(...; interface_stiffness=(k_n, k_s))),
-# revision R1 (Dec 2026). Shallow lined tunnel in saturated sand, vertical SV at 2 Hz, sealed wall and surface.
+# G93 ground-liner interface of finite stiffness in the earthquake model (fd_model(...; interface_stiffness=(k_n, k_s))).
+# Shallow lined tunnel in saturated sand, vertical SV at 2 Hz, sealed wall and surface.
 # Checks:
 #  (a) the spring matrix is symmetric and gives no force for a rigid translation or rotation of ground and liner together;
 #  (b) k_n = Inf, k_s = 0 reproduces the full-slip model (same mesh) to round-off;

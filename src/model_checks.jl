@@ -1,4 +1,4 @@
-# Checks of a model before it is solved (work package 3 of planning/ROBUST_SOLVER_PLAN_20261113.md).
+# Checks of a model before it is solved.
 #
 # The solver accepts any mesh; a mesh that is too coarse for the waves of the problem still gives a solution with a
 # small algebraic residual. `check_model` measures what the residual cannot show:

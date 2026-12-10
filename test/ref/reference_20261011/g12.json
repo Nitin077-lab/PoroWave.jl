@@ -150,7 +150,7 @@
     "published_reference": "test/ref/g12.json",
     "published_reference_sha256": "db2b1bf1073b861feb6ada912725e49f6f9e4fc9db276ab23555232f6a7d75a6",
     "compatibility_contract": "qualification/dual_baseline_20261014/CONTRACT.json",
-    "scope_note": "Human-approved canonical numerical release baseline; original published family remains separate. Historical artifact only, not candidate seeded or independent continuum accuracy."
+    "scope_note": "Required numerical regression baseline (reference execution of 11 October 2026); the published family is kept separately. Not a measure of continuum accuracy."
   },
   "case_identity_contract": [],
   "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"

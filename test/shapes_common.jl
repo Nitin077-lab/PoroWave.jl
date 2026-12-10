@@ -5,7 +5,7 @@ using SHA
 const SHAPES_SCRIPT = joinpath(ROOT, "scripts", "gmsh_general_openings.py")
 const LEVELS = (1.0, 1.5, 2.0, 2.5)                 # refinement factors rho (h_i/h_1 = rho_max/rho_i), static
 const LEVELS_DYN = (0.8, 1.0, 1.25, 1.6)            # dynamic (protocol addendum 1: memory budget)
-# SHAPES_LINER = reference (default: t = 0.1 m, E_l = 100 E_d) | concrete (review, Nov 2026: t = 0.3 m, E_l = 30 GPa)
+# SHAPES_LINER = reference (default: t = 0.1 m, E_l = 100 E_d) | concrete (t = 0.3 m, E_l = 30 GPa)
 const SHAPES_LINER = get(ENV, "SHAPES_LINER", "reference")
 SHAPES_LINER in ("reference", "concrete") || error("SHAPES_LINER must be reference or concrete")
 const T_LINING = SHAPES_LINER == "concrete" ? 0.3 : 0.1
@@ -15,7 +15,7 @@ const R_EQ = 2.0
 
 "Horseshoe of unit crown radius (depth = r, Ri = 3r, rc = r/4, straight walls) scaled to the area of the R = 2 m circle."
 function horseshoe_geometry(; H=H_CENTROID, rc=0.25, Ri=3.0, Rw=nothing)
-    # revision R1 (Dec 2026): rc, Ri, Rw (multiples of the crown radius) select alternative profiles; defaults = paper
+    # rc, Ri, Rw (multiples of the crown radius) select alternative profiles; defaults = paper
     unit = P.horseshoe_path((0.0, 0.0), 1.0; depth=1.0, Ri, rc, Rw=Rw === nothing ? Inf : Rw)
     r = sqrt(pi * R_EQ^2 / unit.area); cy = -H - r * unit.center[2]
     (; type="horseshoe", center=[0.0, cy], r, depth=r, Ri=Ri * r, rc=rc * r, Rw=Rw === nothing ? nothing : Rw * r)

@@ -1,4 +1,4 @@
-"""Convergence of the pyStrata equivalent-linear iteration measured directly (revision R1 audit): G/Gmax after a
+"""Convergence of the pyStrata equivalent-linear iteration measured directly: G/Gmax after a
 capped number of iterations (tolerance 0, so only the cap stops it) against 200 iterations; same profile and input as
 python/pystrata_compare.py. Usage: python pystrata_iters.py column_export.json"""
 import copy, json, sys

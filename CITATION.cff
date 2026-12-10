@@ -1,11 +1,10 @@
 cff-version: 1.2.0
 message: "If you use PoroWave, please cite the software and the paper that describes it."
 title: "PoroWave"
-abstract: "Frequency domain finite element program for undrained and partially drained seismic analysis of lined openings in saturated ground (complete Biot equations, exact saturated free field of body and Rayleigh waves, poroelastic perfectly matched layers, liners of any smooth shape and water condition, equivalent-linear soil)."
+abstract: "Frequency domain finite element program for undrained and partially drained seismic analysis of lined openings in saturated ground. It solves the complete Biot equations. Analyses at one frequency use the exact saturated free field of body and Rayleigh waves, classical poroelastic perfectly matched layers and liners of any smooth shape and water condition. Earthquake analyses of circular openings use a one-dimensional finite element free-field column, multiaxial absorbing layers and equivalent-linear soil."
 type: software
-version: 1.0.0
-doi: "10.5281/zenodo.25032740"
-date-released: "2026-12-10"
+version: 1.0.1
+doi: 10.5281/zenodo.25032739
 license: MIT
 repository-code: "https://github.com/Nitin077-lab/PoroWave.jl"
 authors:

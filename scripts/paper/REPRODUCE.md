@@ -1,17 +1,20 @@
 # Reproducing the tables and figures of the paper
 
 This file lists, for every table, figure and quoted number of the main text, the commands that produce it from the
-repository root, the environment, the approximate cost and the output file. The tables and figures of the main text
-can be recomputed. Studies that the main text only quotes from the Supplementary Material are given as stored results
-only; their drivers are not part of the release.
+repository root, the environment, the approximate cost and the output file, or the stored result when no driver is
+released. Rerun scripts are included for the earthquake analyses, the static shape comparisons and the comparisons
+with pyStrata and OpenSees. Checks G54-G59 and G61, the body-wave columns of Table 9, the studies of Sections 6.6 and
+6.7 and the comparison with the Abaqus user elements are given as stored results only; their drivers are not part of
+the release. Figure 5(c) is replotted from stored figure data.
 
 Costs are taken from the logs of the runs of the paper (AMD EPYC 7702P and Intel Xeon Silver 4214 nodes, one thread
-per process unless stated). "Not traced" means that the exact command line of the paper run is not recorded; the
-command given is reconstructed from the script options and the name of the stored output file.
+per process unless stated). "Not traced" means that the command line of the paper run was not kept. The command given
+was reconstructed from the recorded options and the output file name; check a rerun against the configuration fields
+of the stored result.
 
 ## 1. Stored results
 
-The results of the paper are in the data archive `PoroWave-1.0-paper-results.tar.gz` (archived at https://doi.org/10.5281/zenodo.25033108 and
+The results of the paper are in the data archive `PoroWave-1.0-paper-results.tar.gz` (archived at https://doi.org/10.5281/zenodo.25033107 and
 attached to the release). Extract it so that its folders lie in `results/paper/`:
 
 ```bash
@@ -29,9 +32,10 @@ tar -xzf PoroWave-1.0-paper-results.tar.gz -C results/paper
 | `P2CK/` | earthquake checks A(a)-A(c), B(c)-2D, B(d) |
 | `P2A3/` | El Centro demonstration (Section 6.2, Figure 7) |
 | `P2B/` | equivalent-linear tunnel analyses (Section 6.3, check B(e)) |
-| `review_runs/`, `rev1/results/`, `rev1b/results/`, `rev1c/` | timing (Table 3), horseshoe profiles (Table 8), pyStrata and OpenSees comparisons |
+| `box32x16_runs/`, `rev1/results/`, `rev1b/results/`, `rev1c/` | timing (Table 3), horseshoe profiles (Table 8), pyStrata and OpenSees comparisons |
 | `eql_raw/` | column checks B(a)-B(c) (`B_column.json`, `Ba_surface_tf.csv`), column profiles `Bb_column_<pga>g_profile.csv` and `C_std_L0.json` used by the closed-form and liquefaction scripts |
 | `runs/` | mesh refinement and timing records (`richardson*.json`) |
+| `verification/` | stored records of the checks of Table 5 and the Supplementary Material (G1-G17, G54-G56, G58, G61, G74-G79, inclined waves, published solutions, shallow tunnel, shapes) and of the closed-form (Table 6) and Rayleigh-wave (Table 9) rows; subfolders listed in `README.txt` of the archive |
 
 Stored results of supplementary studies quoted in the main text are in four further folders:
 `results/paper/fig5` (data of Figure 5), `results/paper/body` (Table 9, body waves), `results/paper/up`
@@ -62,7 +66,7 @@ FIGENV=$HOME/figenv   # Julia environment with CairoMakie, LaTeXStrings, MathTeX
   (`$FIGENV` above). The figure data scripts need `PW_SRC=$PWD`.
 - Python 3 with NumPy is required. `scripts/eql/eql_column.jl` calls `python3 -I python/eql_shake.py`. The
   external comparisons need `pystrata==0.5.4` and `openseespy` (OpenSees 3.7.1). Gmsh (Python API) is needed for
-  the horseshoe meshes.
+  the horseshoe meshes, and SciPy and Gmsh for the independent static program (`python/independent_static`).
 
 Rows of the earthquake meshes and the column checks B(a)-B(c), all three levels (single process, minutes):
 
@@ -145,24 +149,44 @@ Only the meshes are drawn.
 
 ```bash
 prep $RR/PD
-# classical layer (ratio 0), 32 x 16 m box, 16, 32, 48 and 64 elements across the 16 m layer, two factorizations per frequency
+# classical layer (ratio 0), 32 x 16 m box, 16, 32, 48 and 64 elements across the 16 m layer, two factorizations per
+# frequency, 13 frequencies (default PD_FREQS)
 for n in 16 32 48 64; do env EQL_OUT=$RR/PD CMP_LEVEL=0 EQL_PML_RATIO=0 PD_FAST=0 CMP_BOX=16:16 CMP_PML=16:$n julia --project=. scripts/eql/pml_diag.jl; done
 # classical layer, reference box 96 x 16 m
 env EQL_OUT=$RR/PD CMP_LEVEL=0 EQL_PML_RATIO=0 PD_FAST=0 CMP_BOX=48:16 julia --project=. scripts/eql/pml_diag.jl
-# multiaxial layer (default ratio 0.02)
-for n in 16 32 48 64; do env EQL_OUT=$RR/PD CMP_LEVEL=0 PD_FAST=1 CMP_BOX=16:16 CMP_PML=16:$n julia --project=. scripts/eql/pml_diag.jl; done
-for b in 32:16 48:16; do env EQL_OUT=$RR/PD CMP_LEVEL=0 PD_FAST=1 CMP_BOX=$b julia --project=. scripts/eql/pml_diag.jl; done
+# multiaxial layer (default ratio 0.02), the five frequencies of the stored runs
+F=0.05,0.1,0.2,0.5,1.0
+for n in 16 32 48 64; do env EQL_OUT=$RR/PD CMP_LEVEL=0 PD_FAST=1 PD_FREQS=$F CMP_BOX=16:16 CMP_PML=16:$n julia --project=. scripts/eql/pml_diag.jl; done
+for b in 32:16 48:16; do env EQL_OUT=$RR/PD CMP_LEVEL=0 PD_FAST=1 PD_FREQS=$F CMP_BOX=$b julia --project=. scripts/eql/pml_diag.jl; done
 julia --project=. runtests.jl g100
 ```
 
-Each case solves 13 frequencies on one process, in minutes. Output: `PD_L0_<tags>.json`. The command lines of the
-stored files are not traced; the settings are recorded in each file.
+Each classical case solves 13 frequencies and each multiaxial case five, on one process, in minutes. Output:
+`PD_L0_<tags>.json`. The command lines of the stored files are not traced; the settings (`box`, `pml`, `freqs` and,
+in the multiaxial runs, `pml_ratio`) are recorded in each file. The current script appends `_mpml<ratio>` to the
+name only when the ratio differs from the default 0.02, whereas the stored files were named by the earlier script.
+Compare by box, layers and ratio:
+
+| Rerun (`$RR/PD`) | Stored (`results/paper/PD`) | Box, elements across the layer, ratio |
+|---|---|---|
+| `PD_L0_box_16_16_pml_16_16_mpml0p0.json` | `PD_L0_box_16_16.json` | 32 x 16 m, 16, classical |
+| `PD_L0_box_16_16_pml_16_<n>_mpml0p0.json` | `PD_L0_box_16_16_pml_16_<n>.json` | 32 x 16 m, n = 32, 48, 64, classical |
+| `PD_L0_box_48_16_mpml0p0.json` | `PD_L0_box_48_16.json` | 96 x 16 m, 16, classical |
+| `PD_L0_box_16_16_pml_16_<n>.json` | `PD_L0_box_16_16_pml_16_<n>_mpml0p02.json` | 32 x 16 m, n = 16, 32, 48, 64, ratio 0.02 |
+| `PD_L0_box_32_16.json` | `PD_L0_box_32_16_mpml0p02.json` | 64 x 16 m, 16, ratio 0.02 |
+| `PD_L0_box_48_16.json` | `PD_L0_box_48_16_mpml0p02.json` | 96 x 16 m, 16, ratio 0.02 |
+
+The stored `PD_L0_box_32_16.json` holds ratio 0.1, not 0.02, and the stored `PD_L0_box_32_16_mpml0p0.json` is the
+classical layer on the 64 x 16 m box at the five frequencies. The other stored `PD` files (`_mpml0p05`, `_mpml0p1`,
+`_mpml0p2`, `_bs`, `_bmax`, `_bre`, `_nq`) are trial designs of the layer (options `PD_MPML`, `PD_BETA_SCALE`,
+`PD_BETA_MAX`, `PD_BETA_RE`, `PD_PML_NQ` of `pml_diag.jl`).
 
 ## Section 3.6: numbers of the implementation
 
 - Absorbing-layer resolution limit (0.013 % → 0.5 % and 6 %): `julia --project=. scripts/checks/calib_pml.jl`.
   It writes `scripts/checks/calib_pml.json` next to the script.
-- Model checks of the earthquake models (at least 15 elements per shear wavelength at 8 Hz):
+- Model checks on the level-0 mesh (32 x 16 m box, prescribed row moduli G/Gmax = 0.5-0.9, absorbing layers not
+  counted; smallest value 15.35 elements per shear wavelength at 8 Hz):
   `prep $RR/checks; env EQL_OUT=$RR/checks CMP_BOX=16:16 julia --project=. scripts/checks/check_paper_models.jl`.
   Output: `check_paper_models.json`.
 - 6 s per frequency: stored results, `results/paper/runs/richardson.json`.
@@ -180,19 +204,24 @@ env EQL_OUT=$RR/rev1 julia --project=. scripts/eql/b_timedomain.jl              
 prep $RR/rev1b
 env EQL_OUT=$RR/rev1b CMP_BOX=16:16 julia --project=. scripts/eql/bench_phases.jl                    # bench_phases.json
 # full equivalent-linear analysis: default, then with assembly pattern and reuse (8 processes; 710 s and 569 s)
-prep $RR/review_runs; prep $RR/rev1c/results_T
-env EQL_OUT=$RR/review_runs EQL_WORKERS=8 CMP_PGA=0.1 CMP_BOX=16:16 \
+prep $RR/box32x16_runs; prep $RR/rev1c/results_T
+env EQL_OUT=$RR/box32x16_runs EQL_WORKERS=8 CMP_PGA=0.1 CMP_BOX=16:16 \
   julia --heap-size-hint=12G --project=. scripts/eql/compare_practice.jl full:1e-5:impermeable
 env EQL_OUT=$RR/rev1c/results_T EQL_WORKERS=8 CMP_PGA=0.1 CMP_BOX=16:16 EQL_REUSE=1 EQL_ASSEMBLY=planned \
   julia --heap-size-hint=12G --project=. scripts/eql/compare_practice.jl full:1e-5:impermeable
-python3 scripts/paper/rev1_tables.py > rev1_tables_output.txt     # section "T7 timing"
+# timings of the rerun (section "T7 timing" of paper_numbers.py, from the four output folders above)
+python3 scripts/paper/paper_numbers.py --only T7 --rev1 $RR/rev1 --rev1b $RR/rev1b --box32 $RR/box32x16_runs --rev1c $RR/rev1c
+# timings of the paper (stored results, defaults under results/paper/)
+python3 scripts/paper/paper_numbers.py --only T7
 ```
 
-Times depend on the machine. The paper values were measured on one AMD EPYC 7702P node.
+Times depend on the machine. The paper values were measured on one AMD EPYC 7702P node; without the folder options,
+`paper_numbers.py` prints these archived timings, not those of a rerun.
 
-`rev1_tables.py` prints all its sections. It reads the folders `review_runs`, `rev1`, `rev1b` and `rev1c` (options
-`--review`, `--rev1`, `--rev1b`, `--rev1c`; defaults under `results/paper/`). These folders must be complete, so run
-it on the stored results or on a complete rerun.
+Without `--only`, `paper_numbers.py` prints all its sections. It then reads the folders `box32x16_runs`, `rev1`,
+`rev1b` and `rev1c` (options `--box32`, `--rev1`, `--rev1b`, `--rev1c`; defaults under `results/paper/`), which must be
+complete, so run it on the stored results or on a complete rerun. `--only T4,T7` prints only the named sections and
+reads only their files.
 
 ## Table 4 (soils)
 
@@ -221,8 +250,8 @@ distributed, so panel (c) is reproduced from the stored figure data.
 | Rows | Command | Status |
 |---|---|---|
 | G1-G17, G71, G72 | `julia --project=. runtests.jl g{1..17} g71 g72` | executable gates. G1 needs gfortran and the Fortran routine in `test/fortran`. G5-G7, G9, G10 and G72 compare with closed-form values stored in `test/oracles/tust_recorded.json` |
-| G74-G79, G93-G98, G100 | `env POROWAVE_REGRESSION=0 julia --project=. runtests.jl g{74..79} g{93..98} g100` | executable gates |
-| G57, G58, G59, G61, inclined SV, partially permeable liner | drivers not part of the release | stored results only (Supplementary Material) |
+| G74-G79, G93-G98, G100 | `julia --project=. runtests.jl g{74..79} g{93..98} g100` | executable gates |
+| G54-G59, G61, inclined SV, partially permeable liner | drivers not part of the release | stored results only (Supplementary Material; `results/paper/verification`, indexed in `results/paper/README.txt`; final G58 and G59 records in `results/paper/runs/fifth_followup_summary.json`) |
 | Published solutions (Bobet 2003, Mei 1984, Hasheminejad 2008) | | stored results (Supplementary Material) |
 | Shallow tunnel, second implementation (Abaqus user elements) | | stored results only |
 | Soil column against pyStrata | see below | rerunnable |
@@ -230,9 +259,32 @@ distributed, so panel (c) is reproduced from the stored figure data.
 | Earthquake checks A(a)-A(d) | `scripts/eql/a_freefield.jl`, `a3_undrained.jl`, `b_timedomain.jl`, `a3_elcentro.jl`, each with `EQL_OUT` set | rerunnable |
 | Column checks B(a)-B(c) | `scripts/eql/eql_column.jl` (Setup) | rerunnable |
 | Tunnel checks B(c)-2D, B(d), B(e) | `prep $RR/P2CK; env EQL_OUT=$RR/P2CK EQL_ZONE=ramp:2:2 EQL_WORKERS=12 julia --project=. scripts/eql/eql_2d.jl small` (and `ff`); `mesh`, `mesh2` and `demo` in `$RR/P2B` | rerunnable. One sweep of 110 frequencies took 60 s (level 0), 114 s (level 1) and 228 s (level 2) on 12 workers |
-| Liners of any shape (a)-(c) | `test/shapes_static.jl`, `test/shapes_compare_static.jl`, `python/independent_static/run_cases.py`, `test/shapes_assess.jl` | scripts and stored results |
-| Six-mesh uncertainty, circular liner | `env VERIF2_OUT=$RR/verif2 julia --project=. scripts/verif2/gci4.jl h2_kD1e-5`, then `h2_kD1e-3`, then `scripts/verif2/assess_gci_pml.jl` → `gci4.json` | rerunnable; large meshes, several hours |
-| Six-mesh uncertainty, horseshoe | `test/shapes_dynamic.jl` levels, `test/shapes_assess.jl` | scripts and stored results |
+| Liners of any shape (a)-(c) | `test/shapes_static.jl`, `python/independent_static/run_cases.py`, `test/shapes_compare_static.jl`, `test/shapes_dynamic.jl` (`ci_gen` at level 1.0 and `ci_sv` at level 1.6, for check (c)), `test/shapes_assess.jl`, in the order given below | scripts and stored results (`results/paper/verification/shapes`) |
+| Six-mesh uncertainty, circular liner | `env VERIF2_OUT=$RR/verif2 julia --project=. scripts/verif2/gci4.jl h2_kD1e-5`, then `h2_kD1e-3`, then `scripts/verif2/assess_gci_pml.jl` → `gci4.json` | rerunnable; large meshes, several hours. Six meshes are computed; the reported uncertainty is the fit to the finest four (`ls_finest4`). The key `budget` of the stored `gci4.json` (the uncertainty budget of the Supplementary Material) is archive-only: it was added from these results and is not written by the scripts |
+| Six-mesh uncertainty, horseshoe | `for c in hs_sv hs_ray; do env POROWAVE_RESULTS=$RR/shapes6 SHAPES_CASE=$c SHAPES_LEVELS=0.8,1.0,1.25,1.6,2.0,2.5 julia --project=. test/shapes_dynamic.jl; done`, then `env POROWAVE_RESULTS=$RR/shapes6 julia --project=. test/shapes_assess.jl`. Without `SHAPES_LEVELS`, `shapes_dynamic.jl` uses the four levels of Table 8 | scripts and stored results |
+
+Checks of the liners of any shape, in dependency order (needs Gmsh with its Python API, NumPy and SciPy for the
+independent program, and MUMPS for `shapes_dynamic.jl`). Check (a) is the ellipse against Inglis; check (b) compares
+the finest PoroWave level with the independent program on four meshes (`INDEP_LEVELS=4`; the default is three), as in
+the stored verdict. Check (c) compares the circular liner on the general path (`ci_sv`, level 1.6) with the circular
+liner on the mesh of the built-in generator (`ci_gen`, level 1.0); both runs must be in the results directory of the
+assessor, which otherwise leaves out the comparisons (c1) and (c2) without an error:
+
+```bash
+SS=$RR/shapes_static
+env POROWAVE_RESULTS=$SS SHAPES_STATIC=inglis julia --project=. test/shapes_static.jl        # static/S2a_inglis_verdict.json (check (a))
+env POROWAVE_RESULTS=$SS SHAPES_STATIC=independent julia --project=. test/shapes_static.jl   # static/shapes_definitions.json, static/indep_*.json
+env INDEP_LEVELS=4 python3 python/independent_static/run_cases.py $SS/static/shapes_definitions.json $SS/indep   # 8 cases x 4 meshes
+env POROWAVE_RESULTS=$SS julia --project=. test/shapes_compare_static.jl                     # S2b_independent_verdict.json (check (b))
+env POROWAVE_RESULTS=$SS SHAPES_CASE=ci_gen julia --project=. test/shapes_dynamic.jl         # dynamic/ci_gen_1.0.json (default level 1.0)
+env POROWAVE_RESULTS=$SS SHAPES_CASE=ci_sv SHAPES_LEVELS=1.6 julia --project=. test/shapes_dynamic.jl   # dynamic/ci_sv_1.6.json
+env POROWAVE_RESULTS=$SS julia --project=. test/shapes_assess.jl                             # S4_dynamic_assessment.json, entries c1, c2 (check (c))
+```
+
+Without `SHAPES_STATIC`, `shapes_static.jl` runs only check (a). Compare with
+`results/paper/verification/shapes/S2a_inglis_verdict.json`, `S2b_independent_verdict.json` and the entries `c1` and
+`c2` of `S4_dynamic_assessment.json`. With only the two circle runs in `$SS`, the assessor reports the other cases of
+`S4_dynamic_assessment.json` as missing; they come from the dynamic runs of Table 8 and of the six-mesh uncertainty.
 
 pyStrata comparison (4 threads; minutes):
 
@@ -254,7 +306,7 @@ python python/opensees_horseshoe.py results/paper/fig5 $RR/rev1/opensees_hs.json
 
 ```bash
 prep $RR/P2
-# standard analyses (32 x 16 m box, levels 0-2; 96 x 16 m box, level 0)
+# standard analyses (64 x 16 m box, levels 0-2; 96 x 16 m box, level 0)
 camp $RR/P2 std
 camp $RR/P2 std CMP_LEVEL=1 EQL_WORKERS=12
 camp $RR/P2 std CMP_LEVEL=2 EQL_WORKERS=12
@@ -290,9 +342,10 @@ NS_DEPTH=1.4 python3 scripts/paper/near_surface.py $RR/P2/C_full_1e-5_impermeabl
 
 The stored folder `P2` also holds radial-zone runs for the other seven cases at level 0, and for kD = 1e-7 and
 1e-5 m/s (impermeable liner) and 1e-2 m/s (both liners) at level 1. These runs use the same command with the case
-and level changed. The job lines of the tolerance, narrowed-box and Jacobian runs are not traced; the commands above
-reproduce the names of the stored files. `scripts/eql/region_check.jl <runs in order of increasing region>` applies
-the region check of the program to such a set of runs.
+and level changed. The commands of the tolerance, narrowed-box and Jacobian runs were reconstructed from the recorded
+options and output file names; the original command lines were not kept. Check a rerun against the configuration
+fields of each stored result. `REGION_TOL=0.01 julia --project=. scripts/eql/region_check.jl <runs in order of
+increasing region>` applies the region check of the program, with the 1 % tolerance of the paper, to such a set of runs.
 
 0.4 g paragraph (stored folder `P2G4`; cost not recorded; not traced line by line):
 
@@ -335,7 +388,7 @@ python3 scripts/paper/closed_form_rows.py results/paper/eql_raw                 
 
 The total-stress two-dimensional row is the full analysis with update at kD = 1e-7 m/s and an impermeable liner.
 There are 17 analyses at level 0; each is estimated at 10-20 min on 10 processes. `closed_form_rows.py` reads
-`Bb_column_0.1g_profile.csv` and `C_std_L0.json` (folder as for the liquefaction check).
+`Bb_column_0.1g_profile.csv` and `Bb_column_0.4g_profile.csv` (folder as for the liquefaction check).
 
 Further analyses quoted in Section 6.1 (kD = 1e-5 m/s, impermeable liner, level 0; each run as `camp $RR/P2 std <VAR>`,
 `camp $RR/P2 full:1e-5:impermeable CMP_NOLOCAL=1 <VAR>` and `camp $RR/P2 full:1e-5:impermeable EQL_DIAG=_diagall EQL_DIAG_ALL=1 <VAR>`):
@@ -372,8 +425,8 @@ Each row runs `camp $RR/P2 std <VAR>` and `camp $RR/P2 full:1e-5:impermeable EQL
 | Full depth, G0 at the base | `EQL_GMAX=0.5 EQL_GMAX_BELOW=power EQL_GMAX_REF=20` |
 
 Values come from `dump_results.py`, files `*_diagall_{gxy,goct,rg0p5,rg0p7,gmax0p5,gmax0p5_gfull,gmax0p5_gref20_gfull}_pga0p1.json`
-and the standard analyses with the same tag. The job lines of these full analyses are not traced; the settings above
-reproduce the names of the stored files.
+and the standard analyses with the same tag. The commands of these full analyses were reconstructed from the recorded
+options and output file names; check a rerun against the configuration fields of each stored result.
 
 ## Figure 7 and Section 6.2 (El Centro record, linear soil)
 
@@ -405,7 +458,7 @@ Peak memory per process was 1.6 GB. The 0.4 g values of the Supplementary Materi
 mkdir -p $RR/rev1/shapes
 for c in hs_sv ci_sv hs_sv_rc050 hs_sv_rc0125 hs_sv_ri2_rc050 hs_sv_rw3; do
   env POROWAVE_RESULTS=$RR/rev1/shapes SHAPES_CASE=$c julia --project=. test/shapes_dynamic.jl; done   # dynamic/<case>_<level>.json, meshes/
-python3 scripts/paper/rev1_tables.py --rev1 $RR/rev1     # section "T4 horseshoe profiles"; the other sections need the stored folders
+python3 scripts/paper/paper_numbers.py --rev1 $RR/rev1 --horseshoe-only   # section "T4 horseshoe profiles", from $RR/rev1/shapes/dynamic
 ```
 
 Each profile is meshed at four levels with Gmsh (`scripts/gmsh_general_openings.py`). The cost was not recorded.
@@ -426,7 +479,8 @@ The plotting step prints max|w|/A for the three cases. The cost of the run was n
 ## Table 9 (effect of drainage)
 
 - Rayleigh-wave columns: `julia --project=. scripts/chi_sweep.jl` → `results/chi_sweep/chi_sweep.json` and
-  `chi_sweep.md`. The run covers five conductivities with two meshes each, about 190 000 unknowns per mesh.
+  `chi_sweep.md`. The run covers five conductivities with two meshes each: 121 953-126 305 unknowns on the coarse
+  and 187 162-193 690 on the fine meshes (stored: `results/paper/verification/table9_rayleigh/chi_sweep.json`).
 - SV and fast-P columns: stored results only, in `results/paper/body` (`body_application.csv`). Of the drivers, only
   the shared definitions `test/g70_body_common.jl` are part of the release.
 

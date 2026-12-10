@@ -1,4 +1,4 @@
-# G97 revision R1 (Dec 2026): the equivalent-linear update as a map of the log effective strain, and the Arnoldi
+# G97: the equivalent-linear update as a map of the log effective strain, and the Arnoldi
 # estimate of the eigenvalues of its Jacobian.
 #  (a) eql_strain_map(s1) reproduces the second solve of eql_tunnel (variable = :strain, relax 1, zone weights), where
 #      s1 = log(Rgamma gamma_max) of the first solve: peak strains, G/G0 and damping agree to round-off; a plain run

@@ -120,7 +120,7 @@ rec71 = Dict{String,Any}("status" => "PASS")
     @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; relax=0.0)
     @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; relax=1.2)
     rec71["relaxed_update"] = Dict("midpoint" => P.relaxed_update(o, nw, 0.5))
-    # plan Phase 2 (11 Nov 2026): patch averaging of the strain, Anderson acceleration, option checks
+    # patch averaging of the strain, Anderson acceleration, option checks
     S, ar = P.patch_average_operator(md)
     @test size(S, 1) == length(md.soil_int) && all(ar .> 0)
     @test maximum(abs.(sum(S; dims=2) .- 1)) < 1e-14                       # weights of each patch sum to one
@@ -141,7 +141,7 @@ rec71 = Dict{String,Any}("status" => "PASS")
     @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; average=:node)
     @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; measure=:mean)
     @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; anderson=-1)
-    @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; variable=:modulus)   # Phase 2b option check
+    @test_throws ArgumentError P.eql_tunnel(md, colr, i -> c, spr, [0.5, 1.0]; variable=:modulus)   # option check
     @test P.GAMMA_FLOOR > 0 && log(P.GAMMA_FLOOR) < log(1e-6)
     rec71["phase2"] = Dict("anderson_iterations" => itA, "plain_iterations" => itP)
     save_result("g71_eql_units", rec71)

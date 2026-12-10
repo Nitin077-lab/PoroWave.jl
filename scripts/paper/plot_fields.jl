@@ -102,7 +102,7 @@ end
 norm(v) = sqrt(sum(abs2, v))
 
 """Rows = cases. Column 1: pore pressure (induced p - p_ff, or total p); column 2: relative fluid displacement |w|
-with flow arrows. Common colour scales per column. Instant = peak positive wall pore pressure."""
+with flow arrows. Common colour scales per column. Instant = sampled phase of the peak liner thrust (phase_of_peak)."""
 function regime_figure(names; out = "fields_regimes", pressure = :induced, labels = nothing)
     ds = [load(nm) for nm in names]; phis = [phase_of_peak(d) for d in ds]
     P = []; Wf = []

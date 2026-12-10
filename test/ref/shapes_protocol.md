@@ -48,6 +48,8 @@ peak hoop stress covers its actual error.
 
 **(b) Independent static code.** `python/independent_static/indep_static_fe.py` (written from scratch: own
 geometry, unstructured P2 triangles, Taylor-Hood P2/P1 ground in the undrained limit, own section integration).
+[Release note: the code used for the verdict of (b) has a P2+bubble ground with discontinuous P1 pressure in the
+undrained limit; see the note on check (b), first independent run, below.]
 H and RR(0.2), bonded lining, outer circle R_out = 20 m with the uniform far-field displacement, drained
 (nu = 0.3) and ideal undrained (nu = 0.5), pure shear tau = 100 kPa and uniaxial sigma_yy = -100 kPa (8 cases).
 PoroWave static load path at its finest level against the independent code at its finest mesh. Pass if
@@ -127,3 +129,63 @@ results `S2/indep_v1` for the record. Criteria are unchanged.
   given for every check beside the direct sections; the criteria are applied to both and both are reported.
 * The Reference watchdog of 23 October summed the RSS once per thread; the kills of the generator circle at
   "16 GB" and of gates g9/g10 were at true RSS of about 8 GB. The generator circle was rerun (11.0 GB true peak).
+
+## Addendum 4 (26 October 2026, before the reruns of (b), (c1), (c2) and (d) listed here)
+
+The physical criteria of (b), (c1), (c2) and (d) are unchanged. This addendum changes the observer used as the
+default for general walls, restores two numerical choices that Addenda 1 and 2 had reduced, and adds a patch
+recovery to the independent reference.
+
+* **Default lining observer for general walls.** The direct sections (`curved_beam_sections`) sample the
+  stresses at the stations where they are requested. On the default stations these are element edges and
+  mid-side lines of the Q9 lining, where quadratic elements are least accurate (an O(h^2) error that changes
+  sign from element to element). In the first (c1) run the direct thrust differed from `ring_resultants` by
+  0.34 % at the element mid-angles. The Barlow sections of Addendum 3 differed by 1e-6. The default observer is
+  now `curved_beam_recovered`:
+  - sections along the local wall normal at the two tangential Barlow stations of every lining column, i.e. the
+    projections of z = -+1/sqrt(3) of the ground-side lining edge;
+  - 2-point Gauss-Legendre integration through every crossed lining element. On a structured lining these are
+    the 2 x 2 Gauss points of the Q9 elements, and the rule is exact for the element's polynomial
+    through-thickness stress;
+  - interpolation in wall arc length between the Barlow stations by local cubic Lagrange interpolation over the
+    four nearest stations. A stencil never crosses a curvature jump. At a jump the two one-sided values are
+    averaged.
+
+  The wall stresses of the ground (`hoop`, normal stress and shear on the wall) are recovered in the same way on
+  the ground-side wall edges (`boundary_recovered`). The wall pore pressure is a continuous nodal field and
+  remains the direct sample. The direct sections, the linear Barlow recovery of Addendum 3 and the direct wall
+  samples are reported as diagnostics; the criteria are applied to the default observer. The observer of
+  generator circles (`ring_resultants`) is unchanged.
+* **(c1) stations.** `ring_resultants` labels its angles rounded to 1e-6 rad. The curved-beam observers are
+  evaluated at the exact nodal angles of the lining-outer nodes. A rounded label lies up to 2e-6 m off a column
+  boundary, where a one-sided value would be taken. The criterion location is unchanged: the element mid-angles.
+  The all-angle difference is reported as a diagnostic.
+* **(c) generator reference.** Addendum 2 replaced the declared generator circle (Nth = 256, 8 lining layers,
+  first wall step 0.004 m) after the faulty watchdog had stopped it. The true peak of the replacement
+  (Nth = 192) was 5.8 GB. The declared mesh is restored for (c1) and (c2). The general Gmsh level of (c2) remains
+  rho = 1.6 (Addendum 1).
+* **(d) levels.** Addendum 1 reduced the declared levels on a memory forecast that had been over-counted by the
+  same watchdog fault. The true peak at rho = 1.6 was 6.6 GB. (d) now uses six levels: rho = 0.8, 1.0, 1.25,
+  1.6, 2.0 and 2.5, with the same base mesh rule. The E&H procedure is applied to all six levels, so the
+  least-squares order is fitted over a refinement ratio of 3.1. If the rho = 2.5 job exceeds the 15 GiB limit,
+  the five levels 0.8-2.0 are used. The result over the four levels of Addendum 1 is reported for comparison
+  only. The demonstration remains at rho = 1.6 for both shapes.
+* **(b) independent reference.** The pointwise P2 stresses of the independent code are piecewise linear on
+  structured triangles with alternating diagonals. In the first run they changed by 0.5-2 % between its two
+  finest meshes. The reference quantities are now taken from the code's own patch recovery:
+  - least-squares fits of the stresses at the 7 quadrature points of every element, in the local wall frame;
+  - a patch of +-3.5 local wall element lengths that never crosses a curvature jump;
+  - lining: quadratic in arc length x cubic through the thickness, integrated over the thickness for N, M and V;
+  - ground: quadratic x quadratic in arc length and wall distance, with a patch depth equal to its half-width,
+    evaluated on the wall for the hoop stress.
+
+  The half-width was chosen from 1.5, 2.0, 2.5 and 3.5 element lengths by the reference's own self-change on two
+  development cases (rr05 drained shear, hs ideal undrained shear; three meshes each), before any comparison with
+  PoroWave. With 3.5 the self-change between the two finest meshes was 0.21 / 0.03 / 0.35 % (N / M / hoop, rr05)
+  and 0.03 / 0.01 / 0.11 % (hs). A fourth, finer independent mesh is added (h_wall = 0.025/3.375 m). If a case
+  exceeds the 15 GiB job limit, its three meshes are used. The pointwise values are kept as diagnostics, and the
+  PoroWave side uses its default observer. The sufficiency rule of the reference is unchanged: self-change
+  <= 0.3 % of each peak between its two finest meshes. The target of this rerun is <= 0.1 %. A quantity whose
+  reference fails the rule is reported as insufficient for that quantity, not as a pass.
+* **Logs and memory.** One log per job attempt (`logs/<name>.a<k>.log`, never overwritten). The Julia
+  `--heap-size-hint` is 8 GB in every launch script, and the 15 GiB per-job watchdog is unchanged.

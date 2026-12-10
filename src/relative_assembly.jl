@@ -1,4 +1,4 @@
-# Assembly in relative-flow unknowns (work package 13 of planning/ROBUST_SOLVER_PLAN_20261113.md).
+# Assembly in relative-flow unknowns.
 #
 # The default element matrix is written in the solid and fluid displacements U and W. The viscous drag enters all four
 # U/W blocks as +-i w bD M. In ground of low conductivity (clay, kD <= 1e-10 m/s) these terms are 1e8 to 1e12 times

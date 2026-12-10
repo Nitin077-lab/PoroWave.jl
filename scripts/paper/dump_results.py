@@ -1,4 +1,4 @@
-"""Dump every result of compare_practice.jl in <dir> into one table (revision R1, final campaign results_P2).
+"""Dump every result of compare_practice.jl in <dir> into one table (folders P2 and P2G4 of Sections 4.4 and 6.1).
 One row per file and analysis (undrained / drained / full): peak N (kN/m), M (N m/m), dD (mm), p_wall (kPa), the
 region summary of the update (M, GG_min_near, GG_crown) when present, converged flag, iterations and PML ratio.
 Usage: python3 dump_results.py <dir> [<dir> ...] > results_dump.tsv
@@ -27,7 +27,7 @@ for d in sys.argv[1:]:
                 rs = x.get("region_summary", {}) or {}
                 print("\t".join(str(v) for v in [
                     os.path.basename(f), pga, lab,
-                    f"{peak(x, 'N', 1e-3):.4f}", f"{peak(x, 'M'):.2f}", f"{peak(x, 'dD', 1e3):.4f}",
-                    f"{peak(x, 'p_wall', 1e-3):.4f}",
-                    f"{rs.get('GG_min_near', float('nan')):.4f}", f"{rs.get('GG_crown', float('nan')):.4f}",
+                    repr(peak(x, 'N', 1e-3)), repr(peak(x, 'M')), repr(peak(x, 'dD', 1e3)),
+                    repr(peak(x, 'p_wall', 1e-3)),
+                    repr(rs.get('GG_min_near', float('nan'))), repr(rs.get('GG_crown', float('nan'))),
                     x.get("converged", ""), x.get("iterations", ""), r.get("pml_ratio", "")]))

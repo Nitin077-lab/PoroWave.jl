@@ -1,4 +1,4 @@
-# Revision R1 (Dec 2026), reviewer 2 point 2: cost of one frequency of the earthquake model (box 32 x 16 m, level 0,
+# Cost of one frequency of the earthquake model (box 32 x 16 m, level 0,
 # undrained sand, bonded reference liner): assembly, DRM load, constraint reduction, MUMPS analysis, factorization,
 # solve and the accuracy check, at three frequencies. Single thread. Output bench_phases.json.
 include(joinpath(@__DIR__, "common.jl"))
@@ -6,7 +6,7 @@ include(joinpath(@__DIR__, "levels.jl"))
 using MUMPS
 P.load_solver_backend(:mumps)
 soil = eql_sand(kD=1e-5)
-# revision R1 efficiency study: BENCH_LEVEL (default 0) and the box of CMP_BOX; BENCH_BLR = 0 (default) | 1 (MUMPS block
+# Efficiency options: BENCH_LEVEL (default 0) and the box of CMP_BOX; BENCH_BLR = 0 (default) | 1 (MUMPS block
 # low-rank factorization, ICNTL(35)=2) with BENCH_BLR_EPS (CNTL(7), default 1e-12); MUMPS threads via OPENBLAS_NUM_THREADS
 const BL = parse(Int, get(ENV, "BENCH_LEVEL", "0"))
 const BLR = get(ENV, "BENCH_BLR", "0") == "1"; const BLR_EPS = parse(Float64, get(ENV, "BENCH_BLR_EPS", "1e-12"))

@@ -81,7 +81,6 @@ damping_ratio(t::TableCurves, gamma) = table_interp(t, t.xi, gamma)
 Curves of a soil whose small-strain modulus is f times the reference modulus G0 of the base material (the solvers
 form the secant modulus as ratio x G0): modulus_ratio = f x G/Gmax(gamma) of `curves`, damping unchanged. With
 `gmax_factor` it gives a depth-dependent (stress-dependent) small-strain stiffness profile, f = Gmax(z)/G0.
-Revision R1 (Dec 2026).
 """
 struct GmaxScaled{C}
     curves::C

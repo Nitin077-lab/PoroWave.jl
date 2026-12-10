@@ -7,8 +7,7 @@
 # host, ran with POROWAVE_REGRESSION=0 (a pending contract cannot pass a regression run), selected the gate and
 # reports it PASS; the gate's test file (`producer`) and the pending contract itself are byte-identical to the files
 # hashed in the run's provenance; every value exists, is numeric and finite, and every rtol = 0 entry is an integer.
-# A contract that is already frozen is never rewritten. Never run by the test suite. See ref/README.md, section
-# "Revision R1 gates (Dec 2026)".
+# A contract that is already frozen is never rewritten. Never run by the test suite. See ref/README.md.
 using JSON3, SHA, Dates
 include(joinpath(@__DIR__, "regression.jl"))
 using .PoroWaveRegression: resolve_path, numeric_flat, REF_DIR
@@ -49,7 +48,7 @@ for gate in ARGS[4:end]
     end
     out = (; schema_version=1, gate, record=String(ref.record), rtol=ref.rtol, values_status="frozen", producer, entries,
            case_identity_contract=Any[],
-           source=(; baseline_class="new gate, first reference (revision R1, December 2026)",
+           source=(; baseline_class="new gate, first reference (December 2026)",
                    host=String(prov.host), run_id=String(prov.run_id), run_dir=rundir, commit,
                    record_sha256=bytes2hex(sha256(recbytes)), producer_sha256=filehash(producer),
                    pending_contract_sha256=bytes2hex(sha256(contract_bytes)), julia=String(prov.julia),

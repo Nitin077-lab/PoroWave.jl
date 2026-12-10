@@ -1,4 +1,4 @@
-# Figures 2 and 4-7 of the rewritten solver paper (CairoMakie). Run with the figure environment:
+# Figures 2 and 5-8 of the paper (CairoMakie). Run with the figure environment:
 #   julia --project=<figenv> figs_rewrite.jl <data dir> <out dir> meshes|verification|elcentro|practice|shapes|all
 # <data dir> holds the exports of eql_fields.jl (fig_eql_full5.jls, fig_eql_std.jls), shapes_fields.jl
 # (fig_shapes_hs_sv.jls, fig_shapes_ci_sv.jls), verif_export.jl (verif_*.csv) and the stored campaign records
@@ -8,7 +8,7 @@ using CairoMakie, LaTeXStrings, MathTeXEngine, Serialization, DelimitedFiles, JS
 const DATA = ARGS[1]; const OUTD = ARGS[2]; const WHAT = length(ARGS) > 2 ? ARGS[3] : "all"
 const MM = 72 / 25.4
 const W = 160MM                                          # full width
-const C = (blue=colorant"#0072B2", orange=colorant"#D55E00", green=colorant"#009E73", purple=colorant"#CC79A7",
+const C = (blue=colorant"#000080", orange=colorant"#C00000", green=colorant"#009E73", purple=colorant"#CC79A7",
            sky=colorant"#56B4E9", black=colorant"#000000", grey=RGBf(0.45, 0.45, 0.45))
 const LINC = RGBf(0.38, 0.38, 0.38)                      # lining
 const REGC = Dict("interior" => RGBf(0.985, 0.835, 0.66), "layer" => RGBf(0.55, 0.55, 0.55),
@@ -154,13 +154,13 @@ function fig_meshes()
     savefig(fig, "fig_meshes")
 end
 
-# --------------------------------------------------------------------------------------------- Fig. 4 verification
+# --------------------------------------------------------------------------------------------- Fig. 5 verification
 function fig_verification()
     J = JSON.parsefile(joinpath(DATA, "verification_fe_series.json"))
     fig = Figure(size=(W, 0.74W))
     ga = fig[1, 1] = GridLayout(); gb = fig[1, 2] = GridLayout(); gc = fig[2, 1] = GridLayout(); gd = fig[2, 2] = GridLayout()
     # (a) lined cavity, SV wave kR = 0.5, impermeable lining: wall pore pressure and thrust around the lining
-    ax = Axis(ga[1, 1]; xlabel=L"\theta\ (^\circ)", ylabel="normalised amplitude", xticks=0:90:360, limits=(0, 360, 0, 1.42))
+    ax = Axis(ga[1, 1]; xlabel=L"\theta\ (^\circ)", ylabel="normalized amplitude", xticks=0:90:360, limits=(0, 360, 0, 1.42))
     cs = J["cases"]["SV_imp"]["quantities"]
     for (q, col, lab) in (("N", C.blue, L"|N|/(G|k|AR)"), ("p", C.orange, L"|p|/(G|k|A)"))
         Q = cs[q]; th = Float64.(Q["theta_deg"])
@@ -171,7 +171,7 @@ function fig_verification()
         text!(ax, q == "N" ? 90.0 : 180.0, q == "N" ? 1.12 : 0.70; text=lab, color=col, fontsize=8, align=(:center, :bottom))
     end
     elem = [LineElement(color=:black, linewidth=1.1), MarkerElement(marker=:circle, color=:white, strokecolor=:black, strokewidth=0.9, markersize=4.6)]
-    axislegend(ax, elem, ["series solution", "program"]; position=(:right, :top), labelsize=8, patchsize=(12, 6))
+    axislegend(ax, elem, ["series solution", "PoroWave"]; position=(:right, :top), labelsize=8, patchsize=(12, 6))
     letter!(ax, "a"; patch=false)
     # (b) horseshoe lining, drained ground, far-field pure shear 100 kPa: thrust and moment along the lining
     A = csvread("indep_hs_drained_shear.csv"); G = csvread("verif_hs_geometry.csv"); Jn = csvread("verif_hs_joins.csv")
@@ -181,7 +181,7 @@ function fig_verification()
     thb = mod.(rad2deg.(atan.(G["y"] .- cen[2], G["x"] .- cen[1])), 360); o = sortperm(thb)
     thj = mod.(rad2deg.(atan.(Jn["y"] .- cen[2], Jn["x"] .- cen[1])), 360)
     axn = Axis(gb[1, 1]; ylabel=L"N\ \mathrm{(kN/m)}", xticks=0:90:360, limits=(0, 360, nothing, nothing), xticklabelsvisible=false)
-    axm = Axis(gb[2, 1]; xlabel=L"\theta\ (^\circ)", ylabel=L"M\ \mathrm{(kN\,m/m)}", xticks=0:90:360, limits=(0, 360, nothing, nothing))
+    axm = Axis(gb[2, 1]; xlabel=L"\theta\ (^\circ)", ylabel=L"M_l\ \mathrm{(kN\,m/m)}", xticks=0:90:360, limits=(0, 360, nothing, nothing))
     for (axq, pw, ind, sc) in ((axn, "N_PW", "N_ind", 1e-3), (axm, "M_PW", "M_ind", 1e-3))
         vlines!(axq, thj; color=(:black, 0.35), linewidth=0.5, linestyle=:dot)
         lines!(axq, thb[o], A[ind][o] .* sc; color=C.blue, linewidth=1.1)
@@ -189,7 +189,7 @@ function fig_verification()
         scatter!(axq, thb[ii], A[pw][ii] .* sc; color=:white, strokecolor=C.blue, strokewidth=0.9, markersize=4.2)
     end
     elb = [LineElement(color=C.blue, linewidth=1.1), MarkerElement(marker=:circle, color=:white, strokecolor=C.blue, strokewidth=0.9, markersize=4.2)]
-    axislegend(axm, elb, ["independent code", "program"]; position=(:left, :bottom), labelsize=8, patchsize=(12, 6))
+    axislegend(axm, elb, ["authors’ static FE program", "PoroWave"]; position=(:left, :bottom), labelsize=8, patchsize=(12, 6))
     rowgap!(gb, 3)
     letter!(axn, "b"; patch=false)
     # (c) unlined elliptical opening (a = 2 m, b = 1 m), uniaxial vertical stress: wall hoop stress vs Inglis
@@ -201,7 +201,7 @@ function fig_verification()
     ii = o[1:12:end]
     scatter!(axc, thc[ii], I["hoop_fe"][ii] ./ s0; color=:white, strokecolor=C.blue, strokewidth=0.9, markersize=4.2)
     elc = [LineElement(color=C.blue, linewidth=1.1), MarkerElement(marker=:circle, color=:white, strokecolor=C.blue, strokewidth=0.9, markersize=4.2)]
-    axislegend(axc, elc, ["Inglis (exact)", "program"]; position=(0.14, 0.32), labelsize=8, patchsize=(12, 6))
+    axislegend(axc, elc, ["Inglis (exact)", "PoroWave"]; position=(0.14, 0.32), labelsize=8, patchsize=(12, 6))
     letter!(axc, "c"; patch=false)
     # (d) lined tunnel, Ricker pulse: frequency superposition vs the program's time stepping (HHT)
     B = csvread("b_timedomain_histories.csv")
@@ -215,21 +215,21 @@ function fig_verification()
         lines!(axq, t[keep], B[td][keep] ./ pk; color=C.orange, linewidth=1.0, linestyle=(:dash, :dense))
     end
     eld = [LineElement(color=C.blue, linewidth=1.1), LineElement(color=C.orange, linewidth=1.0, linestyle=(:dash, :dense))]
-    axislegend(axd1, eld, ["frequency superposition", "time stepping (HHT)"]; position=(:right, :top), labelsize=8, patchsize=(14, 6))
+    axislegend(axd1, eld, ["combination of frequencies", "time integration (HHT)"]; position=(:right, :top), labelsize=8, patchsize=(14, 6))
     rowgap!(gd, 3)
     letter!(axd1, "d"; patch=false)
     colgap!(fig.layout, 14); rowgap!(fig.layout, 10)
     savefig(fig, "fig_verification")
 end
 
-# --------------------------------------------------------------------------------------------- Fig. 5 El Centro
+# --------------------------------------------------------------------------------------------- Fig. 7 El Centro
 function fig_elcentro()
     cases = (("A3_elcentro_kD1.0e-5_histories.csv", C.blue, :solid, L"k_D = 10^{-5}\ \mathrm{m/s}"),
              ("A3_elcentro_kD0.001_histories.csv", C.orange, (:dash, :dense), L"k_D = 10^{-3}\ \mathrm{m/s}"))
     H = [csvread(c[1]) for c in cases]
     t = H[1]["t"]; tmax = 30.0; k = t .<= tmax
     fig = Figure(size=(W, 0.62W))
-    labs = (L"a\ (g)", L"N\ \mathrm{(kN/m)}", L"M\ \mathrm{(kN\,m/m)}", L"p\ \mathrm{(kPa)}")
+    labs = (L"a\ (g)", L"N\ \mathrm{(kN/m)}", L"M_l\ \mathrm{(kN\,m/m)}", L"p\ \mathrm{(kPa)}")
     qs = ("acc_input", "N", "M", "p"); sc = (1 / 9.80665, 1e-3, 1e-3, 1e-3)
     axs = Axis[]
     for (i, q) in enumerate(qs)
@@ -278,8 +278,8 @@ function fig_practice()
         end
         poly!(ax, polys; color=cols, strokecolor=cols, strokewidth=0.35, rasterize=6)
         draw_lining!(ax, d); opening_fill!(ax, d)
-        # FIG_ZONE = "<half-width>:<depth>" draws the fully updated zone when it lies inside the window (the box of the
-        # submission, 16 m wide: 4:8); the revision box (64 m wide) updates the whole window, so nothing is drawn by default
+        # FIG_ZONE = "<half-width>:<depth>" draws the fully updated zone when it lies inside the window (16 x 12 m box:
+        # 4:8); in the 64 x 16 m box of Figure 6 the whole window is updated, so nothing is drawn by default
         if j == 1 && !isempty(get(ENV, "FIG_ZONE", ""))
             zh, zd = parse.(Float64, split(ENV["FIG_ZONE"], ":"))
             lines!(ax, [-zh, -zh, zh, zh], [0.0, -zd, -zd, 0.0]; color=:white, linewidth=0.9, linestyle=(:dash, :dense))
@@ -309,7 +309,7 @@ function fig_practice()
     savefig(fig, "fig_practice")
 end
 
-# --------------------------------------------------------------------------------------------- Fig. 7 shapes
+# --------------------------------------------------------------------------------------------- Fig. 8 shapes
 function fig_shapes()
     D = [deserialize(joinpath(DATA, "fig_shapes_$(k).jls")) for k in ("hs_sv", "ci_sv")]
     R = 2.0
@@ -336,7 +336,7 @@ function fig_shapes()
     # thrust and moment amplitudes along the lining
     gl = fig[2, 1] = GridLayout()
     axn = Axis(gl[1, 1]; ylabel=L"|N|/(G k A R)", xticks=0:45:360, limits=(0, 360, 0, 0.37), xticklabelsvisible=false, height=30MM)
-    axm = Axis(gl[2, 1]; xlabel=L"\theta\ (^\circ)", ylabel=L"|M|/(G k A R^2)", xticks=0:45:360, limits=(0, 360, 0, nothing), height=30MM)
+    axm = Axis(gl[2, 1]; xlabel=L"\theta\ (^\circ)", ylabel=L"|M_l|/(G k A R^2)", xticks=0:45:360, limits=(0, 360, 0, nothing), height=30MM)
     sty = ((C.orange, :solid, "horseshoe"), (C.blue, (:dash, :dense), "circle"))
     for (d, st) in zip(D, sty)
         cx, cy = d["center"]; th = mod.(rad2deg.(atan.(d["y_wall"] .- cy, d["x_wall"] .- cx)), 360); o = sortperm(th)

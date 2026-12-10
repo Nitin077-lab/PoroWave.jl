@@ -1,0 +1,199 @@
+PoroWave 1.0.1: verification runs of the release
+
+All 66 checks of runtests.jl were run on the source tree of release 1.0.1 (Julia 1.12.7, 8 threads per run) on the
+reference computer, on 10 December 2026, in the runs listed below. Each line is the verdict line ("==>") printed by
+runtests.jl. "stored results" is the comparison of the record of the check with its stored results in test/ref
+(unchanged from release 1.0.0; relative tolerance 1e-8). A difference beyond 1e-8 does not fail a check; the
+acceptance criteria of the checks decide PASS or FAIL. For each check that differs, the quantities beyond 1e-8 are
+listed below the verdict lines: relative difference, absolute difference and magnitude of the stored value.
+For G1-G17 this is the required baseline of test/ref/dual_baseline_policy.json.
+
+Run 1 (2026-12-10 06:06 UTC, run identifier 20261210T060618190_329580): tier "portable" (POROWAVE_TEST_TIER=portable)
+  ==> g1 PASS (24.2 s)  stored results: identical within 1e-8
+  ==> g2 PASS (10.5 s)  stored results: identical within 1e-8
+  ==> g4 PASS (40.7 s)  stored results: identical within 1e-8
+  ==> g11 PASS (6.8 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g11_regression.json)
+  ==> g16 PASS (11.8 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g16_regression.json)
+  ==> g17 PASS (10.6 s)  stored results: identical within 1e-8
+  ==> g18 PASS (1.8 s)  stored results: identical within 1e-8
+  ==> g19 PASS (1.5 s)  stored results: identical within 1e-8
+  ==> g20 PASS (1.1 s)  stored results: identical within 1e-8
+  ==> g21 PASS (3.8 s)  stored results: identical within 1e-8
+  ==> g22 PASS (1.5 s)  stored results: identical within 1e-8
+  ==> g23 PASS (8.8 s)  stored results: identical within 1e-8
+  ==> g24 PASS (6.7 s)  stored results: identical within 1e-8
+  ==> g25 PASS (0.7 s)  stored results: identical within 1e-8
+  ==> g27 PASS (1.7 s)  stored results: identical within 1e-8
+  ==> g28 PASS (7.1 s)  stored results: identical within 1e-8
+  ==> g29 PASS (2.6 s)  stored results: identical within 1e-8
+  ==> g30 PASS (2.2 s)  stored results: identical within 1e-8
+  ==> g31 PASS (3.0 s)  stored results: identical within 1e-8
+  ==> g32 PASS (1.4 s)  stored results: identical within 1e-8
+  ==> g33 PASS (33.0 s)  stored results: identical within 1e-8
+  ==> g34 PASS (11.5 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g34_regression.json)
+  ==> g35 PASS (38.5 s)  stored results: identical within 1e-8
+  ==> g36 PASS (23.2 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g36_regression.json)
+  ==> g39 PASS (1.5 s)  stored results: identical within 1e-8
+  ==> g40 PASS (1.7 s)  stored results: identical within 1e-8
+  ==> g71 PASS (22.5 s)  stored results: identical within 1e-8
+  ==> g74 PASS (9.5 s)  stored results: identical within 1e-8
+  ==> g75 PASS (4.9 s)  stored results: identical within 1e-8
+  ==> g76 PASS (29.7 s)  stored results: identical within 1e-8
+  ==> g77 PASS (30.5 s)  stored results: identical within 1e-8
+  ==> g78 PASS (4.5 s)  stored results: identical within 1e-8
+  ==> g79 PASS (7.6 s)  stored results: identical within 1e-8
+  g11: 5 of 20 stored quantities differ beyond 1e-8:
+     rel 4.73e-04  abs 6.18e-11  stored 1.31e-07  column_A_production_1Hz_drained_Q8equal_dytop0.1delta/p/2x2
+     rel 4.36e-05  abs 3.15e-15  stored 7.21e-11  column_A_production_1Hz_drained_Q8equal_dytop0.1delta/U
+     rel 1.14e-07  abs 1.14e-12  stored 1.00e-05  column_A_production_1Hz_drained_Q8equal_dytop0.1delta/WmU
+     rel 6.58e-08  abs 4.31e-13  stored 6.56e-06  column_A_production_1Hz_sealed_mixed_dytop0.1delta/p/nodes
+     rel 3.76e-08  abs 2.46e-13  stored 6.54e-06  column_A_production_1Hz_drained_mixed_dytop0.1delta/p/nodes
+  g16: 1 of 20 stored quantities differ beyond 1e-8:
+     rel 2.67e-05  abs 5.73e-13  stored 2.14e-08  tau1_w0.1/column_drained_mixed/U
+  g34: 2 of 20 stored quantities differ beyond 1e-8:
+     rel 2.10e-02  abs 9.67e-18  stored 4.61e-16  cases[8]/energy_identity
+     rel 3.26e-04  abs 1.51e-19  stored 4.64e-16  cases[4]/energy_identity
+  g36: 1 of 20 stored quantities differ beyond 1e-8:
+     rel 1.81e-03  abs 1.32e-23  stored 7.33e-21  cases[3]/max_cell_defect
+
+Run 2 (2026-12-10 06:06 UTC, run identifier 20261210T060618190_329581): checks named on the command line: G1-G17, G71, G72, G93-G98, G100
+  ==> g1 PASS (24.2 s)  stored results: identical within 1e-8
+  ==> g2 PASS (10.5 s)  stored results: identical within 1e-8
+  ==> g3 PASS (22.3 s)  stored results: identical within 1e-8
+  ==> g4 PASS (29.4 s)  stored results: identical within 1e-8
+  ==> g5 PASS (18.7 s)  stored results: identical within 1e-8
+  ==> g6 PASS (169.0 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g6_regression.json)
+  ==> g7 PASS (46.9 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g7_regression.json)
+  ==> g8 PASS (4.6 s)  stored results: identical within 1e-8
+  ==> g9 PASS (166.1 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g9_regression.json)
+  ==> g10 PASS (149.4 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g10_regression.json)
+  ==> g11 PASS (5.8 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g11_regression.json)
+  ==> g12 PASS (9.0 s)  stored results: identical within 1e-8
+  ==> g13 PASS (30.6 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g13_regression.json)
+  ==> g14 PASS (57.3 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g14_regression.json)
+  ==> g15 PASS (35.0 s)  stored results: identical within 1e-8
+  ==> g16 PASS (11.4 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g16_regression.json)
+  ==> g17 PASS (10.1 s)  stored results: identical within 1e-8
+  ==> g71 PASS (22.4 s)  stored results: identical within 1e-8
+  ==> g72 PASS (17.4 s)  stored results: identical within 1e-8
+  ==> g93 PASS (24.6 s)  stored results: identical within 1e-8
+  ==> g94 FAIL (1.3 s)
+  ==> g95 PASS (986.2 s)  stored results: identical within 1e-8
+  ==> g96 PASS (3.5 s)  stored results: identical within 1e-8
+  ==> g97 PASS (2004.9 s)  stored results: identical within 1e-8
+  ==> g98 PASS (0.6 s)  stored results: identical within 1e-8
+  ==> g100 PASS (278.9 s)  stored results: identical within 1e-8
+  (G94 FAIL: MUMPS was not installed in this run, and G94 named on the command line requires it; Run 3 repeats
+   G94 with MUMPS installed.)
+  g6: 10 of 19 stored quantities differ beyond 1e-8:
+     rel 4.09e-07  abs 5.88e-07  stored 1.44e+00  h10_kD1e-12_wide/phase_eps_over_kR2
+     rel 3.85e-07  abs 7.87e-07  stored 2.04e+00  h2_kD1e-12_fine/phase_eps_over_kR2
+     rel 2.69e-07  abs 8.96e-11  stored 3.32e-04  h2_kD1e-12_fine/dd_shear/err_own_peak_phase_removed
+     rel 2.50e-07  abs 1.13e-10  stored 4.51e-04  h10_kD1e-12_wide/dd_normal/err_own_peak
+     rel 5.96e-08  abs 6.67e-11  stored 1.12e-03  h2_kD1e-12_fine/stt_eff_shear/err_own_peak_phase_removed
+     rel 4.35e-08  abs 1.15e-10  stored 2.64e-03  h10_kD1e-12_wide/p_normal/err_own_peak
+     rel 4.26e-08  abs 9.08e-11  stored 2.13e-03  h2_kD1e-12_fine/p_shear/err_own_peak_phase_removed
+     rel 2.77e-08  abs 3.29e-11  stored 1.19e-03  h10_kD1e-12_wide/stt_eff_normal/err_own_peak
+     rel 2.10e-08  abs 1.30e-11  stored 6.19e-04  h2_kD1e-12_fine/stt_eff_normal/err_own_peak
+     rel 1.64e-08  abs 1.19e-11  stored 7.26e-04  h2_kD1e-12_fine/dd_normal/err_own_peak
+  g7: 7 of 18 stored quantities differ beyond 1e-8:
+     rel 1.83e-06  abs 1.61e-09  stored 8.80e-04  undrained_fine/hoop_normal/err_even_over_peak
+     rel 1.32e-06  abs 8.33e-10  stored 6.30e-04  undrained_base/dd_normal/err_even_over_peak
+     rel 1.04e-06  abs 1.61e-09  stored 1.55e-03  undrained_fine/p_normal/err_even_over_peak
+     rel 8.87e-07  abs 8.78e-10  stored 9.89e-04  undrained_base/hoop_normal/err_even_over_peak
+     rel 3.55e-07  abs 8.82e-10  stored 2.49e-03  undrained_base/p_normal/err_even_over_peak
+     rel 2.28e-07  abs 3.32e-10  stored 1.46e-03  undrained_base/hoop_shear/err_even_over_peak
+     rel 7.59e-08  abs 3.33e-10  stored 4.38e-03  undrained_base/p_shear/err_even_over_peak
+  g9: 5 of 20 stored quantities differ beyond 1e-8:
+     rel 2.33e-07  abs 2.05e-10  stored 8.78e-04  undrained_h2_base/N/normal_err_own
+     rel 2.13e-07  abs 2.10e-10  stored 9.86e-04  undrained_h2_base/p_wall/normal_err_own
+     rel 1.94e-07  abs 2.10e-10  stored 1.08e-03  undrained_h2_base/M/normal_err_own
+     rel 6.67e-08  abs 3.85e-11  stored 5.77e-04  undrained_h10_base/N/normal_err_own
+     rel 4.90e-08  abs 4.35e-11  stored 8.87e-04  undrained_h10_base/p_wall/normal_err_own
+  g10: 10 of 20 stored quantities differ beyond 1e-8:
+     rel 4.87e-03  abs 3.34e-19  stored 6.86e-17  drained_h2_fine/interface_gap_rel
+     rel 1.00e-06  abs 6.19e-10  stored 6.17e-04  undrained_h2_fine/stt_wall/normal_err_own
+     rel 7.23e-07  abs 6.20e-10  stored 8.57e-04  undrained_h2_fine/p_wall/normal_err_own
+     rel 6.58e-07  abs 6.25e-10  stored 9.51e-04  undrained_h2_fine/M/normal_err_own
+     rel 5.83e-07  abs 1.94e-10  stored 3.32e-04  undrained_h10_fine/stt_wall/normal_err_own
+     rel 4.19e-07  abs 6.12e-10  stored 1.46e-03  undrained_h2_fine/N/normal_err_own
+     rel 3.13e-07  abs 2.91e-10  stored 9.29e-04  undrained_h10_fine/N/normal_err_own
+     rel 2.25e-07  abs 1.78e-10  stored 7.94e-04  undrained_h10_fine/p_wall/normal_err_own
+     rel 1.96e-07  abs 1.38e-10  stored 7.07e-04  undrained_h10_fine/M/normal_err_own
+     rel 1.02e-07  abs 3.01e-10  stored 2.96e-03  undrained_h2_fine/p_wall/shear_err_own_phase_removed
+  g11: 5 of 20 stored quantities differ beyond 1e-8:
+     rel 4.73e-04  abs 6.18e-11  stored 1.31e-07  column_A_production_1Hz_drained_Q8equal_dytop0.1delta/p/2x2
+     rel 4.36e-05  abs 3.15e-15  stored 7.21e-11  column_A_production_1Hz_drained_Q8equal_dytop0.1delta/U
+     rel 1.14e-07  abs 1.14e-12  stored 1.00e-05  column_A_production_1Hz_drained_Q8equal_dytop0.1delta/WmU
+     rel 6.58e-08  abs 4.31e-13  stored 6.56e-06  column_A_production_1Hz_sealed_mixed_dytop0.1delta/p/nodes
+     rel 3.76e-08  abs 2.46e-13  stored 6.54e-06  column_A_production_1Hz_drained_mixed_dytop0.1delta/p/nodes
+  g13: 14 of 20 stored quantities differ beyond 1e-8:
+     rel 3.12e-05  abs 3.18e-10  stored 1.02e-05  runs[2]/td_vs_disc_by_cycle/14
+     rel 4.83e-06  abs 5.37e-10  stored 1.11e-04  runs[3]/disc_vs_fd/p
+     rel 3.80e-06  abs 4.29e-10  stored 1.13e-04  runs[3]/disc_vs_fd/stt
+     rel 2.78e-06  abs 5.57e-06  stored 2.00e+00  dt_convergence_rate
+     rel 1.01e-06  abs 4.83e-10  stored 4.77e-04  runs[4]/disc_vs_fd/p
+     rel 7.87e-07  abs 3.91e-10  stored 4.96e-04  runs[4]/disc_vs_fd/stt
+     rel 6.22e-07  abs 1.11e-09  stored 1.79e-03  runs[1]/disc_vs_fd/p
+     rel 4.72e-07  abs 8.59e-10  stored 1.82e-03  runs[1]/disc_vs_fd/stt
+     rel 1.37e-07  abs 9.75e-12  stored 7.14e-05  runs[3]/disc_vs_fd/dd
+     rel 8.40e-08  abs 3.74e-11  stored 4.45e-04  runs[2]/disc_vs_fd/p
+     rel 6.88e-08  abs 1.97e-11  stored 2.86e-04  runs[2]/disc_vs_fd/dd
+     rel 6.62e-08  abs 3.00e-11  stored 4.53e-04  runs[2]/disc_vs_fd/stt
+     rel 2.98e-08  abs 9.76e-12  stored 3.27e-04  runs[4]/disc_vs_fd/dd
+     rel 2.72e-08  abs 8.75e-12  stored 3.22e-04  runs[2]/td_vs_disc_by_cycle/4
+  g14: 2 of 20 stored quantities differ beyond 1e-8:
+     rel 1.34e-07  abs 1.92e-10  stored 1.43e-03  time_domain_vs_pml/td_layer_vs_fd_pml/p
+     rel 9.14e-08  abs 1.59e-10  stored 1.74e-03  time_domain_vs_pml/td_layer_vs_fd_pml/stt
+  g16: 1 of 20 stored quantities differ beyond 1e-8:
+     rel 2.67e-05  abs 5.73e-13  stored 2.14e-08  tau1_w0.1/column_drained_mixed/U
+
+Run 3 (2026-12-10 06:21 UTC, run identifier 20261210T062157780_334874): G94 with the optional MUMPS package installed (Pkg.add("MUMPS"); same source tree)
+  ==> g94 PASS (56.3 s)  stored results: identical within 1e-8
+
+Run 4 (2026-12-10 07:57 UTC, run identifier 20261210T075745215_366662): G51 with POROWAVE_G49_SEED set to a copy of the stored G49 state
+  (results/paper/g49_seed of the data archive; identical files)
+  ==> g51 PASS (206.6 s)  stored results: identical within 1e-8
+
+Run 5 (2026-12-10 07:57 UTC, run identifier 20261210T075745043_366664): G74-G79 named on the command line
+  ==> g74 PASS (28.1 s)  stored results: identical within 1e-8
+  ==> g75 PASS (11.1 s)  stored results: identical within 1e-8
+  ==> g76 PASS (28.3 s)  stored results: identical within 1e-8
+  ==> g77 PASS (32.0 s)  stored results: identical within 1e-8
+  ==> g78 PASS (5.5 s)  stored results: identical within 1e-8
+  ==> g79 PASS (10.6 s)  stored results: identical within 1e-8
+
+Run 6 (2026-12-10 08:45 UTC, run identifier 20261210T084509698_382265): G26, G38, G45, G50 named on the command line
+  ==> g26 PASS (17.0 s)  stored results: identical within 1e-8
+  ==> g38 PASS (7.5 s)  stored results: identical within 1e-8
+  ==> g45 PASS (305.2 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g45_regression.json)
+  ==> g50 PASS (10.2 s)  stored results: identical within 1e-8
+  g45: 1 of 18 stored quantities differ beyond 1e-8:
+     rel 3.06e-07  abs 1.08e-13  stored 3.54e-07  cases[3]/interface_7_9_sampling_difference_percent_fixed_Darcy
+
+Run 7 (2026-12-10 08:45 UTC, run identifier 20261210T084509698_382267): G42, G46, G49 named on the command line
+  ==> g42 PASS (188.6 s)  stored results: identical within 1e-8
+  ==> g46 PASS (17.4 s)  stored results: identical within 1e-8
+  ==> g49 PASS (251.4 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g49_regression.json)
+  g49: 1 of 20 stored quantities differ beyond 1e-8:
+     rel 4.80e-05  abs 4.89e-08  stored 1.02e-03  cases[2]/interface_active_percent_fixed_Darcy
+
+Run 8 (2026-12-10 08:45 UTC, run identifier 20261210T084509698_382269): G37, G41, G43, G44, G47, G48 named on the command line
+  ==> g37 PASS (44.1 s)  stored results: identical within 1e-8
+  ==> g41 PASS (48.2 s)  stored results: identical within 1e-8
+  ==> g43 PASS (23.5 s)  stored results: identical within 1e-8
+  ==> g44 PASS (126.7 s)  stored results: identical within 1e-8
+  ==> g47 PASS (48.4 s)  stored results: differs beyond 1e-8 (numerical difference, missing quantity, changed shape or non-finite value; see g47_regression.json)
+  ==> g48 PASS (16.7 s)  stored results: identical within 1e-8
+  g47: 3 of 12 stored quantities differ beyond 1e-8:
+     rel 6.55e-02  abs 1.10e-07  stored 1.67e-06  cases[1]/assembly_interface_change_percent_fixed_Darcy
+     rel 4.32e-06  abs 3.62e-13  stored 8.39e-08  cases[1]/assembly_outer_change_percent_fixed_Darcy
+     rel 3.17e-07  abs 1.10e-07  stored 3.45e-01  cases[1]/interface_active_power_percent_fixed_Darcy
+
+Checks run: 66; checks with a PASS verdict: 66.
+
+Largest differences from the stored results: the relative differences are below 5e-4 (largest: G11, 4.7e-4 on a
+stored value of 1.3e-7), except in four quantities that are themselves round-off measures: G10 interface gap
+(stored 6.9e-17, absolute difference 3.3e-19), G34 energy-identity residual (stored 4.6e-16, absolute difference
+9.7e-18), G36 cell defect (stored 7.3e-21, absolute difference 1.3e-23) and G47 change between two assembly forms
+(stored 1.7e-6 percent, absolute difference 1.1e-7 percent).

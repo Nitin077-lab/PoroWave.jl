@@ -1,4 +1,4 @@
-# G95 revision R1 (Dec 2026) helpers of the equivalent-linear analysis:
+# G95 helpers of the equivalent-linear analysis:
 #  (a) gmax_factor: power law of depth, floor zmin, constant below zref;
 #  (b) GmaxScaled: f = 1 reproduces the curves bitwise; the modulus ratio scales with f, the damping does not; a linear
 #      column (no iteration) with GmaxScaled(f) equals the column of a soil with modulus f G0 (surface motion);
@@ -156,7 +156,7 @@ g95 = Dict{String,Any}()
     hd = Dict(name => maximum(abs.(rL.H[:, idx] .- HL[:, idx])) / maximum(abs, HL[:, idx])
               for (name, idx) in (("N", lay.N), ("M", lay.M), ("p", lay.p), ("strain", lay.strain)))
     @test all(v <= 1e-9 for v in values(hd))
-    # EQBiot rows keep their own small-strain material (second review, fadb6b9): the modulus ratio of a row is taken
+    # EQBiot rows keep their own small-strain material: the modulus ratio of a row is taken
     # relative to the skeleton of that row, whether or not it is the column base
     colB = P.BiotColumn(ylm, 1, Any[EQBiot(stiff, 0.5 * stiff.G, 0.05) for _ in 1:nlm], stiff)
     eb = P.eql_rows(md, colB)

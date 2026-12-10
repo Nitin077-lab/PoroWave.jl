@@ -1,4 +1,4 @@
-# G72 Relative reduced unknowns (w = W - U in the factorisation; plan of 10 November 2026, Phase 1).
+# G72 Relative reduced unknowns (w = W - U in the factorisation).
 # Shallow unlined tunnel under a Rayleigh wave at k_D = 1e-12, 1e-6 (ideal undrained soil) and production soil:
 # (a) reduced_unknowns = :relative reproduces the :absolute wall fields; (b) its backward error after the single
 # default refinement step is at round-off for every soil; (c) unit checks of the transform (constrained dofs stay
