@@ -1,0 +1,65 @@
+{
+    "schema_version": 1,
+    "gate": "g97",
+    "record": "g97_strain_map_jacobian.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g97_strain_map_jacobian.jl",
+    "entries": [
+        {
+            "path": "b_largest_real",
+            "value": -1.5992064831613895,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "c_masked_pair_abs",
+            "value": 1.0816653826391969,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "c_masked_pair_real",
+            "value": 0.8999999999999999,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "a_gamma_max_peak",
+            "value": 0.007886110534190569,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "a_GG_min",
+            "value": 0.07317160090623986,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "plain_GG_target_min",
+            "value": 0.07317160090623986,
+            "rtol": 1.0e-8,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003541008_222556",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003541008_222556",
+        "commit": "8722515",
+        "record_sha256": "e639a6fb3160ca15590afde99cd90ec5841abc9b831223b74801554c67f08707",
+        "producer_sha256": "48297a69cc2469cb72d415a184f1214361dad5afe5332eb71ae5a4855201cf56",
+        "pending_contract_sha256": "efbd0acf936dfafb9e89fc9507df749e70507d79a812e5b2f5f2de80cfa143ce",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:20:10.708",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. Arnoldi estimates (affine maps) and the strain level of the tunnel replay. The replay differences and the Ritz-vector error are round-off assertions, not frozen."
+}

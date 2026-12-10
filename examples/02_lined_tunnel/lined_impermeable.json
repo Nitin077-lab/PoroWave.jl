@@ -1,0 +1,96 @@
+{
+  "schema": "porowave-problem/1",
+  "meta": {
+    "name": "Lined tunnel, impermeable liner (no flow across the wall)",
+    "description": "Concrete liner 0.1 m thick (E = 2.6 GPa), bonded to the ground; Rayleigh wave of 1 mm at 2 Hz; impermeable ground surface."
+  },
+  "mesh": {
+    "generator": "tunnel_mesh",
+    "params": {
+      "R": 2.0,
+      "h": 4.0,
+      "Nth": 64,
+      "hmax": 0.8,
+      "a": 20.0,
+      "d": 24.0,
+      "Lx": 40.0,
+      "Ly": 44.0,
+      "Lpml": 40.0,
+      "Npml": 10,
+      "dr_wall": 0.01,
+      "tl": 0.1,
+      "Nl": 4
+    }
+  },
+  "materials": {
+    "ground": {
+      "type": "Biot",
+      "preset": "production_material",
+      "kD": 1e-05
+    },
+    "concrete": {
+      "type": "Elastic",
+      "E": 2600000000.0,
+      "nu": 0.2,
+      "rho": 2500.0
+    }
+  },
+  "assign": {
+    "soil": "ground",
+    "liner": "concrete"
+  },
+  "bcs": [
+    {
+      "type": "dirichlet",
+      "set": "outer",
+      "U": [
+        0,
+        0
+      ],
+      "W": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "sealed",
+      "set": "surface"
+    },
+    {
+      "type": "sealed",
+      "set": "wall"
+    },
+    {
+      "type": "bonded",
+      "set": "liner_outer",
+      "master": "wall"
+    }
+  ],
+  "loading": {
+    "type": "drm",
+    "incident": {
+      "type": "rayleigh",
+      "hydraulic": "sealed",
+      "ux0": 0.001
+    }
+  },
+  "pml": {
+    "attenuation": 10,
+    "reach": 30,
+    "m": 2
+  },
+  "analysis": {
+    "type": "harmonic",
+    "f": 2.0
+  },
+  "outputs": [
+    {
+      "type": "wall",
+      "file": "wall.json"
+    },
+    {
+      "type": "liner",
+      "file": "liner.json"
+    }
+  ]
+}

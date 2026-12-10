@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "gate": "g31",
+  "record": "g31_conservative_stiff.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/errors[4]/U",
+      "value": 3.813341010184312e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/p",
+      "value": 0.0003863121279977432,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/Darcy",
+      "value": 2.001087803000253e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/signed_numerical_loss",
+      "value": 2.7162227315913833e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/energy_accounting_relative",
+      "value": 1.466515767808058e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/U",
+      "value": 3.833610828442506e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/p",
+      "value": 6.751267615376011e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/Darcy",
+      "value": 4.088076434624583e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/signed_numerical_loss",
+      "value": -1.726818221593518e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/energy_accounting_relative",
+      "value": 1.4207208202542392e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/sdirk_final_velocity",
+      "value": 2.756244892951158e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/average_acceleration_final_velocity",
+      "value": 0.6702842880044173,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/sdirk_stage_Darcy",
+      "value": 0.13418968209890927,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/sdirk_numerical_loss",
+      "value": 0.36581031790109064,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/exact_continuous_Darcy",
+      "value": 0.5,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_transient_20261012/evidence/pw_20261012T035204_65430/results/runs/20261012T035208152_427/g31_conservative_stiff.json",
+    "record_name": "g31_conservative_stiff.json",
+    "record_sha256": "e0bd5d5dc631ecd230a94c57c84510b78fada88ecc24624f3447478345e79a58",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_transient_20261012/evidence/pw_20261012T035204_65430/results/runs/20261012T035208152_427/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g31",
+    "record_run_provenance": "results/conservative_transient_20261012/evidence/pw_20261012T035204_65430/results/runs/20261012T035208152_427/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 3
+  },
+  "case_identity_contract": [
+    {
+      "case": "forced FE",
+      "invM": 0.2
+    },
+    {
+      "case": "forced FE",
+      "invM": 0
+    },
+    {
+      "case": "stiff scalar invariant mode"
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

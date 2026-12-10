@@ -1,0 +1,49 @@
+% Procedure from the earthquake record to the liner forces (frequency superposition with equivalent-linear soil).
+% Natural width 160 mm. Include with \input{../figures/tikz/procedure}.
+% Requires tikz libraries positioning, arrows.meta, calc. Fixed font sizes (independent of the document class).
+\begin{tikzpicture}[x=1mm,y=1mm,>={Stealth[length=2.0mm]},font=\fontsize{8}{9.6}\selectfont,
+  stage/.style={draw=#1!55!black, line width=0.6pt, rounded corners=2.5pt, fill=#1!7, align=left, text width=37mm,
+                inner sep=2.0mm, minimum height=39mm, anchor=north,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}},
+  flow/.style={->, line width=1.1pt, black!60},
+  loop/.style={->, line width=0.9pt, blue!50!black},
+  note/.style={font=\fontsize{8}{9.4}\selectfont, text=blue!45!black, align=center, inner sep=1pt}]
+  % ---------------- row 1: record, spectrum, free-field column
+  \node[stage=orange] (rec) at (0,0) {%
+    \textbf{\textcolor{orange!45!black}{1\ \ Earthquake record}}\\[1.2mm]
+    outcrop acceleration $a(t)$ at the base of the soil column, scaled to the target peak acceleration\\[0.6mm]
+    band taper 0.05--8\,Hz; zero padding to $2^{12}$ samples};
+  \node[stage=blue] (fft) at (58,0) {%
+    \textbf{\textcolor{blue!45!black}{2\ \ Fourier transform}}\\[1.2mm]
+    spectrum $A(f_k)$ of the record\\[0.6mm]
+    solution at 110--160 frequencies $f_j$ from 0.05 to 8\,Hz, interpolated to every $f_k$};
+  \node[stage=blue] (col) at (116,0) {%
+    \textbf{\textcolor{blue!45!black}{3\ \ 1-D saturated free-field column}}\\[1.2mm]
+    one layer per row of the 2-D mesh\\[0.6mm]
+    equivalent-linear iteration: strain-compatible shear modulus $G$ and damping ratio $\xi$ of every layer from
+    $G/G_{\max}(\gamma)$ and $\xi(\gamma)$};
+  % ---------------- row 2: 2-D sweep, 2-D EQL iteration, histories (right to left)
+  \node[stage=blue] (swp) at (116,-49) {%
+    \textbf{\textcolor{blue!45!black}{4\ \ 2-D frequency sweep}}\\[1.2mm]
+    column motion of every layer applied as effective forces on the input layer (DRM)\\[0.6mm]
+    one sparse solve per $f_j$: transfer functions of $N$, $M_l$, $p$ and of the element strains};
+  \node[stage=blue] (eql) at (58,-49) {%
+    \textbf{\textcolor{blue!45!black}{5\ \ 2-D equivalent-linear iteration}}\\[1.2mm]
+    peak strain of every element by inverse transform; new $G$, $\xi$ per element\\[0.6mm]
+    zone within 2\,m of the input boundary held at the column properties, blended over the next 2\,m};
+  \node[stage=orange] (out) at (0,-49) {%
+    \textbf{\textcolor{orange!45!black}{6\ \ Inverse Fourier transform}}\\[1.2mm]
+    time histories of thrust $N(\theta,t)$, moment $M_l(\theta,t)$ and pore pressure at the wall $p(\theta,t)$\\[0.6mm]
+    peaks over the liner and over time};
+  % ---------------- flow
+  \draw[flow] (rec.east) -- (rec.east -| fft.west);
+  \draw[flow] (fft.east) -- (fft.east -| col.west);
+  \draw[flow] (col.south) -- node[left,font=\fontsize{8}{9.4}\selectfont,align=right,text=black!70] {strain-compatible\\ column properties} (swp.north);
+  \draw[loop] ($(swp.west)+(0,4)$) -- node[above,note] {element\\ strains} ($(swp.west -| eql.east)+(0,4)$);
+  \draw[loop] ($(swp.west -| eql.east)+(0,-4)$) -- node[below,note] {new\\ $G$, $\xi$} ($(swp.west)+(0,-4)$);
+  \draw[flow] (eql.west) -- node[above,font=\fontsize{8}{9.4}\selectfont,text=black!70] {converged} (eql.west -| out.east);
+  % column iteration loop
+  \draw[loop] ($(col.east)+(0,9)$) .. controls +(13,0) and +(13,0) .. ($(col.east)+(0,-9)$);
+  \node[note,anchor=west,align=left] at ($(col.east)+(10.5,0)$) {repeat until\\ $G$, $\xi$ change\\ by $<2\,\%$};
+  \node[note,anchor=north] at ($(eql.south east)!0.5!(swp.south west)+(0,-1.2)$) {repeat 4--5 until $G$, $\xi$ change by $<2\,\%$};
+\end{tikzpicture}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "gate": "g43",
+  "record": "g43_curved_mechanical_audit.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/mechanics/Darcy_average_W_per_m",
+      "value": 5.263340198827245e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/physical_dissipation_relative",
+      "value": 0.007194142590884753,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/interface_total_traction_jump_L2_percent",
+      "value": 0.40749681707551655,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/interface_total_traction_jump_maximum_percent",
+      "value": 0.4507396108438034,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/skeleton_average_J_per_m",
+      "value": 14.274472902290276,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/storage_average_J_per_m",
+      "value": 26.608828813387642,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/kinetic_average_J_per_m",
+      "value": 0.012308479664819079,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/raw_interface_power_sum_W_per_m[1]",
+      "value": -2.6933916153518006e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/raw_interface_power_sum_W_per_m[2]",
+      "value": 0.7024801307366033,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/Darcy_average_W_per_m",
+      "value": 5.263855775739199e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/physical_dissipation_relative",
+      "value": 0.004420304124938089,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/interface_total_traction_jump_L2_percent",
+      "value": 0.39953948253631866,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/interface_total_traction_jump_maximum_percent",
+      "value": 0.4003425604726156,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/skeleton_average_J_per_m",
+      "value": 14.274514325415888,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/storage_average_J_per_m",
+      "value": 26.60890588301086,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/kinetic_average_J_per_m",
+      "value": 0.012308551042171727,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/raw_interface_power_sum_W_per_m[1]",
+      "value": -4.8478262557845566e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/mechanics/raw_interface_power_sum_W_per_m[2]",
+      "value": 0.7033430643378722,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/wall_hydraulics_20261012/evidence/pw_20261012T053115_93850/results/runs/20261012T053119526_26051/g43_curved_mechanical_audit.json",
+    "record_name": "g43_curved_mechanical_audit.json",
+    "record_sha256": "f54bbbe9b729f2485edeb804bb329d4c802b428917352a9f610297b5cee257fb",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/wall_hydraulics_20261012/evidence/pw_20261012T053115_93850/results/runs/20261012T053119526_26051/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g43",
+    "record_run_provenance": "results/wall_hydraulics_20261012/evidence/pw_20261012T053115_93850/results/runs/20261012T053119526_26051/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 3,
+    "invalid_historical_observer_fields": [
+      "gradient_implied_relative_induced",
+      "strong_fluid_momentum",
+      "coupled_field_qualification"
+    ]
+  },
+  "case_identity_contract": [
+    {
+      "h": 0.05,
+      "nt": 32
+    },
+    {
+      "h": 0.05,
+      "nt": 32
+    },
+    {
+      "h": 0.025,
+      "nt": 64
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

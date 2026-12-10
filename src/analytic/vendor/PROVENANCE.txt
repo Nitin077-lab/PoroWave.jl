@@ -1,0 +1,4 @@
+Byte-identical copy of the authors' deep lined-opening program (relative stiffness study, Oct 2026).
+Original is not edited. SHA256 f809cd4ae887d7094a4b05c57b09684d8d02c8509f42647510ffb0d408bc31ba
+Uniform-centre-stress static elastic annulus, tension-positive N and outer-fibre-positive M.
+Not a coupled pore-pressure model; used for one-term mechanical estimates.

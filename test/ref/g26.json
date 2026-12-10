@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "gate": "g26",
+  "record": "g26_conservative_external.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/fields/pore_pressure/comsol_reference_peak_relative",
+      "value": 1.6674091351679077e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/pore_pressure/comsol_reference_peak_relative",
+      "value": 1.7010136517151273e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/pore_pressure/reference_peak",
+      "value": 1.6281756384828778,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/pore_pressure/reference_peak",
+      "value": 1.628175653657833,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/pore_pressure/rt1_comsol_difference_fixed_reference_peak",
+      "value": 2.059060953937895e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/pore_pressure/rt1_comsol_difference_fixed_reference_peak",
+      "value": 2.0615524018665994e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/pore_pressure/rt1_reference_L2_relative",
+      "value": 2.129077812141266e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/pore_pressure/rt1_reference_L2_relative",
+      "value": 2.964699558093966e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/pore_pressure/rt1_reference_peak_relative",
+      "value": 2.0555551434183153e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/pore_pressure/rt1_reference_peak_relative",
+      "value": 2.0615541556874478e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/relative_discharge/comsol_reference_peak_relative",
+      "value": 0.00765868770479116,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/relative_discharge/comsol_reference_peak_relative",
+      "value": 0.007659204011210694,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/relative_discharge/reference_peak",
+      "value": 4.56990432684173e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/relative_discharge/reference_peak",
+      "value": 4.582807143505829e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/relative_discharge/rt1_comsol_difference_fixed_reference_peak",
+      "value": 0.007658687704869624,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/relative_discharge/rt1_comsol_difference_fixed_reference_peak",
+      "value": 0.00765920400111131,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/relative_discharge/rt1_reference_L2_relative",
+      "value": 7.466176704992842e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/relative_discharge/rt1_reference_L2_relative",
+      "value": 1.0595432746968319e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fields/relative_discharge/rt1_reference_peak_relative",
+      "value": 6.891620094131648e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fields/relative_discharge/rt1_reference_peak_relative",
+      "value": 6.94365128671725e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_20261012/evidence/pw_20261012T033238_62076/results/runs/20261012T033242651_4189519/g26_conservative_external.json",
+    "record_name": "g26_conservative_external.json",
+    "record_sha256": "416b688e2b70cc6e958cc90ab718120c847df02edd315078fd9561efe9967798",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_20261012/evidence/pw_20261012T033238_62076/results/runs/20261012T033242651_4189519/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g26",
+    "record_run_provenance": "results/conservative_20261012/evidence/pw_20261012T033238_62076/results/runs/20261012T033242651_4189519/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 2
+  },
+  "case_identity_contract": [
+    {
+      "case": "drained"
+    },
+    {
+      "case": "sealed"
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

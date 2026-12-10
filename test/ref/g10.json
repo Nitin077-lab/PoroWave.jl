@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "gate": "g10",
+  "record": "g10_slip.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "drained_h2_fine/N/normal_err_own",
+      "value": 0.0014243320083471614,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_fine/M/normal_err_own",
+      "value": 0.0011579126443676637,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_fine/stt_wall/normal_err_own",
+      "value": 0.0006242487627714611,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_fine/N/normal_err_own",
+      "value": 0.001459465414960111,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_fine/M/normal_err_own",
+      "value": 0.0009503334336813993,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_fine/stt_wall/normal_err_own",
+      "value": 0.000616525617379545,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h10_fine/N/normal_err_own",
+      "value": 0.0006922375936288762,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h10_fine/M/normal_err_own",
+      "value": 0.0008273762203707069,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h10_fine/stt_wall/normal_err_own",
+      "value": 0.0004285283681129016,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h10_fine/N/normal_err_own",
+      "value": 0.0009408329237352519,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h10_fine/M/normal_err_own",
+      "value": 0.0007307192716337845,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h10_fine/stt_wall/normal_err_own",
+      "value": 0.00035205548009528193,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_fine/p_wall/normal_err_own",
+      "value": 0.000856100062138944,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h10_fine/p_wall/normal_err_own",
+      "value": 0.0008110947244903388,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_fine/M/shear_err_own_phase_removed",
+      "value": 0.0024734072105812325,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_fine/p_wall/shear_err_own_phase_removed",
+      "value": 0.002959784685420622,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_fine/interface_slip_rel",
+      "value": 0.013641900819008816,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_fine/interface_gap_rel",
+      "value": 2.1580094506972646e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-14
+    },
+    {
+      "path": "drained_h2_fine/dofs",
+      "value": 91866,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "ref_drained/slip_vs_bonded_N_rel",
+      "value": 0.5643732825546508,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g10_slip.json",
+    "record_name": "g10_slip.json",
+    "record_sha256": "f1358bbe56dddc465c5dfdef9a993a3cb477e727ce10e1bba1fe7dfccf29af68",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/g10_slip.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

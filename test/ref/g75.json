@@ -1,0 +1,77 @@
+{
+    "schema_version": 1,
+    "gate": "g75",
+    "record": "g75_model_checks.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g75_model_checks.jl",
+    "entries": [
+        {
+            "path": "clean/shear_per_wavelength",
+            "value": 33.07756209603878,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "clean/fast_per_wavelength",
+            "value": 117.06371895548445,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "clean/attenuation",
+            "value": [
+                10.000007604486168,
+                10.000007604486168
+            ],
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "coarse/shear_per_wavelength",
+            "value": 0.579107475227048,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "drainage/first_cell",
+            "value": 3,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "drainage/decay_length",
+            "value": 0.011386970233930555,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "coarse_zone/required_layers",
+            "value": [
+                7,
+                7
+            ],
+            "rtol": 0,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003451074_221899",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003451074_221899",
+        "commit": "8722515",
+        "record_sha256": "2ecbaa290b0dbc46f017bd4adb0fe5438ce360c47e7ffb3a61aae52d7f745112",
+        "producer_sha256": "62fc8529aabfd77da75ae4cbdd5cedb9af5b50bc0f986b86fec125f9d5677ef9",
+        "pending_contract_sha256": "c33d921d1a80de5aac3006dc959fb249952caa0ce932d448b26dd27b158105c0",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:19:48.125",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. Model-check quantities (elements per wavelength, boundary-zone attenuation, drainage-layer sizes, required boundary layers). The wavenumber round-off comparison is an assertion, not frozen."
+}

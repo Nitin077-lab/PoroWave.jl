@@ -1,0 +1,89 @@
+{
+    "schema_version": 1,
+    "gate": "g93",
+    "record": "g93_eq_interface_spring.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g93_eq_interface_spring.jl",
+    "entries": [
+        {
+            "path": "bonded_limit_rigid_normal/100.0/N",
+            "value": 0.03160590985689215,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "bonded_limit_rigid_normal/100.0/M",
+            "value": 0.006536243761226396,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "bonded_limit_rigid_normal/100.0/p",
+            "value": 0.048517259217531604,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "bonded_limit_finite/100.0/N",
+            "value": 0.03859698593303905,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "bonded_limit_finite/100.0/M",
+            "value": 0.01309579448040593,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "bonded_limit_finite/100.0/p",
+            "value": 0.05586583287710408,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "peaks_ks_over_G_R/slip/N",
+            "value": 178025.36388818116,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "peaks_ks_over_G_R/1.0/N",
+            "value": 1.7247923860074861e6,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "peaks_ks_over_G_R/1.0/M",
+            "value": 117670.44075284102,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "peaks_ks_over_G_R/bonded/N",
+            "value": 6.965851097277098e6,
+            "rtol": 1.0e-8,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003521090_222293",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003521090_222293",
+        "commit": "8722515",
+        "record_sha256": "5c8cd2bf651131cd6b17fc1a2b21b0418be571917ad9ec9e8f407ffe697eb3c6",
+        "producer_sha256": "9d271b9335d9b6914cbc6ba3b5ce2dd72e921a909a7cbdf21d92fabb97e956bb",
+        "pending_contract_sha256": "3366552dbc39a34e80e8218c534ed9af86a916926f17695340b2736b8482adf2",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:20:00.825",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. Spring interface: distance to the bonded model at k = 100 G/R (a difference of order 1e-2 of the peak, reproducible at 1e-8; the differences at 1e4 G/R are too small to freeze at 1e-8) and peak thrust and moment. Rigid-body and slip-limit residuals are round-off assertions, not frozen."
+}

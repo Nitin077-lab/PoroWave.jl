@@ -1,0 +1,45 @@
+{
+  "schema": "porowave-earthquake/1",
+  "meta": {
+    "name": "Linear analysis, record as free-field surface motion",
+    "description": "Shallow lined tunnel (R = 2 m, axis 4 m deep) in the reference soil of the paper, El Centro 1940 NS as the surface motion, linear soil with the small-strain damping of the Darendeli curves. It repeats the workflow of the El Centro example of the paper (Section 6.2), which was computed without hysteretic damping by scripts/eql/a3_elcentro.jl."
+  },
+  "opening": {
+    "shape": "circle",
+    "radius": 2.0,
+    "depth": 4.0,
+    "wall": "impermeable"
+  },
+  "liner": {
+    "thickness": 0.1,
+    "E": 2600000000.0,
+    "nu": 0.2,
+    "rho": 2500.0,
+    "interface": "bonded"
+  },
+  "soil": {
+    "preset": "reference",
+    "kD": 1e-05
+  },
+  "surface": "impermeable",
+  "record": {
+    "file": "elcentro_NS.dat",
+    "units": "g",
+    "motion": "surface"
+  },
+  "analysis": {
+    "type": "linear",
+    "fmax": 8.0
+  },
+  "mesh": {
+    "level": 0,
+    "box": {
+      "a": 8.0,
+      "d": 12.0,
+      "Lx": 16.0,
+      "Ly": 20.0,
+      "Lpml": 16.0
+    },
+    "rows": "none"
+  }
+}

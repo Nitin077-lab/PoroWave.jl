@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "gate": "g71",
+ "record": "g71_eql_units.json",
+ "rtol": 1e-08,
+ "entries": [
+  {
+   "path": "darendeli/GG_at_1e-3",
+   "value": 0.27696829120316635,
+   "rtol": 1e-08,
+   "atol": 0
+  },
+  {
+   "path": "darendeli/xi_at_1e-3",
+   "value": 0.13791316547148796,
+   "rtol": 1e-08,
+   "atol": 0
+  },
+  {
+   "path": "darendeli/xi_at_1e-5",
+   "value": 0.011742317989151586,
+   "rtol": 1e-08,
+   "atol": 0
+  },
+  {
+   "path": "column_homogeneous_error[3]",
+   "value": 1.7507794241408458e-05,
+   "rtol": 1e-08,
+   "atol": 0
+  },
+  {
+   "path": "column_homogeneous_error[6]",
+   "value": 1.739723259196868e-05,
+   "rtol": 1e-08,
+   "atol": 0
+  },
+  {
+   "path": "wavelength_rows/min_el_per_lambda",
+   "value": 20.312499999999954,
+   "rtol": 1e-08,
+   "atol": 0
+  },
+  {
+   "path": "wavelength_rows/rows",
+   "value": 15,
+   "rtol": 0,
+   "atol": 0
+  },
+  {
+   "path": "mesh_rows/base_elements",
+   "value": 570,
+   "rtol": 0,
+   "atol": 0
+  },
+  {
+   "path": "mesh_rows/extra_rows_elements",
+   "value": 588,
+   "rtol": 0,
+   "atol": 0
+  }
+ ],
+ "source": {
+  "record": "Reference <dev>/results/g71_eql_units.json (first run, 26 Oct 2026, branch dev/eql)",
+  "record_name": "g71_eql_units.json",
+  "baseline_class": "versioned qualification",
+  "completion_status": "PASS",
+  "scope_note": "New gate; reference created from its first Reference run (protocol addendum 6). Round-off-level quantities are not frozen.",
+  "record_sha256": "ed8ae1adacc3f2b756cc6e9aecf476860aebb9b35cfbc815f7dda4f6cf1cc136"
+ },
+ "case_identity_contract": [],
+ "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

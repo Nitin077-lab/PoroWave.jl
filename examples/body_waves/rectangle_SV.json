@@ -1,0 +1,92 @@
+{
+  "schema": "porowave-problem/2",
+  "mesh": {
+    "generator": "opening_mesh",
+    "params": {
+      "openings": [
+        {
+          "shape": "rectangle",
+          "center": [
+            0.0,
+            -4.0
+          ],
+          "R": 2.0,
+          "aspect": 0.75,
+          "tl": 0.1,
+          "Nth": 64,
+          "Nl": 4,
+          "Ls": 3.0,
+          "dr_wall": 0.02
+        }
+      ],
+      "halfspace": true,
+      "a": 8.0,
+      "d": 12.0,
+      "top": 12.0,
+      "Lx": 14.0,
+      "Ly": 18.0,
+      "Lpml": 12.0,
+      "Npml": 20,
+      "hmax": 1.0
+    }
+  },
+  "materials": {
+    "ground": {
+      "type": "Biot",
+      "preset": "production_material",
+      "kD": 0.001
+    },
+    "concrete": {
+      "type": "Elastic",
+      "E": 2600000000.0,
+      "nu": 0.2,
+      "rho": 2500.0
+    }
+  },
+  "assign": {
+    "soil": "ground",
+    "liner": "concrete"
+  },
+  "bcs": [
+    {
+      "type": "dirichlet",
+      "set": "outer"
+    },
+    {
+      "type": "sealed",
+      "set": "wall"
+    },
+    {
+      "type": "sealed",
+      "set": "surface"
+    }
+  ],
+  "loading": {
+    "type": "drm",
+    "incident": {
+      "type": "vertical_body",
+      "mode": "SV",
+      "hydraulic": "sealed",
+      "amplitude": 0.001
+    }
+  },
+  "analysis": {
+    "type": "harmonic",
+    "f": 1.0
+  },
+  "pml": {
+    "reach": 0.0,
+    "attenuation": 10.0
+  },
+  "outputs": [
+    {
+      "type": "wall"
+    },
+    {
+      "type": "liner"
+    },
+    {
+      "type": "summary"
+    }
+  ]
+}

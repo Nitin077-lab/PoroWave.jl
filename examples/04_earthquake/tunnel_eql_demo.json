@@ -1,0 +1,65 @@
+{
+  "schema": "porowave-earthquake/1",
+  "meta": {
+    "name": "Equivalent-linear demonstration (smaller box)",
+    "description": "As tunnel_eql_box.json with k_D = 1e-4 m/s in the box 16 m wide and 12 m deep (paper, Section 6.3)."
+  },
+  "opening": {
+    "shape": "circle",
+    "radius": 2.0,
+    "depth": 4.0,
+    "wall": "impermeable"
+  },
+  "liner": {
+    "thickness": 0.1,
+    "E": 15600000000.0,
+    "nu": 0.2,
+    "rho": 2500.0,
+    "interface": "bonded"
+  },
+  "soil": {
+    "G": 60000000.0,
+    "nu": 0.3,
+    "porosity": 0.38,
+    "kD": 0.0001,
+    "rho_s": 2650.0,
+    "rho_f": 1000.0,
+    "curves": {
+      "type": "darendeli",
+      "PI": 0,
+      "OCR": 1,
+      "K0": 0.5
+    }
+  },
+  "surface": "impermeable",
+  "record": {
+    "file": "elcentro_NS.dat",
+    "units": "g",
+    "pga": 0.1,
+    "motion": "outcrop"
+  },
+  "analysis": {
+    "type": "equivalent_linear",
+    "magnitude": 6.9,
+    "tolerance": 0.02,
+    "max_iterations": 20,
+    "fmax": 8.0
+  },
+  "mesh": {
+    "level": 0,
+    "box": {
+      "a": 8.0,
+      "d": 12.0,
+      "Lx": 16.0,
+      "Ly": 20.0,
+      "Lpml": 16.0
+    },
+    "rows": {
+      "design_pga": 0.4
+    },
+    "zone": [
+      2.0,
+      2.0
+    ]
+  }
+}

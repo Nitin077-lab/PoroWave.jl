@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "gate": "g35",
+  "record": "g35_wave_boundary_controls.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "fixed_mesh_time[1]/metrics/U_L2",
+      "value": 0.0035369318482345105,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/long/U_L2",
+      "value": 8.119602930384337e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[2]/long/U_L2",
+      "value": 0.0008387526614936319,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fixed_mesh_time[1]/metrics/U_peak",
+      "value": 0.0034229805655677575,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/long/U_peak",
+      "value": 8.756988375879243e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[2]/long/U_peak",
+      "value": 0.0008174341930830336,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fixed_mesh_time[1]/metrics/cell_defect",
+      "value": 1.6940658945086007e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/long/cell_defect",
+      "value": 6.613633252161577e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[2]/long/cell_defect",
+      "value": 3.4592825565865626e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fixed_mesh_time[1]/metrics/p_L2",
+      "value": 0.011562440598938111,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/long/p_L2",
+      "value": 0.006469965101632191,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[2]/long/p_L2",
+      "value": 0.007054009970905052,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fixed_mesh_time[1]/metrics/p_peak",
+      "value": 0.012072952881900391,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/long/p_peak",
+      "value": 0.007144580905198331,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[2]/long/p_peak",
+      "value": 0.007663686120674056,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fixed_mesh_time[2]/metrics/U_L2",
+      "value": 0.000838760289824453,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/short/U_L2",
+      "value": 8.126554322042473e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[2]/short/U_L2",
+      "value": 0.000838760289824453,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fixed_mesh_time[2]/metrics/U_peak",
+      "value": 0.0008174341929437137,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "domains[1]/short/U_peak",
+      "value": 8.756988392708776e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/freefield_waves_20261012/evidence/pw_20261012T041743_81472/results/runs/20261012T041747207_8205/g35_wave_boundary_controls.json",
+    "record_name": "g35_wave_boundary_controls.json",
+    "record_sha256": "69ece2b4060e2f672fffc5184f606269538bd034ff5c0d9153d7d3816a3b486a",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/freefield_waves_20261012/evidence/pw_20261012T041743_81472/results/runs/20261012T041747207_8205/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g35",
+    "record_run_provenance": "results/freefield_waves_20261012/evidence/pw_20261012T041743_81472/results/runs/20261012T041747207_8205/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

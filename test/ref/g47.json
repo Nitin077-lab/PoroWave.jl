@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "gate": "g47",
+  "record": "g47_interface_quadrature.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/volume_7_9_change_percent_fixed_Darcy",
+      "value": 3.5401283077475174e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/assembly_interface_change_percent_fixed_Darcy",
+      "value": 1.6714754291039486e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/assembly_outer_change_percent_fixed_Darcy",
+      "value": 8.389591173044301e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/interface_active_power_percent_fixed_Darcy",
+      "value": 0.34538309009838875,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fixed_Darcy_W_per_m",
+      "value": 5.263855775739199e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/Darcy_average_W_per_m",
+      "value": 5.263253430350037e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/physical_dissipation_relative",
+      "value": 1.0317104299791526e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/mechanics/interface_total_traction_jump_L2_percent",
+      "value": 0.026449612564947326,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/traction_L2_percent[1]",
+      "value": 1.567858993331076e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/traction_L2_percent[2]",
+      "value": 0.025856750136617083,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/traction_sampled_maximum_percent[1]",
+      "value": 2.4042599422291098e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/traction_sampled_maximum_percent[2]",
+      "value": 0.029006506177396314,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/interface_power_20261012/original_evidence/runs/pw_20261012T180012_98525/results/runs/20261012T180016574_199257/g47_interface_quadrature.json",
+    "record_name": "g47_interface_quadrature.json",
+    "record_sha256": "8ac1b4209711618be0f289295fcd340c84a4ac9feb1c0824279ef934d69ec94f",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/interface_power_20261012/original_evidence/runs/pw_20261012T180012_98525/results/runs/20261012T180016574_199257/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g47",
+    "record_run_provenance": "results/interface_power_20261012/original_evidence/runs/pw_20261012T180012_98525/results/runs/20261012T180016574_199257/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 1
+  },
+  "case_identity_contract": [
+    {
+      "id": "N64_h0.00625_L8_far0.125",
+      "h": 0.00625,
+      "nt": 64
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

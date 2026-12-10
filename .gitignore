@@ -1,0 +1,8 @@
+# run outputs and downloaded data (the stored reference files in results/ are tracked)
+/out/
+/results/runs/
+/results/paper/
+/examples/04_earthquake/elcentro_NS.dat
+/examples/03_shapes/horseshoe.msh
+/examples/03_shapes/horseshoe.spec.json
+*.DS_Store

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "gate": "g46",
+  "record": "g46_radial_interface_power.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[4]/interface_active_percent_fixed_Darcy",
+      "value": 0.07526859767367321,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/outer_active_percent_fixed_Darcy",
+      "value": 2.2237396540898917,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/Darcy_W_per_m",
+      "value": 5.263473700538753e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/soil_traction_error_Pa[1]",
+      "value": 0.0016031977502279915,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/soil_pressure_traction_error_Pa[1]",
+      "value": 0.0001403946288273464,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/soil_elastic_traction_error_Pa[1]",
+      "value": 0.0014628031265147001,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/elastic_traction_error_power_W_per_m[1]",
+      "value": 7.790676633740611e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/pressure_traction_error_power_W_per_m[1]",
+      "value": -7.830075703872759e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/interface_active_percent_fixed_Darcy",
+      "value": 0.07526248642870202,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/outer_active_percent_fixed_Darcy",
+      "value": 2.433348612223707,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/Darcy_W_per_m",
+      "value": 5.263495633650285e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/soil_traction_error_Pa[1]",
+      "value": 0.0016031976920203306,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/soil_pressure_traction_error_Pa[1]",
+      "value": 0.0001403831615479484,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/soil_elastic_traction_error_Pa[1]",
+      "value": 0.0014628145396500258,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/elastic_traction_error_power_W_per_m[1]",
+      "value": 7.787026948904651e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/pressure_traction_error_power_W_per_m[1]",
+      "value": -7.82644836180647e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/interface_power_20261012/original_evidence/runs/pw_20261012T175250_97179/results/runs/20261012T175254325_197047/g46_radial_interface_power.json",
+    "record_name": "g46_radial_interface_power.json",
+    "record_sha256": "d940f5ae09479cec7cb72263e5147ca58552925d5b15dbb4307949c2374dfc27",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/interface_power_20261012/original_evidence/runs/pw_20261012T175250_97179/results/runs/20261012T175254325_197047/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g46",
+    "record_run_provenance": "results/interface_power_20261012/original_evidence/runs/pw_20261012T175250_97179/results/runs/20261012T175254325_197047/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 8
+  },
+  "case_identity_contract": [
+    {
+      "fluid": "relative",
+      "h": 0.025
+    },
+    {
+      "fluid": "relative",
+      "h": 0.0125
+    },
+    {
+      "fluid": "relative",
+      "h": 0.00625
+    },
+    {
+      "fluid": "relative",
+      "h": 0.003125
+    },
+    {
+      "fluid": "flux",
+      "h": 0.025
+    },
+    {
+      "fluid": "flux",
+      "h": 0.0125
+    },
+    {
+      "fluid": "flux",
+      "h": 0.00625
+    },
+    {
+      "fluid": "flux",
+      "h": 0.003125
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

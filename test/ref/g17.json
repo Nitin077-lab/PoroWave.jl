@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "gate": "g17",
+  "record": "g17_mms_tunnel.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "levels[1]/U",
+      "value": 0.00010243720163237865,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[1]/W",
+      "value": 0.00018067804831222,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[1]/Wrec",
+      "value": 0.00014240057939330755,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[1]/p",
+      "value": 0.002341364174584415,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[1]/Uliner",
+      "value": 6.383834544883005e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[2]/U",
+      "value": 3.3007056691114135e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[2]/W",
+      "value": 5.637716460304506e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[2]/p",
+      "value": 0.0009007438062807141,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[2]/Uliner",
+      "value": 7.994132164596143e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[3]/U",
+      "value": 4.313952822738785e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[3]/W",
+      "value": 7.72655306524789e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[3]/Wrec",
+      "value": 5.997033984984562e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[3]/p",
+      "value": 0.00025099976087854096,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[3]/Uliner",
+      "value": 9.996716778862512e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "levels[3]/dofs",
+      "value": 171320,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "rates/U[2]",
+      "value": 2.9356921917085916,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "rates/W[2]",
+      "value": 2.8672140675294635,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "rates/Wrec[2]",
+      "value": 2.9356708008244596,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "rates/p[2]",
+      "value": 1.843430836631232,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "rates/Uliner[2]",
+      "value": 2.9994151710614445,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g17_mms_tunnel.json",
+    "record_name": "g17_mms_tunnel.json",
+    "record_sha256": "c5bd2a09736c3b74423694badbbb5f7fceefe4d04b5e46067658e62cf59ca5a6",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g17_mms_tunnel.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

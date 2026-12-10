@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "gate": "g34",
+  "record": "g34_viscous_continuum_wave.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[4]/U_L2",
+      "value": 4.815081863091074e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/r_L2",
+      "value": 9.662326997851018e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/p_L2",
+      "value": 0.00143863238568792,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/U_peak",
+      "value": 8.293024760282093e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/p_peak",
+      "value": 0.0020901018933154316,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/energy_error_E0",
+      "value": 1.041710388399948e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/Darcy_error_E0",
+      "value": 6.8552383937737825e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/energy_identity",
+      "value": 4.644449245571385e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/exact_Darcy",
+      "value": 1.2664235935957875e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/numerical_Darcy",
+      "value": 1.266433190590787e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/U_L2",
+      "value": 4.811554528163806e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/r_L2",
+      "value": 4.832127307869526e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/p_L2",
+      "value": 0.001436446249998821,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/U_peak",
+      "value": 7.957977553253141e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/p_peak",
+      "value": 0.0019997414803433573,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/energy_error_E0",
+      "value": 1.656108212967561e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/Darcy_error_E0",
+      "value": 1.9251777090946993e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/energy_identity",
+      "value": 4.612316370043573e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/exact_Darcy",
+      "value": 0.00012113060894456793,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/numerical_Darcy",
+      "value": 0.00012113033921831953,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/freefield_waves_20261012/evidence/pw_20261012T041652_81314/results/runs/20261012T041655547_7988/g34_viscous_continuum_wave.json",
+    "record_name": "g34_viscous_continuum_wave.json",
+    "record_sha256": "4bd24a53229b4c495d4fd2e96a6c1e6101ce348b0b3e847f88fee1293e66efeb",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/freefield_waves_20261012/evidence/pw_20261012T041652_81314/results/runs/20261012T041655547_7988/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g34",
+    "record_run_provenance": "results/freefield_waves_20261012/evidence/pw_20261012T041652_81314/results/runs/20261012T041655547_7988/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 8
+  },
+  "case_identity_contract": [
+    {
+      "kD": 1e-05,
+      "nx": 16
+    },
+    {
+      "kD": 1e-05,
+      "nx": 32
+    },
+    {
+      "kD": 1e-05,
+      "nx": 64
+    },
+    {
+      "kD": 1e-05,
+      "nx": 32
+    },
+    {
+      "kD": 0.001,
+      "nx": 16
+    },
+    {
+      "kD": 0.001,
+      "nx": 32
+    },
+    {
+      "kD": 0.001,
+      "nx": 64
+    },
+    {
+      "kD": 0.001,
+      "nx": 32
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

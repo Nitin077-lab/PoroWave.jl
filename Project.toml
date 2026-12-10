@@ -1,0 +1,25 @@
+name = "PoroWave"
+uuid = "7ae37fde-06cf-4527-b952-c2a5e1c06082"
+version = "1.0.0"
+authors = ["Nitin Tiwari", "Safal Subedi", "Sanjeev Khare", "Nur Sazzad Hossain Chy", "Oluwatosin Adekunle", "Bijay Nepal"]
+
+[deps]
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[weakdeps]
+MUMPS = "55d2b088-9f4e-11e9-26c0-150b02ea6a46"
+
+[extensions]
+PoroWaveMUMPSExt = "MUMPS"
+
+[compat]
+MUMPS = "1.7"
+julia = "1.12"

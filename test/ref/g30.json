@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "gate": "g30",
+  "record": "g30_conservative_energy.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/errors[3]/initial_energy",
+      "value": 7.916489398530197e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/energy_time_error_relative",
+      "value": 6.903918917864164e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/energy_identity_relative",
+      "value": 6.609679831864529e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/loss_discrete",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/loss_continuous_reference",
+      "value": -2.3611043404713622e-20,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/initial_energy",
+      "value": 7.916489398530197e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/energy_time_error_relative",
+      "value": 4.152256723643072e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/energy_identity_relative",
+      "value": 4.16415179209029e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/loss_discrete",
+      "value": 2.7717580742820838e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/loss_continuous_reference",
+      "value": 2.771790945611382e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/initial_energy",
+      "value": 7.928707523906289e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/energy_time_error_relative",
+      "value": 5.867700944658066e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/energy_identity_relative",
+      "value": 6.035960006794369e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/loss_discrete",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/loss_continuous_reference",
+      "value": 1.334076891925523e-20,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/initial_energy",
+      "value": 7.928707523906289e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/energy_time_error_relative",
+      "value": 8.920982353632244e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/energy_identity_relative",
+      "value": 8.217610678774477e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/loss_discrete",
+      "value": 3.544415479689676e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/loss_continuous_reference",
+      "value": 3.544486211506298e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/g30_conservative_energy.json",
+    "record_name": "g30_conservative_energy.json",
+    "record_sha256": "51790a7190a291f7ec4665a01e4bb7bd2f630fc9bdd414710a800919dc6ea86c",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g30",
+    "record_run_provenance": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 4
+  },
+  "case_identity_contract": [
+    {
+      "invM": 0.2,
+      "kD": "Inf"
+    },
+    {
+      "invM": 0.2,
+      "kD": 0.1
+    },
+    {
+      "invM": 0,
+      "kD": "Inf"
+    },
+    {
+      "invM": 0,
+      "kD": 0.1
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

@@ -1,0 +1,7 @@
+{
+  "record": "g49_local_gradient_resolution.json",
+  "record_sha256": "48165ac0b21e28c4fa0d8bc9b5a843809ac5a34062bb7448397a25689f1b5ba3",
+  "state": "curved_solution_N64_local_h0.000390625_L8_far0.125_assembly5.json",
+  "state_sha256": "6512f3a669b627358bf6831c39c19d4988d554acf771c19479bd8b4b8625a530",
+  "scope": "Frozen historical G49 seed; G51 reproduction is not conservative development"
+}

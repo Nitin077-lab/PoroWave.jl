@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "gate": "g20",
+  "record": "g20_transmission.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/displacement",
+      "value": 4.9380506656574695e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/displacement",
+      "value": 3.5011329473081584e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/displacement",
+      "value": 5.8229788181918476e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/displacement",
+      "value": 1.8514747353334916e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/pore_pressure",
+      "value": 5.37059514734147e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/pore_pressure",
+      "value": 3.3365347645932006e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/pore_pressure",
+      "value": 5.872360441578318e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/pore_pressure",
+      "value": 1.9235666146302267e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/sealing",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/sealing",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/sealing",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/sealing",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/total_traction",
+      "value": 7.979727998655037e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/total_traction",
+      "value": 4.8745730497645164e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/total_traction",
+      "value": 8.138802132360075e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/total_traction",
+      "value": 2.30591589181575e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/foundation_20261011/v2/20261011T225646038_4120316/g20_transmission.json",
+    "record_name": "g20_transmission.json",
+    "record_sha256": "1d7f4a6a841d8d5c749078a1ce98f9853b1219d162f474e8fc009e9b3e1f9d3e",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/foundation_20261011/v2/20261011T225646038_4120316/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g20",
+    "record_run_provenance": "results/foundation_20261011/v2/20261011T225646038_4120316/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 12
+  },
+  "case_identity_contract": [
+    {
+      "invM": 0.1,
+      "contrast": 10,
+      "nel": 2
+    },
+    {
+      "invM": 0.1,
+      "contrast": 10,
+      "nel": 4
+    },
+    {
+      "invM": 0.1,
+      "contrast": 10,
+      "nel": 8
+    },
+    {
+      "invM": 1,
+      "contrast": 10,
+      "nel": 2
+    },
+    {
+      "invM": 1,
+      "contrast": 10,
+      "nel": 4
+    },
+    {
+      "invM": 1,
+      "contrast": 10,
+      "nel": 8
+    },
+    {
+      "invM": 0.1,
+      "contrast": 1000,
+      "nel": 2
+    },
+    {
+      "invM": 0.1,
+      "contrast": 1000,
+      "nel": 4
+    },
+    {
+      "invM": 0.1,
+      "contrast": 1000,
+      "nel": 8
+    },
+    {
+      "invM": 1,
+      "contrast": 1000,
+      "nel": 2
+    },
+    {
+      "invM": 1,
+      "contrast": 1000,
+      "nel": 4
+    },
+    {
+      "invM": 1,
+      "contrast": 1000,
+      "nel": 8
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

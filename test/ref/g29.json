@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "gate": "g29",
+  "record": "g29_conservative_transient.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/errors[4]/U",
+      "value": 0.00031433582209854034,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/V",
+      "value": 0.002767000436421667,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/p",
+      "value": 0.003186033559251714,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/energy_balance_relative",
+      "value": 4.024603314825069e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[4]/max_cell_defect",
+      "value": 3.1712913545201005e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/ratesU[2]",
+      "value": 1.985060088615302,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/ratesP[2]",
+      "value": 1.982890204894968,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/U",
+      "value": 0.00031592651737213,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/V",
+      "value": 0.0026061944949339437,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/p",
+      "value": 0.000556393034317977,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/energy_balance_relative",
+      "value": 2.1554186968015028e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[4]/max_cell_defect",
+      "value": 2.6020852139652106e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/ratesU[2]",
+      "value": 1.993065791377847,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/ratesP[2]",
+      "value": 1.996981704688142,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/g29_conservative_transient.json",
+    "record_name": "g29_conservative_transient.json",
+    "record_sha256": "befce29ca8ef12d755e167412a32bc8954f2eea8d1c4a28d72d718995e23ce72",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g29",
+    "record_run_provenance": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 2
+  },
+  "case_identity_contract": [
+    {
+      "invM": 0.2
+    },
+    {
+      "invM": 0
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

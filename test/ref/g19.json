@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "gate": "g19",
+  "record": "g19_conservation.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/storage_l2",
+      "value": 0.17542694443218995,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[17]/storage_l2",
+      "value": 0.17497985431559476,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[33]/storage_l2",
+      "value": 0.19760636299378032,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[48]/storage_l2",
+      "value": 2.813016426260297,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/darcy",
+      "value": 0.05829624156110881,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[17]/darcy",
+      "value": 0.0508638782176236,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[33]/darcy",
+      "value": 0.04639269782667029,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[48]/darcy",
+      "value": 0.2058851641789346,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/power_relative_error",
+      "value": 1.6425884981546043e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[17]/power_relative_error",
+      "value": 9.54946005484124e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[33]/power_relative_error",
+      "value": 3.275553774934993e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[48]/power_relative_error",
+      "value": 1.6177314607189415e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/storage_integral[1]",
+      "value": -6.982261990806649e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[17]/storage_integral[1]",
+      "value": -7.589415207398531e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[33]/storage_integral[1]",
+      "value": -5.4860629927766524e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[48]/storage_integral[1]",
+      "value": 5.898059818321144e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/storage_integral[2]",
+      "value": -1.1492543028346347e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[17]/storage_integral[2]",
+      "value": -1.1275702593849246e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[33]/storage_integral[2]",
+      "value": -8.413408858487514e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[48]/storage_integral[2]",
+      "value": -2.5934115965853266e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/foundation_20261011/v2/20261011T225646038_4120316/g19_conservation.json",
+    "record_name": "g19_conservation.json",
+    "record_sha256": "c8c16046087904b19dd7bd027d325af5e5603685644a4cc00a924ea24aee0ceb",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/foundation_20261011/v2/20261011T225646038_4120316/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g19",
+    "record_run_provenance": "results/foundation_20261011/v2/20261011T225646038_4120316/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 48
+  },
+  "case_identity_contract": [
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 0.1,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 2,
+      "tau": 1,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.005
+    },
+    {
+      "shape": "Q9",
+      "driven": false,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q9",
+      "driven": true,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": false,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.5
+    },
+    {
+      "shape": "Q8",
+      "driven": true,
+      "invM": 2,
+      "tau": 2,
+      "kD": 0.5
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

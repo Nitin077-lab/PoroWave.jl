@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "gate": "g4",
+  "record": "g4_pml.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "fullspace_LR100/grad_err_h1",
+      "value": 0.05801589233264759,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR100/grad_err_h0.5",
+      "value": 0.008416158427474429,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR500/grad_err_h0.5",
+      "value": 0.008514030200323645,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR100/dofs[1]",
+      "value": 114242,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR100/dofs[2]",
+      "value": 458882,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "source_elastic_LR100/strain_change_doubling",
+      "value": 0.0048231503210140825,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_elastic_LR100/strain_change_profile",
+      "value": 0.0013812898895837272,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_elastic_LR500/strain_change_doubling",
+      "value": 3.727478090509508e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_elastic_LR500/strain_change_profile",
+      "value": 0.00010440595086194939,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_production_sealed_LR100/strain_change_doubling",
+      "value": 0.0050849442956075585,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_production_sealed_LR100/strain_change_profile",
+      "value": 0.0012005991984302606,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_production_sealed_LR100/p_change_doubling",
+      "value": 0.004645334633005474,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR100/hoop_change_over_induced",
+      "value": 0.0006175569184489692,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR100/diametral_change_rel",
+      "value": 0.00045126672756925937,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR500/hoop_change_over_induced",
+      "value": 1.492232929808912e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR500/diametral_change_rel",
+      "value": 1.0455845626149635e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR2000/hoop_change_over_induced",
+      "value": 0.00016844249770546672,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR2000/diametral_change_rel",
+      "value": 0.00011818804011792259,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    }
+  ],
+  "source": {
+    "record": "results/g4_pml.json",
+    "record_name": "g4_pml.json",
+    "record_sha256": "4c6443a65af94b81faccebe8c0bda15388ca2a1f5f8c30d03b85d377cc4bc754",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g4_pml.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

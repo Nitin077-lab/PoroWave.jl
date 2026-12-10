@@ -1,0 +1,28 @@
+{
+  "schema": "porowave-problem/1",
+  "meta": {
+    "name": "G5 drained base case",
+    "description": "test/g5_drained.jl base case h/R = 2, soil biot_M0 (pressure-free Biot, M = 0), mesh limit_mesh(hR=2), lambda/R = 500, requested sealed surface and wall (M=0 applies neither seal; the model is pressure-free), TUST drained normalisation (A = 1). rho_s = (2500 - 0.35*1000)/0.65 (TUST_SOIL rho = 2500). G55 compares the wall sigma_theta_theta with the direct G5 base-case driver at 1e-10; acceptance is recorded separately."
+  },
+  "mesh": {
+    "generator": "tunnel_mesh",
+    "params": {"R": 2.0, "h": 4.0, "Nth": 64, "hmax": 5.0, "a": 20.0, "d": 24.0, "Lx": 40.0, "Ly": 44.0, "Lpml": 40.0, "Npml": 10, "dr_wall": 0.01}
+  },
+  "materials": {
+    "soil": {"type": "Biot", "G": 1e8, "nu": 0.3, "n": 0.35, "rho_s": 3307.6923076923076, "rho_f": 1000.0, "alpha": 1.0, "M": 0.0, "kD": 1e-8}
+  },
+  "assign": {"soil": "soil"},
+  "bcs": [
+    {"type": "dirichlet", "set": "outer", "U": [0, 0], "W": [0, 0]},
+    {"type": "sealed", "set": "surface"},
+    {"type": "sealed", "set": "wall"}
+  ],
+  "loading": {"type": "drm", "incident": {"type": "rayleigh", "hydraulic": "sealed", "ux0": "tust_drained"}},
+  "pml": {"attenuation": 10, "reach": 30, "m": 2},
+  "analysis": {"type": "harmonic", "lambda_over_R": 500},
+  "solver": {"backend": "umfpack", "refine": 1, "pressure_scale": "G"},
+  "outputs": [
+    {"type": "wall", "file": "wall.json"},
+    {"type": "vtu", "file": "field.vtu", "fields": ["U", "W", "p", "stress"]}
+  ]
+}

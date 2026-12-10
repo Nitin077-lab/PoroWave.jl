@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "gate": "g32",
+  "record": "g32_production_relaxation.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/errors[3]/energy_error_normalized_E0",
+      "value": 0.00011980312698691597,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/Darcy_error_normalized_E0",
+      "value": 1.476323006356482e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/p_relative",
+      "value": 0.00022295608041370143,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/V_relative",
+      "value": 0.00022295610111831097,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/decay_rate",
+      "value": -412695.17113328335,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/energy_error_normalized_E0",
+      "value": 5.845821906241857e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/Darcy_error_normalized_E0",
+      "value": 0.00023356695301447364,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/p_relative",
+      "value": 0.00010879636000589306,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/V_relative",
+      "value": 0.00010879639221873296,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/decay_rate",
+      "value": -412695.17113328335,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/energy_error_normalized_E0",
+      "value": 0.00011980312696588279,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/Darcy_error_normalized_E0",
+      "value": 1.476323500364006e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/p_relative",
+      "value": 0.0002228591706849115,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/V_relative",
+      "value": 0.00022295610110426104,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/decay_rate",
+      "value": -41269521.04459962,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/energy_error_normalized_E0",
+      "value": 5.8458219062225474e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/Darcy_error_normalized_E0",
+      "value": 0.00023356695301441518,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/p_relative",
+      "value": 0.00010869986143416979,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/V_relative",
+      "value": 0.00010879639223298403,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/decay_rate",
+      "value": -41269521.04459962,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_transient_20261012/evidence/pw_20261012T035330_65704/results/runs/20261012T035334079_886/g32_production_relaxation.json",
+    "record_name": "g32_production_relaxation.json",
+    "record_sha256": "9ed8c1a5455d8827b834a6ebea8cc8604426cb59cbf15cbaa9b6ea85559ce3ed",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_transient_20261012/evidence/pw_20261012T035330_65704/results/runs/20261012T035334079_886/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g32",
+    "record_run_provenance": "results/conservative_transient_20261012/evidence/pw_20261012T035330_65704/results/runs/20261012T035334079_886/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 4
+  },
+  "case_identity_contract": [
+    {
+      "kD": 1e-05,
+      "method": "average_acceleration"
+    },
+    {
+      "kD": 1e-05,
+      "method": "sdirk2"
+    },
+    {
+      "kD": 1e-07,
+      "method": "average_acceleration"
+    },
+    {
+      "kD": 1e-07,
+      "method": "sdirk2"
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

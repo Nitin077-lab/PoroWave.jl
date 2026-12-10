@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "gate": "g33",
+  "record": "g33_conservative_waves.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[4]/metrics/U_L2",
+      "value": 0.00017542098342173266,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/metrics/p_L2",
+      "value": 0.006452364973748469,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/metrics/U_peak",
+      "value": 0.0002087943240654899,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/metrics/p_peak",
+      "value": 0.007144580905184628,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/metrics/p_return_amplitude",
+      "value": 1.0061873428863446,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/metrics/remaining_energy",
+      "value": 7.547086948395449e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/metrics/U_L2",
+      "value": 0.000838760289824453,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/metrics/p_L2",
+      "value": 0.007054697882128007,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/metrics/U_peak",
+      "value": 0.0008174341929437137,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/metrics/p_peak",
+      "value": 0.007663686120247055,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/metrics/p_return_amplitude",
+      "value": 0.0002990895131848184,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/metrics/remaining_energy",
+      "value": 2.663838257359257e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/U_L2",
+      "value": 0.001866570773742608,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/p_L2",
+      "value": 0.00762881420559028,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/U_peak",
+      "value": 0.0023309025530290992,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/p_peak",
+      "value": 0.008827417391439624,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/p_return_amplitude",
+      "value": 1.0081872683631963,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/remaining_energy",
+      "value": 3.335552026003607e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/freefield_waves_20261012/evidence/pw_20261012T041601_69545/results/runs/20261012T041605162_7713/g33_conservative_waves.json",
+    "record_name": "g33_conservative_waves.json",
+    "record_sha256": "3d14dbda368eb27bdb2f8f3072a667ba6130d0005b1d36d106e0cbf9db2ffc5d",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/freefield_waves_20261012/evidence/pw_20261012T041601_69545/results/runs/20261012T041605162_7713/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g33",
+    "record_run_provenance": "results/freefield_waves_20261012/evidence/pw_20261012T041601_69545/results/runs/20261012T041605162_7713/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 10
+  },
+  "case_identity_contract": [
+    {
+      "nx": 40,
+      "right": "radiation",
+      "mode": 1
+    },
+    {
+      "nx": 80,
+      "right": "radiation",
+      "mode": 1
+    },
+    {
+      "nx": 160,
+      "right": "radiation",
+      "mode": 1
+    },
+    {
+      "nx": 160,
+      "right": "free",
+      "mode": 1
+    },
+    {
+      "nx": 160,
+      "right": "fixed",
+      "mode": 1
+    },
+    {
+      "nx": 40,
+      "right": "radiation",
+      "mode": 2
+    },
+    {
+      "nx": 80,
+      "right": "radiation",
+      "mode": 2
+    },
+    {
+      "nx": 160,
+      "right": "radiation",
+      "mode": 2
+    },
+    {
+      "nx": 160,
+      "right": "free",
+      "mode": 2
+    },
+    {
+      "nx": 160,
+      "right": "fixed",
+      "mode": 2
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

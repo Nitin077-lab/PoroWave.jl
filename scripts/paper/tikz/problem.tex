@@ -1,0 +1,106 @@
+% Fig. 1: the problem and the computational model (not to scale).
+% (a) saturated ground with a lined opening near the ground surface, input layer of the domain reduction method (DRM),
+%     absorbing layers (PML), incident waves, and the free-field column that carries an earthquake record to the input layer;
+% (b) the lining: thickness, interface, water condition at the wall; an opening of general shape (horseshoe).
+% Natural width 160 mm. Include with \input{../figures/tikz/problem}.
+% Requires tikz libraries patterns, arrows.meta, decorations.pathmorphing, calc.
+\begin{tikzpicture}[x=1mm,y=1mm,>={Stealth[length=1.6mm,width=1.2mm]},font=\fontsize{8}{9.6}\selectfont,
+  lab/.style={font=\fontsize{8}{9.4}\selectfont,align=center,inner sep=0.8pt},
+  callout/.style={-,black!65,line width=0.35pt}]
+  \definecolor{intc}{rgb}{0.985,0.835,0.66}\definecolor{extc}{rgb}{1.0,0.955,0.91}
+  \definecolor{layc}{rgb}{0.55,0.55,0.55}\definecolor{pmlc}{rgb}{0.90,0.90,0.90}
+  \colorlet{linc}{black!62}\colorlet{wavec}{blue!60!black}\colorlet{waterc}{blue!55!black}
+  % =========================================================================== (a) model
+  \def\xl{14}\def\xr{112}\def\pml{9}\def\yb{-60}
+  \def\al{41}\def\ar{85}\def\dd{-27}\def\lt{1.6}\def\cxx{63}\def\cyy{-10}
+  % regions
+  \fill[pmlc] (\xl,0) rectangle (\xr,\yb);
+  \fill[extc] (\xl+\pml,0) rectangle (\xr-\pml,\yb+\pml);
+  \fill[layc] (\al-\lt,0) rectangle (\ar+\lt,\dd-\lt);
+  \fill[intc] (\al,0) rectangle (\ar,\dd);
+  \pattern[pattern=north east lines,pattern color=black!28] (\xl,0) rectangle (\xl+\pml,\yb);
+  \pattern[pattern=north east lines,pattern color=black!28] (\xr-\pml,0) rectangle (\xr,\yb);
+  \pattern[pattern=north east lines,pattern color=black!28] (\xl+\pml,\yb+\pml) rectangle (\xr-\pml,\yb);
+  \draw[black!55,line width=0.4pt] (\xl,0) -- (\xl,\yb) -- (\xr,\yb) -- (\xr,0);
+  \draw[black!55,line width=0.4pt] (\xl+\pml,0) -- (\xl+\pml,\yb+\pml) -- (\xr-\pml,\yb+\pml) -- (\xr-\pml,0);
+  % opening and lining (circular)
+  \draw[linc,line width=1.0mm,fill=white] (\cxx,\cyy) circle (4.1);
+  % ground surface and water table
+  \draw[line width=0.9pt] (\xl-1,0) -- (\xr+1,0);
+  \fill[waterc] (96.5,1.85) -- (99.5,1.85) -- (98,0.25) -- cycle;
+  \node[lab,anchor=north,text=waterc] at (98,-0.7) {water table};
+  \node[lab,anchor=south west] at (\xl-1,0.5) {ground surface: traction-free, impermeable or free-draining};
+  % region labels
+  \node[lab] at (\cxx,-20.5) {near field:\\ total motion};
+  \node[lab] at (79,-40.5) {saturated ground\\ (soil skeleton and pore water)\\[1.2pt] far field:\\ scattered motion};
+  \node[lab,rotate=90,fill=pmlc] at (\xl+\pml/2,-27) {absorbing layer (PML)};
+  \node[lab,rotate=90,fill=pmlc] at (\xr-\pml/2,-27) {absorbing layer (PML)};
+  \node[lab,fill=pmlc] at (63,\yb+\pml/2) {absorbing layer (PML)};
+  % call-outs
+  \draw[callout] (\ar+\lt/2,-17) -- (90,-17) node[lab,anchor=west,align=left] {input\\ layer\\ (DRM)};
+  \draw[callout] ({\cxx+3.3},{\cyy-3.3}) -- (73,-15) node[lab,anchor=west,align=left] {lined\\ opening};
+  % detail of the input layer: the two node sets of the DRM forces
+  \draw[black!65,line width=0.3pt] (\ar-0.3,-23.2) rectangle (\ar+\lt+0.3,-26.4);
+  \begin{scope}[shift={(95,-27.4)}]
+    \fill[intc] (-6,-3.6) rectangle (-2,3.6);
+    \fill[layc] (-2,-3.6) rectangle (2,3.6);
+    \fill[extc] (2,-3.6) rectangle (7.2,3.6);
+    \draw[black!55,line width=0.3pt] (-2,-3.6) -- (-2,3.6) (2,-3.6) -- (2,3.6) (-2,0) -- (2,0);
+    \foreach \y in {-3.6,0,3.6} {\fill[black] (-2,\y) circle (0.5); \draw[black,line width=0.35pt,fill=white] (2,\y) circle (0.5);}
+    \draw[black!65,line width=0.3pt] (-6,-3.6) rectangle (7.2,3.6);
+    \node[lab,font=\fontsize{7}{8}\selectfont,anchor=east] at (-2.7,1.8) {in};
+    \node[lab,font=\fontsize{7}{8}\selectfont,anchor=west] at (2.7,1.8) {out};
+  \end{scope}
+  \draw[black!65,line width=0.3pt] (\ar+\lt+0.3,-23.2) -- (89,-23.8) (\ar+\lt+0.3,-26.4) -- (89,-31.0);
+  % depth and radius
+  \draw[black!70,line width=0.3pt,|<->|] (54.5,0) -- (54.5,\cyy) node[midway,left,lab] {$H$};
+  \draw[black!70,line width=0.3pt] (\cxx,\cyy) -- ++(135:4.6) -- ++(135:1.6);
+  \node[lab,anchor=south east] at ($(\cxx,\cyy)+(135:6.0)$) {$R$};
+  % incident body waves: wave fronts normal to the rays
+  \begin{scope}[wavec]
+    \foreach \s in {0,3.4,6.8} \draw[line width=0.5pt] ($(31.5,-45)+(60:\s)+(150:5)$) -- ++(-30:10);
+    \draw[->,line width=0.8pt] ($(31.5,-45)+(240:4)+(150:2.4)$) -- ++(60:13.5);
+    \draw[->,line width=0.8pt] ($(31.5,-45)+(240:4)+(-30:2.4)$) -- ++(60:13.5);
+    \node[lab,text=wavec,anchor=north west,align=left] at (\xl+\pml+0.5,-29.3) {P or SV wave,\\ vertical or inclined};
+    % Rayleigh wave along the surface
+    \draw[->,line width=0.8pt,decorate,decoration={snake,amplitude=0.55mm,segment length=2.6mm,post length=1.6mm}] (25,6.6) -- (40,6.6);
+    \node[lab,text=wavec,anchor=west] at (41,6.6) {Rayleigh wave};
+  \end{scope}
+  % free-field column and earthquake record
+  \def\cx{-1}\def\cw{7}
+  \foreach \ya/\yz/\c in {0/-3/14,-3/-6.5/18,-6.5/-10.5/22,-10.5/-15/26,-15/-20/30,-20/-25.5/34,-25.5/-31.5/38,-31.5/-38/42,-38/-45/46,-45/-51/50}
+    \fill[intc!\c!extc] (\cx,\ya) rectangle (\cx+\cw,\yz);
+  \foreach \y in {-3,-6.5,-10.5,-15,-20,-25.5,-31.5,-38,-45} \draw[black!45,line width=0.25pt] (\cx,\y) -- (\cx+\cw,\y);
+  \draw[black!70,line width=0.45pt] (\cx,0) rectangle (\cx+\cw,-51);
+  \draw[line width=0.9pt] (\cx-1,0) -- (\cx+\cw+1,0);
+  \node[lab,rotate=90] at (\cx-3.6,-25.5) {1-D free-field column:\\ saturated, equivalent-linear};
+  \draw[black,line width=0.4pt,domain=0:14,samples=160,smooth,variable=\t]
+    plot ({\cx-3.4+\t*0.98},{-55.6+1.7*exp(-0.09*(\t-4.5)^2)*sin(\t*520)*(1-0.35*sin(\t*233))});
+  \node[lab,anchor=north] at (\cx+3.5,-58.2) {earthquake record};
+  \draw[->,black!70,line width=0.6pt] (\cx+\cw/2,-53.3) -- (\cx+\cw/2,-51.4);
+  \draw[->,black!70,line width=0.6pt,dashed] (\cx+\cw+0.4,-13.5) -- (\al-\lt-0.4,-13.5);
+  \node[lab,text=black!80] at (32,-9.6) {free-field\\ motion};
+  \node[font=\fontsize{9}{10.8}\selectfont\bfseries,anchor=north west] at (\cx-8.4,9.2) {(a)};
+  % =========================================================================== (b) lining
+  \begin{scope}[shift={(135.5,-11.5)}]
+    \def\R{9}\def\T{1.6}
+    \fill[intc] (-15,-11.5) rectangle (15,11.5);
+    \foreach \a in {200,225,250,290,315,340} \draw[->,waterc,line width=0.5pt] (\a:{\R+3.2}) -- (\a:{\R+0.4});
+    \draw[linc,line width=\T mm,fill=white] (0,0) circle ({\R-\T/2});
+    \draw[black,line width=0.35pt] (0,0) circle (\R);
+    \draw[black!75,line width=0.3pt,|<->|] (45:{\R-\T-1.2}) -- (45:{\R+1.2});
+    \node[lab] at ($(45:{\R-\T-1.2})+(-1.4,-1.3)$) {$t$};
+  \end{scope}
+  \node[lab,anchor=north,align=center] at (135.5,-23.6) {liner: elastic,\\ thickness $t$; no-slip\\ or full-slip interface};
+  \node[lab,anchor=north,align=center,text=waterc] at (135.5,-34.4) {wall: impermeable,\\ partially permeable\\ or free-draining};
+  \begin{scope}[shift={(135.5,-53)}]
+    \def\r{4.6}
+    \fill[intc] (-15,-7.2) rectangle (15,7.2);
+    \draw[linc,line width=1.3mm,fill=white] (\r,0) arc[start angle=0,end angle=180,radius=\r] -- (-\r,-0.62*\r)
+      .. controls (-\r,-0.92*\r) and (-0.8*\r,-0.97*\r) .. (-0.55*\r,-0.97*\r)
+      .. controls (-0.2*\r,-1.0*\r) and (0.2*\r,-1.0*\r) .. (0.55*\r,-0.97*\r)
+      .. controls (0.8*\r,-0.97*\r) and (\r,-0.92*\r) .. (\r,-0.62*\r) -- cycle;
+  \end{scope}
+  \node[lab,anchor=north,align=center] at (135.5,-60.6) {opening of any shape};
+  \node[font=\fontsize{9}{10.8}\selectfont\bfseries,anchor=north west] at (119.2,9.2) {(b)};
+\end{tikzpicture}

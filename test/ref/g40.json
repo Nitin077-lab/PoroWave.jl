@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "gate": "g40",
+  "record": "g40_curved_piola.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "max_divergence_theorem_defect",
+      "value": 8.021313332746002e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "max_point_normal_trace_jump",
+      "value": 1.6476248329312736e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "straight_matrix_relative_difference",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "rotated_point_normal_trace_jump",
+      "value": 1.6476248329312736e-14,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "reversed_parameter_faces",
+      "value": 16,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "independent_physical_divergence_relative_errors[1]",
+      "value": 1.1050380471671045e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "independent_physical_divergence_relative_errors[2]",
+      "value": 9.885193852089415e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "independent_physical_divergence_relative_errors[3]",
+      "value": 3.1359252358593694e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/wall_hydraulics_20261012/evidence/pw_20261012T052706_93139/results/runs/20261012T052710831_24981/g40_curved_piola.json",
+    "record_name": "g40_curved_piola.json",
+    "record_sha256": "8cfc7e14391e59d8ca7fd36b6554604e504ab9c75a263ca89687521b51c645aa",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/wall_hydraulics_20261012/evidence/pw_20261012T052706_93139/results/runs/20261012T052710831_24981/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g40",
+    "record_run_provenance": "results/wall_hydraulics_20261012/evidence/pw_20261012T052706_93139/results/runs/20261012T052710831_24981/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

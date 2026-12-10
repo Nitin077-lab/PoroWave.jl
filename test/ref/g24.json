@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "gate": "g24",
+  "record": "g24_conservative_rt1.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/rows[4]/pressure_L2_relative",
+      "value": 5.081923266824118e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/pressure_peak_relative",
+      "value": 6.146795892846202e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/discharge_L2_relative",
+      "value": 9.549972129671106e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/discharge_peak_relative",
+      "value": 1.1229295862664362e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/closure",
+      "value": 6.3600962645230735e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/darcy_power",
+      "value": 8.961459610103292e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/skeleton_energy",
+      "value": 2.439266729893442e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/kinetic_energy",
+      "value": 2.0533686846412758e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/pressure_L2_relative",
+      "value": 7.0642140735996895e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/pressure_peak_relative",
+      "value": 6.183008658476816e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/discharge_L2_relative",
+      "value": 1.2972971017918177e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/discharge_peak_relative",
+      "value": 1.2721550073095823e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/closure",
+      "value": 3.187177476743906e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/darcy_power",
+      "value": 8.937523305388174e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/skeleton_energy",
+      "value": 2.44120556151654e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/kinetic_energy",
+      "value": 2.0533687228489598e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[13]/max_pressure",
+      "value": 1.6971822418593417e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[13]/darcy",
+      "value": 1.2183300980928087e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[14]/max_pressure",
+      "value": 1.6971822683898353e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[14]/darcy",
+      "value": 1.2116601985223149e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_20261012/evidence/pw_20261012T033116_61808/results/runs/20261012T033120825_4189202/g24_conservative_rt1.json",
+    "record_name": "g24_conservative_rt1.json",
+    "record_sha256": "12261900030a0ba4361c3a3fa867e33fa7f43814e22b8e5f60db0710413c3893",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_20261012/evidence/pw_20261012T033116_61808/results/runs/20261012T033120825_4189202/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g24",
+    "record_run_provenance": "results/conservative_20261012/evidence/pw_20261012T033116_61808/results/runs/20261012T033120825_4189202/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 14
+  },
+  "case_identity_contract": [
+    {
+      "case": "production RT1",
+      "top": "drained"
+    },
+    {
+      "case": "production RT1",
+      "top": "sealed"
+    },
+    {
+      "case": "parameter sweep",
+      "top": "drained",
+      "invM": 0.2,
+      "kD": 0.1
+    },
+    {
+      "case": "parameter sweep",
+      "top": "sealed",
+      "invM": 0.2,
+      "kD": 0.1
+    },
+    {
+      "case": "parameter sweep",
+      "top": "drained",
+      "invM": 0.2,
+      "kD": 1e-05
+    },
+    {
+      "case": "parameter sweep",
+      "top": "sealed",
+      "invM": 0.2,
+      "kD": 1e-05
+    },
+    {
+      "case": "parameter sweep",
+      "top": "drained",
+      "invM": 1e-05,
+      "kD": 0.1
+    },
+    {
+      "case": "parameter sweep",
+      "top": "sealed",
+      "invM": 1e-05,
+      "kD": 0.1
+    },
+    {
+      "case": "parameter sweep",
+      "top": "drained",
+      "invM": 1e-05,
+      "kD": 1e-05
+    },
+    {
+      "case": "parameter sweep",
+      "top": "sealed",
+      "invM": 1e-05,
+      "kD": 1e-05
+    },
+    {
+      "case": "parameter sweep",
+      "top": "drained",
+      "invM": 0,
+      "kD": 0.1
+    },
+    {
+      "case": "parameter sweep",
+      "top": "sealed",
+      "invM": 0,
+      "kD": 0.1
+    },
+    {
+      "case": "parameter sweep",
+      "top": "drained",
+      "invM": 0,
+      "kD": 1e-05
+    },
+    {
+      "case": "parameter sweep",
+      "top": "sealed",
+      "invM": 0,
+      "kD": 1e-05
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

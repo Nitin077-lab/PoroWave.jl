@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "gate": "g28",
+  "record": "g28_conservative_matrices.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/initial_pressure_norm",
+      "value": 0.013710323196389098,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/initial_acceleration_norm",
+      "value": 1.346601879978991,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/initial_pressure_norm",
+      "value": 0.013710323196389098,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/initial_acceleration_norm",
+      "value": 1.346601879978991,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/initial_pressure_norm",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/initial_acceleration_norm",
+      "value": 1.539435985644376,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/initial_pressure_norm",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/initial_acceleration_norm",
+      "value": 1.539435985644376,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/initial_pressure_norm",
+      "value": 0.017073505839817614,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/initial_acceleration_norm",
+      "value": 1.3852881252666487,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/initial_pressure_norm",
+      "value": 0.017073505839817614,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/initial_acceleration_norm",
+      "value": 1.3852881252666487,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[7]/initial_pressure_norm",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[7]/initial_acceleration_norm",
+      "value": 1.5796491172043021,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/initial_pressure_norm",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/initial_acceleration_norm",
+      "value": 1.5796491172043021,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/g28_conservative_matrices.json",
+    "record_name": "g28_conservative_matrices.json",
+    "record_sha256": "c4801330bec057b14231ce7f75b6810f31ab545d991659472115ff34979ee4e9",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g28",
+    "record_run_provenance": "results/conservative_transient_20261012/evidence/pw_20261012T035507_65989/results/runs/20261012T035510623_1525/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 8
+  },
+  "case_identity_contract": [
+    {
+      "invM": 0,
+      "kD": 0.1,
+      "order": 0
+    },
+    {
+      "invM": 0,
+      "kD": "Inf",
+      "order": 0
+    },
+    {
+      "invM": 0.2,
+      "kD": 0.1,
+      "order": 0
+    },
+    {
+      "invM": 0.2,
+      "kD": "Inf",
+      "order": 0
+    },
+    {
+      "invM": 0,
+      "kD": 0.1,
+      "order": 1
+    },
+    {
+      "invM": 0,
+      "kD": "Inf",
+      "order": 1
+    },
+    {
+      "invM": 0.2,
+      "kD": 0.1,
+      "order": 1
+    },
+    {
+      "invM": 0.2,
+      "kD": "Inf",
+      "order": 1
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

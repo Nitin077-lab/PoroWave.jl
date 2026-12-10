@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "gate": "g1",
+  "record": "g1_element.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "fortran_production/K",
+      "value": 1.0765274829289291e-15,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-12
+    },
+    {
+      "path": "fortran_production/C",
+      "value": 8.478325925995629e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-12
+    },
+    {
+      "path": "fortran_production/M",
+      "value": 8.825277955307071e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-12
+    },
+    {
+      "path": "fortran_alpha0.9_Q2e8/K",
+      "value": 1.0941780651076948e-15,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-12
+    },
+    {
+      "path": "symmetry",
+      "value": 1.46546809657569e-17,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-14
+    },
+    {
+      "path": "symmetry_pml",
+      "value": 1.9261884210594544e-17,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-14
+    },
+    {
+      "path": "Kd_zero_modes",
+      "value": 3,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "rigid_mode_residual",
+      "value": 3.722039355698701e-17,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-13
+    },
+    {
+      "path": "Kd_min_eig_rel",
+      "value": -4.3023085100419904e-17,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "condensed_min_eig_rel",
+      "value": -2.033632274779745e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "quadrature_affine_3_vs_5",
+      "value": 3.3857185086994717e-15,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-13
+    },
+    {
+      "path": "quadrature_curved_3_vs_6",
+      "value": 0.005359188458157852,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "patch_production_nq3/u_rel",
+      "value": 8.437876714915662e-14,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-09
+    },
+    {
+      "path": "patch_production_nq3/p_rel",
+      "value": 3.0318597331076473e-15,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-09
+    },
+    {
+      "path": "patch_ideal_undrained_nq3/u_rel",
+      "value": 5.63938300653118e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-09
+    },
+    {
+      "path": "patch_ideal_undrained_nq3/p_rel",
+      "value": 1.7414857190183781e-12,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-09
+    },
+    {
+      "path": "patch_pressure_free_nq3/u_rel",
+      "value": 5.639872006117829e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-09
+    }
+  ],
+  "source": {
+    "record": "results/g1_element.json",
+    "record_name": "g1_element.json",
+    "record_sha256": "ee32f80252d9f5e8c4affef1089f8f367697e949544f1db9b0a6161988b9f77b",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g1_element.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

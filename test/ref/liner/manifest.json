@@ -1,0 +1,83 @@
+{
+  "purpose": "16 corrected Reference recheck cases frozen before further production changes; older published values retained for an explicit drift comparison",
+  "coefficient_relative_tolerance": 1e-07,
+  "gate_relative_tolerance": 1e-08,
+  "modes": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "time_convention": "exp(-i omega t)",
+  "angular_convention": "exp(+i n theta)",
+  "fields": {
+    "N": "N/(A k G R), tension positive",
+    "M": "M/(A k G R^2), positive outer fibre tension",
+    "p": "p/(A k G), compression positive",
+    "stt": "total hoop stress/(A k G), tension positive",
+    "ur": "radial displacement/A"
+  },
+  "files": {
+    "drained.json": {
+      "source_path": "../liner_depth/recheck/drained.json",
+      "source_sha256": "9e926a3d2afad872c6053ef9e11a025b3e84dcf06af9a58f4193d62e12d5582e",
+      "frozen_sha256": "81bde62ce925438b766b19b8df94d7d815b5a38ccc676a55f0237303496acbe0",
+      "source_role": "recheck"
+    },
+    "drained.published.json": {
+      "source_path": "results/liner_study/drained.json",
+      "source_sha256": "95fe08d3812dfe7ba08cc2dddbac26196a38fc7fef0f81d9621f914437322950",
+      "frozen_sha256": "8cc103585ad10791508c460d6ba330dbe6b495070b3744af1fd4c607bfa18097",
+      "source_role": "published"
+    },
+    "undrained.json": {
+      "source_path": "../liner_depth/recheck/undrained.json",
+      "source_sha256": "4ac269a14d30539e8331d05629709863cc7f3456716fbdc218c75e5483c915d4",
+      "frozen_sha256": "819b23cbe2ac4d8faca7598fc1ef0441d5256e16926b44cdc5606d4b3f59fb77",
+      "source_role": "recheck"
+    },
+    "undrained.published.json": {
+      "source_path": "results/liner_study/undrained.json",
+      "source_sha256": "114b7074b9abd31adb34ba0876c64fc567d36abb9f0f2338995a4590514c3186",
+      "frozen_sha256": "a09acb2219d77098e7174cf0f0f050e08c54fec0e0cf1d926d4328e79f74d3b3",
+      "source_role": "published"
+    },
+    "kD1e-5_sealed.json": {
+      "source_path": "../liner_depth/recheck/kD1e-5_sealed.json",
+      "source_sha256": "9ca8728c37e4ee9b659c3a75190b74e42d2386dec2f06871a62cb20cf6de5a2f",
+      "frozen_sha256": "27e1bb431d5d80c2df556d19e047ca42da911222c90ff4c7713b3434190deb2a",
+      "source_role": "recheck"
+    },
+    "kD1e-5_sealed.published.json": {
+      "source_path": "results/liner_study/kD1e-5_sealed.json",
+      "source_sha256": "62f87da1ba7ebc3a3c4ca3f41a246351d92cedee10edfec16097c2750341e99b",
+      "frozen_sha256": "d5ab5a190c7cd92af7cd9fcc02544f3e723c43418a10ec31a1b4935c24cbf766",
+      "source_role": "published"
+    },
+    "kD1e-5_drained.json": {
+      "source_path": "../liner_depth/recheck/kD1e-5_drained.json",
+      "source_sha256": "c4a216d10206367f60115a40d8fb8739e5d42854185f6d50b865cd7696a048b3",
+      "frozen_sha256": "d327c5bfb2d4a7d1c6021332028059f976f095ef934c962475684ba888b50853",
+      "source_role": "recheck"
+    },
+    "kD1e-5_drained.published.json": {
+      "source_path": "results/liner_study/kD1e-5_drained.json",
+      "source_sha256": "a099df2c509635d308f2a64465f847b8c54112b8dc58ae22a57524d2926b0af3",
+      "frozen_sha256": "977fe2bcb02a61a6bcb7c353c74f2ef23ffadea4818129018682fc6079d26bb1",
+      "source_role": "published"
+    }
+  }
+}

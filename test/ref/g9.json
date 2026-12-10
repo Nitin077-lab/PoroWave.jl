@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "gate": "g9",
+  "record": "g9_lined.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "drained_h2_base/N/normal_err_own",
+      "value": 0.000830136250287133,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/N/shear_err_own_phase_removed",
+      "value": 0.0013791947066904733,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/N/shear_err_envelope",
+      "value": 5.154575733634896e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/M/normal_err_own",
+      "value": 0.0010637700495023134,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/M/shear_err_own_phase_removed",
+      "value": 0.0016851525323896511,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/N/peak_normal",
+      "value": 1.4468077156887518,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/M/peak_normal",
+      "value": 0.007705935748676836,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_base/dofs",
+      "value": 59662,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_base/N/normal_err_own",
+      "value": 0.0008793957211595176,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_base/M/normal_err_own",
+      "value": 0.001082412674771301,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_base/p_wall/normal_err_own",
+      "value": 0.0009874754351615457,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_base/p_wall/shear_err_own_phase_removed",
+      "value": 0.005570854989206023,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h2_base/p_wall/peak_normal",
+      "value": 0.9271524250169506,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h10_base/N/normal_err_own",
+      "value": 0.0004962372491571664,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h10_base/M/normal_err_own",
+      "value": 0.0008811228562968269,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h10_base/N/normal_err_own",
+      "value": 0.0005682519994982292,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_h10_base/p_wall/normal_err_own",
+      "value": 0.0008794272509013292,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_h2_fine/N/normal_err_own",
+      "value": 0.0005464951685135663,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "existing_estimate_normal_annulus_vs_coupledC/N_diff_rel",
+      "value": 0.00019211108234498962,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "lame_n0_rel_err",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g9_lined.json",
+    "record_name": "g9_lined.json",
+    "record_sha256": "0dacdcba2ab3d9824737b413b82a3bcc46239d4758585edee6b36d8369414280",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/g9_lined.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

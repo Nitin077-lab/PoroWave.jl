@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "gate": "g51",
+  "record": "g51_residual_driven_resolution.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/pressure_induced/L2_percent",
+      "value": 5.450430161461994e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/pressure_induced/maximum_percent",
+      "value": 7.312828020311187e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/relative_vector_induced/L2_percent",
+      "value": 0.04639198911715676,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/relative_vector_induced/maximum_percent",
+      "value": 0.08505234825655954,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/total_pressure_gradient/L2_percent",
+      "value": 0.0975270907466903,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/total_pressure_gradient/maximum_percent",
+      "value": 0.17324365609914644,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/strong_fluid_momentum/L2_percent",
+      "value": 0.4721598923435755,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/fixed_wall_band/strong_fluid_momentum/maximum_percent",
+      "value": 0.5823871733114935,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/pressure_induced/L2_percent",
+      "value": 0.00017058454188040957,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/pressure_induced/maximum_percent",
+      "value": 0.0005456128372175136,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/relative_vector_induced/L2_percent",
+      "value": 0.07005991774524568,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/relative_vector_induced/maximum_percent",
+      "value": 0.07944316176473666,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/total_pressure_gradient/L2_percent",
+      "value": 0.12881459100994214,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/total_pressure_gradient/maximum_percent",
+      "value": 0.31680003040940014,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/strong_fluid_momentum/L2_percent",
+      "value": 0.47630106227158087,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics7/all_soil/strong_fluid_momentum/maximum_percent",
+      "value": 0.7114619657209887,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/interface_active_percent_fixed_Darcy",
+      "value": 0.0010199426732796515,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/outer_active_percent_fixed_Darcy",
+      "value": 0.0013415722930050996,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/fixed_Darcy_W_per_m",
+      "value": 5.263855775739199e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/dofs",
+      "value": 430720,
+      "rtol": 0,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/gradient_resolution_20261012/completed_adaptive/pw_g51_20261012_v1/results/g51_residual_driven_resolution.json",
+    "record_name": "g51_residual_driven_resolution.json",
+    "record_sha256": "ea11e803d17e1e753b99c2f8b44dad6f223fc94dde9009413a72dea4917ca4c7",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/gradient_resolution_20261012/completed_adaptive/pw_g51_20261012_v1/exit_status",
+    "completion_status": "standalone exit 0",
+    "source_archive_hash_receipt": "results/gradient_resolution_20261012/completed_adaptive/pw_g51_20261012_v1/source.tar.sha256",
+    "runtime_log": "results/gradient_resolution_20261012/completed_adaptive/pw_g51_20261012_v1/run.log",
+    "record_run_provenance": null,
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 1,
+    "supplementary_records": [
+      {
+        "record": "results/gradient_resolution_20261012/completed_balance/pw_g51_balance_20261012_v1/results/g51_cell_balance.json",
+        "record_sha256": "4b2e2816fa9bb59d41657b7b61c18075c78eab6473ce6f71ebf4dc120c318119",
+        "completion_receipt": "results/gradient_resolution_20261012/completed_balance/pw_g51_balance_20261012_v1/exit_status",
+        "source_case_sha256": "ea11e803d17e1e753b99c2f8b44dad6f223fc94dde9009413a72dea4917ca4c7",
+        "primary_state_sha256": "9dc8f6461414afa5da8ed3d6b485cc9e67ef45390ccdecb6f384b23f5d127414"
+      }
+    ]
+  },
+  "case_identity_contract": [
+    {
+      "id": "N64_residual_adapt_v1_L8",
+      "nt": 64
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

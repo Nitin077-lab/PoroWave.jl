@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "gate": "g36",
+  "record": "g36_conservative_rayleigh.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/Ux_L2",
+      "value": 0.010331323023679102,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/Ux_L2",
+      "value": 0.0024167782714470316,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/Ux_L2",
+      "value": 0.0006022322782783734,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/Uy_L2",
+      "value": 0.0029352094118686046,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/Uy_L2",
+      "value": 0.0005783488001512426,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/Uy_L2",
+      "value": 0.00013953499992835103,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/max_cell_defect",
+      "value": 7.835054762102278e-21,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/max_cell_defect",
+      "value": 8.682087709356578e-21,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/max_cell_defect",
+      "value": 7.332128949670037e-21,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/p_L2",
+      "value": 0.032548205517902246,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/p_L2",
+      "value": 0.007789372525287219,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/p_L2",
+      "value": 0.003749809585195352,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/p_peak",
+      "value": 0.0535229332685366,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/p_peak",
+      "value": 0.012188234368925662,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/p_peak",
+      "value": 0.0034776226628345413,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/pressure_by_time[10]/p_L2",
+      "value": 0.035584127889976704,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/pressure_by_time[10]/p_L2",
+      "value": 0.007635401237604523,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/pressure_by_time[10]/p_L2",
+      "value": 0.00214090691890339,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/pressure_by_time[11]/p_L2",
+      "value": 0.030903743354914512,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/pressure_by_time[11]/p_L2",
+      "value": 0.008108336156172938,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/freefield_waves_20261012/evidence/pw_20261012T042227_82366/results/runs/20261012T042231042_9352/g36_conservative_rayleigh.json",
+    "record_name": "g36_conservative_rayleigh.json",
+    "record_sha256": "c454bfbc2500754eda60ed7fcaefaf84b7b00f7e3d08ad07ba73f4e09beacbbb",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/freefield_waves_20261012/evidence/pw_20261012T042227_82366/results/runs/20261012T042231042_9352/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g36",
+    "record_run_provenance": "results/freefield_waves_20261012/evidence/pw_20261012T042227_82366/results/runs/20261012T042231042_9352/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 3
+  },
+  "case_identity_contract": [
+    {
+      "nx": 8,
+      "ny": 8
+    },
+    {
+      "nx": 16,
+      "ny": 16
+    },
+    {
+      "nx": 32,
+      "ny": 32
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

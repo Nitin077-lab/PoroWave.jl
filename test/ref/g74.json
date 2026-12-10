@@ -1,0 +1,107 @@
+{
+    "schema_version": 1,
+    "gate": "g74",
+    "record": "g74_dynamic_drag.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g74_dynamic_drag.jl",
+    "entries": [
+        {
+            "path": "limits/slow_attenuation_ratio_w10",
+            "value": 1.527306122158769,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "modes/rows[3]/c_slow",
+            "value": 91.76938263087142,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "modes/rows[3]/c_fast",
+            "value": 1733.546128716375,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "modes/rows[3]/c_shear",
+            "value": 72.39651683473237,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "modes/rows[8]/c_slow",
+            "value": 65.10705887347997,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tau1_w1/column_drained/U",
+            "value": 4.575586441301636e-6,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tau1_w1/column_drained/p",
+            "value": 0.00012058449591339665,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tau1_w1/column_drained/nel",
+            "value": 82,
+            "rtol": 0,
+            "atol": 0
+        },
+        {
+            "path": "tau1_w1/radial_unlined/u_r",
+            "value": 8.405967542590964e-5,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tau1_w1/radial_unlined/dofs",
+            "value": 14688,
+            "rtol": 0,
+            "atol": 0
+        },
+        {
+            "path": "tau1_w1/radial_liner/N",
+            "value": 8.160346881210845e-5,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tau2_w10/column_sealed/U",
+            "value": 3.376300580720046e-5,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tau2_w10/radial_unlined/p",
+            "value": 0.00019122094897085773,
+            "rtol": 1.0e-8,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003451036_221896",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003451036_221896",
+        "commit": "8722515",
+        "record_sha256": "4c8c7ad332949c3095edabea639a84118b6e276cff1d0a1e2d9c2c8916f388b6",
+        "producer_sha256": "e563dff55b7b3d7e572a1aaae15bf6e71a00b8dff879947358763343bec08551",
+        "pending_contract_sha256": "276441e754d1eed5f263c001e1c6c331deb460df9938b6c0b6faf2d256693833",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:19:45.241",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. JKD drag: phase velocities of the independent dispersion (tau 1 and 2 at omega = omega_c), slow-wave attenuation ratio, and finite-element errors against the closed-form column and radial cavity (discretisation errors, deterministic on one host). The round-off comparisons (bitwise default model, worst mode error) are assertions of the gate, not frozen."
+}

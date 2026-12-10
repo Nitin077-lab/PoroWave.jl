@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "gate": "g42",
+  "record": "g42_annulus_reference_holdout.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "differences[1]/state_absolute[3]",
+      "value": 7.317438905067719e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[1]/gradient_Pa_per_m",
+      "value": 1.3333877832339177e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[1]/relative_m",
+      "value": 2.11859167333226e-25,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[1]/incident_absolute[3]",
+      "value": 7.739364704661966e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[4]/state_absolute[3]",
+      "value": 7.673861546209082e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[4]/gradient_Pa_per_m",
+      "value": 6.255050120200123e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[4]/relative_m",
+      "value": 1.0230940717206097e-24,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[4]/incident_absolute[3]",
+      "value": 7.739364704661966e-13,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[8]/state_absolute[3]",
+      "value": 7.31668681453901e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[8]/gradient_Pa_per_m",
+      "value": 2.6652121730231676e-15,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[8]/relative_m",
+      "value": 1.036564057463854e-25,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "differences[8]/incident_absolute[3]",
+      "value": 7.31698565796176e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/wall_hydraulics_20261012/evidence/pw_20261012T052135_92163/results/runs/20261012T052139651_23659/g42_annulus_reference_holdout.json",
+    "record_name": "g42_annulus_reference_holdout.json",
+    "record_sha256": "b598a38ffdb9d8360f67cb02c0877d12ef941c195e30df837feabd79d8dfb433",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/wall_hydraulics_20261012/evidence/pw_20261012T052135_92163/results/runs/20261012T052139651_23659/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g42",
+    "record_run_provenance": "results/wall_hydraulics_20261012/evidence/pw_20261012T052135_92163/results/runs/20261012T052139651_23659/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

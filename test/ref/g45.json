@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "gate": "g45",
+  "record": "g45_interface_resolution.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/pressure_induced/L2_percent",
+      "value": 2.203886352986525e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/pressure_induced/maximum_percent",
+      "value": 3.952095700496575e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/relative_vector_induced/L2_percent",
+      "value": 0.04639256568885164,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/relative_vector_induced/maximum_percent",
+      "value": 0.0728779539878275,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/total_pressure_gradient/L2_percent",
+      "value": 0.7801291904944113,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/total_pressure_gradient/maximum_percent",
+      "value": 1.3108450649898402,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/strong_fluid_momentum/L2_percent",
+      "value": 3.758682841560411,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/strong_fluid_momentum/maximum_percent",
+      "value": 4.406973939903482,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/interface_active_power_percent_fixed_Darcy",
+      "value": 0.34538141862295957,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.00010315010305506633,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/interface_active_power_percent_fixed_Darcy",
+      "value": 0.07526593607461297,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.005159204487235496,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/interface_active_power_percent_fixed_Darcy",
+      "value": 0.3453829831635617,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.00010291864528251779,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/interface_7_9_sampling_difference_percent_fixed_Darcy",
+      "value": 1.2372437161058937e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/fixed_Darcy_W_per_m",
+      "value": 5.263855775739199e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/interface_7_9_sampling_difference_percent_fixed_Darcy",
+      "value": 3.541224201623939e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/fixed_Darcy_W_per_m",
+      "value": 5.263855775739199e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/interface_power_20261012/recovery_evidence/replay_v1/results/g45_interface_resolution_replayed_v1.json",
+    "record_name": "g45_interface_resolution_replayed_v1.json",
+    "record_sha256": "1a30fb437beb9dfbeaaf1be756beb7374ff46f5b645bedcfe6bd8b8efbdd206e",
+    "catalog_commit": "28ef661",
+    "baseline_class": "saved solution replay; original batch failed",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/interface_power_20261012/recovery_evidence/replay_v1/results/replay_completion_v1.json",
+    "record_run_provenance": "results/interface_power_20261012/recovery_evidence/replay_v1/results/replay_provenance_v1.json",
+    "completion_status": "observation replay complete",
+    "expected_original_G45_failed": true,
+    "original_failed_record": "results/interface_power_20261012/original_evidence/runs/pw_20261012T174654_96116/results/runs/20261012T174658712_195273/g45_interface_resolution.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 3
+  },
+  "case_identity_contract": [
+    {
+      "id": "N64_h0.00625_L8_far0.125",
+      "h": 0.00625,
+      "nt": 64
+    },
+    {
+      "id": "N64_h0.003125_L8_far0.125",
+      "h": 0.003125,
+      "nt": 64
+    },
+    {
+      "id": "N128_h0.00625_L8_far0.125",
+      "h": 0.00625,
+      "nt": 128
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

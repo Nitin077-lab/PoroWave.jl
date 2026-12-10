@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "gate": "g23",
+  "record": "g23_conservative.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/U_error",
+      "value": 2.6494428538635836e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/r_error",
+      "value": 5.958628787888392e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/p_error",
+      "value": 4.7749243801269845e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/face_jump",
+      "value": 3.469446951953614e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/pressure_L2_relative",
+      "value": 0.0039945516488448605,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/pressure_peak_relative",
+      "value": 0.004255267466623721,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/discharge_L2_relative",
+      "value": 1.3825803814867102e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/discharge_peak_relative",
+      "value": 1.848599158246349e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/rows[4]/pressure_L2_relative",
+      "value": 0.004778702838639531,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/rows[4]/pressure_peak_relative",
+      "value": 0.00464661551435307,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/rows[4]/discharge_L2_relative",
+      "value": 6.315696562891784e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/rows[4]/discharge_peak_relative",
+      "value": 6.683916820716837e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/rows[4]/pressure_L2_relative",
+      "value": 0.001201758686695445,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/rows[4]/pressure_peak_relative",
+      "value": 0.0015893693149370612,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/rows[4]/discharge_L2_relative",
+      "value": 2.651584240854604e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/rows[4]/discharge_peak_relative",
+      "value": 3.725519823469874e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/rows[4]/pressure_L2_relative",
+      "value": 0.0012017589137498354,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/rows[4]/pressure_peak_relative",
+      "value": 0.0015893693000824669,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/rows[4]/discharge_L2_relative",
+      "value": 3.7201895311063045e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/rows[4]/discharge_peak_relative",
+      "value": 3.725788442496083e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_20261012/evidence/pw_20261012T032620_60895/results/runs/20261012T032624551_4188045/g23_conservative.json",
+    "record_name": "g23_conservative.json",
+    "record_sha256": "fceadb51594c2447c746cb21c4e685778c44b80936ecc96b80416e053fc45c96",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_20261012/evidence/pw_20261012T032620_60895/results/runs/20261012T032624551_4188045/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g23",
+    "record_run_provenance": "results/conservative_20261012/evidence/pw_20261012T032620_60895/results/runs/20261012T032624551_4188045/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 5
+  },
+  "case_identity_contract": [
+    {
+      "case": "2D bilinear manufactured"
+    },
+    {
+      "case": "dimensionless",
+      "top": "drained"
+    },
+    {
+      "case": "dimensionless",
+      "top": "sealed"
+    },
+    {
+      "case": "production",
+      "top": "drained"
+    },
+    {
+      "case": "production",
+      "top": "sealed"
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

@@ -1,0 +1,89 @@
+{
+    "schema_version": 1,
+    "gate": "g79",
+    "record": "g79_layered_fe.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g79_layered_fe.jl",
+    "entries": [
+        {
+            "path": "kD1e-2_SV_0.00_2Hz/U",
+            "value": 7.271213193088009e-7,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-2_SV_0.35_2Hz/U",
+            "value": 0.00017755949252764677,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-2_fastP_0.50_2Hz/U",
+            "value": 0.00040116624468907575,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-2_fastP_0.50_2Hz/p",
+            "value": 0.0009158772474788096,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-2_SV_0.20_5Hz/U",
+            "value": 0.00046454931861918716,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-2_fastP_0.00_5Hz/U",
+            "value": 0.002676750869999479,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-2_fastP_0.00_5Hz/p",
+            "value": 0.0016758413210315863,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-4_SV_0.00_2Hz/U",
+            "value": 7.301613406399427e-7,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-4_fastP_0.50_2Hz/U",
+            "value": 0.0004989673140958225,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "kD1e-4_fastP_0.50_2Hz/p_over_stress",
+            "value": 0.0028017846754418646,
+            "rtol": 1.0e-8,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003521057_222291",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003521057_222291",
+        "commit": "8722515",
+        "record_sha256": "7b24ca7c0830664ef49ba0b72374512979a7a853c34560d73f8d447f1bb00cda",
+        "producer_sha256": "06dab277da7370349ff394409c9f93776c1ca62d537ab2b5507891fb5a71c6fb",
+        "pending_contract_sha256": "2d5ad45a1f905537c957469d3578339caa0a4a1475957a16210794a2f9f09b80",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:19:58.375",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. Layered free field in the finite-element model: interior displacement and pore-pressure errors (discretisation). The scattered field outside the box and the SV pore pressure (near zero) are asserted or recorded, not frozen."
+}

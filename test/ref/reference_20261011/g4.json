@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "gate": "g4",
+  "record": "g4_pml.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "fullspace_LR100/grad_err_h1",
+      "value": 0.058015892332582294,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR100/grad_err_h0.5",
+      "value": 0.00841615842742622,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR500/grad_err_h0.5",
+      "value": 0.00851406668596073,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR100/dofs[1]",
+      "value": 114242,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "fullspace_LR100/dofs[2]",
+      "value": 458882,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "source_elastic_LR100/strain_change_doubling",
+      "value": 0.004823150320710804,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_elastic_LR100/strain_change_profile",
+      "value": 0.0013812898891730277,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_elastic_LR500/strain_change_doubling",
+      "value": 3.727478099896737e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_elastic_LR500/strain_change_profile",
+      "value": 0.00010440595055689455,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_production_sealed_LR100/strain_change_doubling",
+      "value": 0.005084944295459853,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_production_sealed_LR100/strain_change_profile",
+      "value": 0.0012005991983989272,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "source_production_sealed_LR100/p_change_doubling",
+      "value": 0.004645334633047364,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR100/hoop_change_over_induced",
+      "value": 0.00061755691760582,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR100/diametral_change_rel",
+      "value": 0.0004512667284738178,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR500/hoop_change_over_induced",
+      "value": 1.492233316676867e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR500/diametral_change_rel",
+      "value": 1.0455845081102978e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR2000/hoop_change_over_induced",
+      "value": 0.00016844250311876693,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "cavity_elastic_LR2000/diametral_change_rel",
+      "value": 0.00011818804393505579,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    }
+  ],
+  "source": {
+    "record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g4_pml.json",
+    "record_name": "g4_pml.json",
+    "record_sha256": "8b6a42d04d9771a76f13f1774a85e65b5361cd53b7ca9022a23b5008dca4ff7f",
+    "baseline_class": "Reference execution 2026-10-11",
+    "historical_run_id": "20261011T225707117_4120493",
+    "historical_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "historical_provenance_sha256": "796ed7f4ba006bd2d9de4d27daa2973e606633b87c5ee88107508ab986f48a17",
+    "historical_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "historical_summary_sha256": "250b3f9d283ec729b8bfd081f5af503bc9d2175e018c65d0238034b6637a1d9c",
+    "historical_gate_status": "PASS",
+    "completion_receipt": "results/foundation_20261011/regression_main/v2/regression.exit",
+    "completion_receipt_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "completion_status": "0",
+    "record_witness": "qualification/dual_baseline_20261014/witnesses/g4/g4_pml.json",
+    "record_provenance_witness": "qualification/dual_baseline_20261014/witnesses/regression_main_v2/provenance.json",
+    "completion_witness": "qualification/dual_baseline_20261014/witnesses/regression_main_v2/exit_status.txt",
+    "summary_witness": "qualification/dual_baseline_20261014/witnesses/regression_main_v2/summary.json",
+    "published_reference": "test/ref/g4.json",
+    "published_reference_sha256": "4b949c6f6f94531c495fb0bc133608b4c554f98e8be7b90a23b699c54added75",
+    "compatibility_contract": "qualification/dual_baseline_20261014/CONTRACT.json",
+    "scope_note": "Human-approved canonical numerical release baseline; original published family remains separate. Historical artifact only, not candidate seeded or independent continuum accuracy."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

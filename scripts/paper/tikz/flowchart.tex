@@ -1,0 +1,65 @@
+% Algorithm of one harmonic analysis in three phases side by side (setup, discretization, solution and output).
+% Requires tikz libraries positioning, arrows.meta, shapes.geometric, calc, fit, backgrounds.
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\fontsize{8}{9.8}\selectfont, node distance=5mm,
+  stp/.style={draw=blue!50!black, fill=blue!5, rounded corners=2pt, text width=50mm, align=left, inner sep=1.8mm,
+              execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  io/.style={stp, draw=orange!60!black, fill=orange!8},
+  dec/.style={diamond, aspect=2.4, draw=red!50!black, fill=red!5, align=center, inner sep=0.5mm, font=\fontsize{7.5}{9}\selectfont},
+  stop/.style={draw=red!60!black, fill=red!8, rounded corners=5pt, align=center, text width=16mm, inner sep=1.2mm,
+               font=\fontsize{7}{8.4}\selectfont, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  chk/.style={text=black!55, font=\fontsize{7}{8.4}\selectfont},
+  ar/.style={->, thick, black!60},
+  phase/.style={draw=#1!55!black, dashed, rounded corners=4pt, fill=#1!3, inner sep=3.5mm},
+  ptitle/.style={font=\fontsize{9}{11}\selectfont\bfseries, text=#1!45!black, anchor=south}]
+  % ================= column 1: set-up
+  \node[io] (s1) at (0,0) {\textbf{1 Input file}: mesh source (built-in generator or Gmsh), materials, regions,
+      boundary and interface conditions, incident wave, $\omega$, PML};
+  \node[dec, below=of s1] (d1) {valid?};
+  \node[stp, below=of d1] (s2) {\textbf{2 Materials and regime}: $M$, $\alpha$, inertia coefficients with $\tau$, drag $b$;
+      $\omega/\omega_c$, $\chi_R$, $\delta/R$};
+  \node[stp, below=of s2] (s3) {\textbf{3 Incident wave}: closed-form Biot wave modes; Rayleigh wavenumber by Newton iteration
+      from the elastic root (or plane P and SV waves); free field $\vect U^0,\vect W^0,p^0,\vect\sigma^0$\\
+      \textcolor{black!55}{\fontsize{7}{8.4}\selectfont checks: G3, G15}};
+  \node[dec, below=of s3] (d2) {residual\\ $<10^{-9}$?};
+  % ================= column 2: discretisation
+  \node[stp] (s4) at ($(s1.north east)+(24mm,0)$) [anchor=north west] {\textbf{4 Mesh and regions}: rings of elements around the
+      opening and graded grid outside (or imported mesh); interior box, input layer, exterior, PML; liner layers;
+      mesh quality report\\
+      \textcolor{black!55}{\fontsize{7}{8.4}\selectfont checks: G4, G56}};
+  \node[stp, below=of s4] (s5) {\textbf{5 Degrees of freedom and constraints}: Q9 $\vect U,\vect W$, Q1 $p$ scaled by $G$;
+      impermeable wall by a local tangential unknown; full-slip interface by constraint equations; free-draining
+      $p=0$\\ \textcolor{black!55}{\fontsize{7}{8.4}\selectfont checks: G9, G10, G11}};
+  \node[stp, below=of s5] (s6) {\textbf{6 Assembly}: element loop, $3\times3$ Gauss points, complex coordinate stretching in the PML;
+      $\vect S=\vect K-\ii\omega\vect C-\omega^2\vect M$, complex symmetric\\
+      \textcolor{black!55}{\fontsize{7}{8.4}\selectfont checks: G1, G2, G17}};
+  \node[stp, below=of s6] (s7) {\textbf{7 Wave input}: DRM forces from the layer elements with $\vect x^0$ of step 3};
+  % ================= column 3: solution and output
+  \node[stp] (s8) at ($(s4.north east)+(24mm,0)$) [anchor=north west] {\textbf{8 Solution}: sparse direct
+      factorization of the constrained system; iterative refinement with the residual\\
+      \textcolor{black!55}{\fontsize{7}{8.4}\selectfont checks: G6, G15}};
+  \node[dec, below=of s8] (d3) {backward error\\ accepted?};
+  \node[stp, below=of d3] (s9) {\textbf{9 Post-processing}: total field in $\Omega_i$, scattered field outside; pore pressure and
+      tangential stress at the wall, $\Delta d$; liner $N$, $M_l$ at Barlow points; recovered $\nabla p$, $\vect W$\\ \textcolor{black!55}{\fontsize{7}{8.4}\selectfont checks: G5--G12, G16}};
+  \node[io, below=of s9] (s10) {\textbf{10 Output}: result files with checksums of the input and of the program version;
+      field files for visualization on request; existing results never overwritten};
+  % ================= stop boxes beside the decisions
+  \node[stop, right=4mm of d1] (x1) {stop: invalid entry};
+  \node[stop, right=4mm of d2] (x2) {stop: root not accepted};
+  \node[stop, right=3mm of d3] (x3) {stop: report the conditioning};
+  \foreach \d/\x in {d1/x1, d2/x2, d3/x3} \draw[ar, red!55!black] (\d.east) -- node[above, font=\fontsize{6.5}{7}\selectfont] {no} (\x.west);
+  % ================= flow within columns
+  \foreach \a/\b in {s1/d1, d1/s2, s2/s3, s3/d2, s4/s5, s5/s6, s6/s7, s8/d3, d3/s9, s9/s10} \draw[ar] (\a) -- (\b);
+  \foreach \d in {d1,d2,d3} \node[font=\fontsize{6.5}{7}\selectfont, anchor=north west] at ($(\d.south)+(0.8mm,0)$) {yes};
+  % ================= flow between columns (over the top of the next phase)
+  \draw[ar] (d2.south) -- ++(0,-4mm) -| ($(s4.west)+(-6mm,0)$) -- (s4.west);
+  \draw[ar] (s7.south) -- ++(0,-4mm) -| ($(s8.west)+(-6mm,0)$) -- (s8.west);
+  % ================= phase frames
+  \begin{scope}[on background layer]
+    \node[phase=orange, fit=(s1)(d2)(x1)(x2)] (p1) {};
+    \node[phase=blue, fit=(s4)(s7)] (p2) {};
+    \node[phase=green, fit=(s8)(s10)(x3)] (p3) {};
+  \end{scope}
+  \node[ptitle=orange] at (p1.north) {Setup};
+  \node[ptitle=blue] at (p2.north) {Discretization};
+  \node[ptitle=green] at (p3.north) {Solution and output};
+\end{tikzpicture}

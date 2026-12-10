@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use PoroWave, please cite the software and the paper that describes it."
+title: "PoroWave"
+abstract: "Frequency domain finite element program for undrained and partially drained seismic analysis of lined openings in saturated ground (complete Biot equations, exact saturated free field of body and Rayleigh waves, poroelastic perfectly matched layers, liners of any smooth shape and water condition, equivalent-linear soil)."
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Nitin077-lab/PoroWave.jl"
+authors:
+  - family-names: Tiwari
+    given-names: Nitin
+    affiliation: "Geo-CARE Laboratory, Southern Illinois University Carbondale"
+    orcid: "https://orcid.org/0000-0002-4507-7832"
+  - family-names: Subedi
+    given-names: Safal
+    affiliation: "Geo-CARE Laboratory, Southern Illinois University Carbondale"
+    orcid: "https://orcid.org/0009-0007-6696-4848"
+  - family-names: Khare
+    given-names: Sanjeev
+    affiliation: "Elmore Family School of Electrical and Computer Engineering, Purdue University"
+    orcid: "https://orcid.org/0009-0005-3162-1146"
+  - family-names: Chy
+    given-names: Nur Sazzad Hossain
+    affiliation: "Geo-CARE Laboratory, Southern Illinois University Carbondale"
+    orcid: "https://orcid.org/0009-0000-7632-2493"
+  - family-names: Adekunle
+    given-names: Oluwatosin
+    affiliation: "Geo-CARE Laboratory, Southern Illinois University Carbondale"
+    orcid: "https://orcid.org/0009-0008-5355-1603"
+  - family-names: Nepal
+    given-names: Bijay
+    affiliation: "Geo-CARE Laboratory, Southern Illinois University Carbondale"
+    orcid: "https://orcid.org/0009-0005-8109-1227"
+keywords: [Biot, poroelasticity, tunnel, seismic, finite element, perfectly matched layer, equivalent linear]

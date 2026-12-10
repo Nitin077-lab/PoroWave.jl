@@ -1,0 +1,36 @@
+{
+  "status": "implemented_schema_contract_pending_Reference_verification",
+  "schema_alias_version": "g44_radial_traction_phase_v1",
+  "gate": "g44",
+  "historical_field": "maximum_normal_traction_phase_error_rad",
+  "current_field": "maximum_radial_traction_phase_error_rad",
+  "definition": "For each side j, maximum over actual interface quadrature points of abs(angle((stress_computed*n dot er)/(stress_reference*n dot er))); er=pos/radius; soil then liner; radians",
+  "historical_producer_sha256": "91e6a4520f7d0563b7fed8d085d7063b4245826336aeddfef8d3ad60e99e16d8",
+  "current_producer_sha256": "2de634672c09e3ec41616324a02bfdca63f02470cc2e11ead1e6fff321fdb4e6",
+  "historical_record_sha256": "0dba31f0b9f68843abe2003a5bdcf6454ffd98fcc9693ab5ace44ffc11dd8a74",
+  "vector_order": [
+    "soil",
+    "liner"
+  ],
+  "both_keys_present": "require exact elementwise equality; conflicting values are an error",
+  "neither_key_present": "error",
+  "unknown_source_or_schema": "error",
+  "rtol_unchanged": 1e-08,
+  "atol_unchanged": 0,
+  "preserve": [
+    "original frozen paths and numeric values",
+    "historical producer/record SHA",
+    "initial integrated missing-path failure",
+    "actual new output uses radial label only"
+  ],
+  "receipt_requirements": [
+    "alias version",
+    "requested path",
+    "resolved path",
+    "hashed source proof",
+    "new comparator source SHA",
+    "saved-record SHA"
+  ],
+  "G1_G17_baseline_policy_changed": false,
+  "source_proof_sha256": "f201e6fe297ce57ced1cee4e355b9d2f00bc616123022747b1167c95bc9e7f47"
+}

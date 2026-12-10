@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "gate": "g50",
+  "record": "g50_radial_order_compatibility.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/raw_total_pressure_gradient/L2_percent",
+      "value": 0.07838696284554186,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/raw_total_pressure_gradient/endpoint_maximum_percent",
+      "value": 0.19550061030109886,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/strong_fluid_momentum_induced_scale/L2_percent",
+      "value": 0.37763781410146324,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/strong_fluid_momentum_induced_scale/endpoint_maximum_percent",
+      "value": 0.6572999876216363,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/interface_active_percent_fixed_Darcy",
+      "value": 0.1304372471174172,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/outer_active_percent_fixed_Darcy",
+      "value": 1.2951098996070631e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/raw_total_pressure_gradient/L2_percent",
+      "value": 0.019612332600810318,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/raw_total_pressure_gradient/endpoint_maximum_percent",
+      "value": 0.05001862720467189,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/strong_fluid_momentum_induced_scale/L2_percent",
+      "value": 0.09448523278979348,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/strong_fluid_momentum_induced_scale/endpoint_maximum_percent",
+      "value": 0.16816951616391007,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/interface_active_percent_fixed_Darcy",
+      "value": 0.017457842115637535,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/outer_active_percent_fixed_Darcy",
+      "value": 7.448053820868079e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/fixed_wall_band/raw_total_pressure_gradient/L2_percent",
+      "value": 0.004903790664665724,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/fixed_wall_band/raw_total_pressure_gradient/endpoint_maximum_percent",
+      "value": 0.012650269749136692,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/fixed_wall_band/strong_fluid_momentum_induced_scale/L2_percent",
+      "value": 0.023626462674323917,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/fixed_wall_band/strong_fluid_momentum_induced_scale/endpoint_maximum_percent",
+      "value": 0.04253194984357156,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/interface_active_percent_fixed_Darcy",
+      "value": 0.002220459461292316,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/outer_active_percent_fixed_Darcy",
+      "value": 1.0810057877486319e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/gradient_resolution_20261012/completed_first/pw_g50_20261012_v1/results/g50_radial_order_compatibility.json",
+    "record_name": "g50_radial_order_compatibility.json",
+    "record_sha256": "c2feff9f8cbf4e94b646a91f9fafa5e97d89d0c9123dee4d2ee898968ff8771b",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/gradient_resolution_20261012/completed_first/pw_g50_20261012_v1/exit_status",
+    "completion_status": "standalone exit 0",
+    "source_archive_hash_receipt": "results/gradient_resolution_20261012/completed_first/pw_g50_20261012_v1/source.tar.sha256",
+    "runtime_log": "results/gradient_resolution_20261012/completed_first/pw_g50_20261012_v1/run.log",
+    "record_run_provenance": null,
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 3
+  },
+  "case_identity_contract": [
+    {
+      "id": "U3_F3_P2_h0.0125",
+      "h": 0.0125
+    },
+    {
+      "id": "U3_F3_P2_h0.00625",
+      "h": 0.00625
+    },
+    {
+      "id": "U3_F3_P2_h0.003125",
+      "h": 0.003125
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

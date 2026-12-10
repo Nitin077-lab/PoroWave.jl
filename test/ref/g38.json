@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "gate": "g38",
+  "record": "g38_radial_hydraulic_topology.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/pressure/L2_percent",
+      "value": 0.005445795470542033,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/pressure/maximum_percent",
+      "value": 0.008749054988558831,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/relative/L2_percent",
+      "value": 11.003151929744172,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/fixed_wall_band/relative/maximum_percent",
+      "value": 14.59334990538467,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/pressure/L2_percent",
+      "value": 0.0052711260764297125,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/pressure/maximum_percent",
+      "value": 0.009280353242756716,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/relative/L2_percent",
+      "value": 0.5678446202029871,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/metrics/fixed_wall_band/relative/maximum_percent",
+      "value": 0.5108364241470917,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/metrics/fixed_wall_band/pressure/L2_percent",
+      "value": 0.0003827526877891351,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/metrics/fixed_wall_band/pressure/maximum_percent",
+      "value": 0.000793632749557236,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/metrics/fixed_wall_band/relative/L2_percent",
+      "value": 1.179664628499457,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/metrics/fixed_wall_band/relative/maximum_percent",
+      "value": 1.3973399491042426,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/fixed_wall_band/pressure/L2_percent",
+      "value": 0.000383601460509348,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/fixed_wall_band/pressure/maximum_percent",
+      "value": 0.0008063945878054822,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/fixed_wall_band/relative/L2_percent",
+      "value": 0.008973963941824904,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/metrics/fixed_wall_band/relative/maximum_percent",
+      "value": 0.008939516220568874,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[9]/closure/relative_percent",
+      "value": 1.6894221837569432,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[10]/closure/relative_percent",
+      "value": 4.306957465631452e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[11]/closure/relative_percent",
+      "value": 1.6930158754726854,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/closure/relative_percent",
+      "value": 4.199258669982137e-08,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/wall_hydraulics_20261012/evidence/pw_20261012T051154_90384/results/runs/20261012T051158185_21190/g38_radial_hydraulic_topology.json",
+    "record_name": "g38_radial_hydraulic_topology.json",
+    "record_sha256": "543d8d5ea7d7624fcaa4c901bc5e5fe43175fc63d2a98d301e537dbdc45fc077",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/wall_hydraulics_20261012/evidence/pw_20261012T051154_90384/results/runs/20261012T051158185_21190/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g38",
+    "record_run_provenance": "results/wall_hydraulics_20261012/evidence/pw_20261012T051154_90384/results/runs/20261012T051158185_21190/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 12
+  },
+  "case_identity_contract": [
+    {
+      "fluid": "relative",
+      "pressure": "continuous",
+      "h": 0.05
+    },
+    {
+      "fluid": "relative",
+      "pressure": "discontinuous",
+      "h": 0.05
+    },
+    {
+      "fluid": "flux",
+      "pressure": "continuous",
+      "h": 0.05
+    },
+    {
+      "fluid": "flux",
+      "pressure": "discontinuous",
+      "h": 0.05
+    },
+    {
+      "fluid": "relative",
+      "pressure": "continuous",
+      "h": 0.025
+    },
+    {
+      "fluid": "relative",
+      "pressure": "discontinuous",
+      "h": 0.025
+    },
+    {
+      "fluid": "flux",
+      "pressure": "continuous",
+      "h": 0.025
+    },
+    {
+      "fluid": "flux",
+      "pressure": "discontinuous",
+      "h": 0.025
+    },
+    {
+      "fluid": "relative",
+      "pressure": "continuous",
+      "h": 0.0125
+    },
+    {
+      "fluid": "relative",
+      "pressure": "discontinuous",
+      "h": 0.0125
+    },
+    {
+      "fluid": "flux",
+      "pressure": "continuous",
+      "h": 0.0125
+    },
+    {
+      "fluid": "flux",
+      "pressure": "discontinuous",
+      "h": 0.0125
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "gate": "g21",
+  "record": "g21_mixed_transient.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/errors[3]/U",
+      "value": 5.6349372637388406e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/errors[3]/p",
+      "value": 0.00046716252235824186,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/ratesU[2]",
+      "value": 1.9937881319506694,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/ratesP[2]",
+      "value": 1.9983788551284805,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/U",
+      "value": 6.408362951673777e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/errors[3]/p",
+      "value": 0.0005310710957438124,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/ratesU[2]",
+      "value": 1.9900151631498342,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/ratesP[2]",
+      "value": 1.9958931186784767,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/U",
+      "value": 6.978195491870607e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/errors[3]/p",
+      "value": 0.0005879738225094674,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/ratesU[2]",
+      "value": 1.994116075238791,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/ratesP[2]",
+      "value": 1.9987243708438065,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/U",
+      "value": 7.937465214684201e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/errors[3]/p",
+      "value": 0.0006689242972165757,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/ratesU[2]",
+      "value": 1.9904703096637582,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/ratesP[2]",
+      "value": 1.9961655309483326,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/foundation_20261011/v2/20261011T225646038_4120316/g21_mixed_transient.json",
+    "record_name": "g21_mixed_transient.json",
+    "record_sha256": "820f24da2ccd0bd15359fbc67fb80b18d1e5dde7c00aae6d587afa61d03e46ee",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/foundation_20261011/v2/20261011T225646038_4120316/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g21",
+    "record_run_provenance": "results/foundation_20261011/v2/20261011T225646038_4120316/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 4
+  },
+  "case_identity_contract": [
+    {
+      "invM": 0,
+      "alpha": 0
+    },
+    {
+      "invM": 0,
+      "alpha": -0.05
+    },
+    {
+      "invM": 0.5,
+      "alpha": 0
+    },
+    {
+      "invM": 0.5,
+      "alpha": -0.05
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

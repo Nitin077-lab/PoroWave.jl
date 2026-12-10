@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "gate": "g7",
+  "record": "g7_deep.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "drained_base/hoop_normal/err_even_over_peak",
+      "value": 0.0005782467965328934,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_base/hoop_normal/err_raw_over_peak",
+      "value": 0.014791357555730751,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_base/hoop_normal/peak",
+      "value": 1.5508100363871944,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_base/hoop_shear/err_even_over_peak",
+      "value": 0.0008245067814301381,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_base/dd_normal/err_even_over_peak",
+      "value": 0.0006240136445744238,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_base/dd_shear/err_even_over_peak",
+      "value": 0.0012549538057654247,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "drained_base/dofs",
+      "value": 81684,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/hoop_normal/err_even_over_peak",
+      "value": 0.0009892090463217676,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/hoop_normal/peak",
+      "value": 1.1931504563079278,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/hoop_shear/err_even_over_peak",
+      "value": 0.0014562230754707687,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/p_normal/err_even_over_peak",
+      "value": 0.002485656387348928,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/p_normal/peak",
+      "value": 0.5965752281539639,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/p_shear/err_even_over_peak",
+      "value": 0.004384404981406028,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/dd_normal/err_even_over_peak",
+      "value": 0.0006298532816548608,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_base/dofs",
+      "value": 86706,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "drained_fine/hoop_normal/err_even_over_peak",
+      "value": 0.0006811365645524279,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_fine/hoop_normal/err_even_over_peak",
+      "value": 0.0008798686855084027,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "undrained_fine/p_normal/err_even_over_peak",
+      "value": 0.0015548172027070326,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g7_deep.json",
+    "record_name": "g7_deep.json",
+    "record_sha256": "612d290992d704e3563ab68c76e30958e50c0af4827b135390e0271861c1a285",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g7_deep.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

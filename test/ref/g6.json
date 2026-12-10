@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "gate": "g6",
+  "record": "g6_undrained.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "h2_kD1e-12_fine/stt_eff_normal/err_own_peak",
+      "value": 0.0006187623314039382,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/p_normal/err_own_peak",
+      "value": 0.0023374192096047406,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/dd_normal/err_own_peak",
+      "value": 0.0007258086826970003,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/stt_eff_shear/err_own_peak_phase_removed",
+      "value": 0.0011197039605949696,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/p_shear/err_own_peak_phase_removed",
+      "value": 0.0021303185243647404,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/dd_shear/err_own_peak_phase_removed",
+      "value": 0.0003320201620935053,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/phase_eps_over_kR2",
+      "value": 2.04483114881975,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/p_normal/peak_fe",
+      "value": 1.798926098345486,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/stt_eff_normal/peak_fe",
+      "value": 1.7946402275538,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/regime/delta_over_R",
+      "value": 0.0002161739013186109,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/dofs",
+      "value": 95419,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-12_fine/max_wall_relative_normal_flow_over_ur",
+      "value": 2.6644654026586935e-16,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-13
+    },
+    {
+      "path": "h10_kD1e-12_wide/stt_eff_normal/err_own_peak",
+      "value": 0.001186769465251849,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h10_kD1e-12_wide/p_normal/err_own_peak",
+      "value": 0.0026401009471292815,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h10_kD1e-12_wide/dd_normal/err_own_peak",
+      "value": 0.0004505146299503257,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h10_kD1e-12_wide/phase_eps_over_kR2",
+      "value": 1.4390343929632106,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-8_base/p_normal/err_own_peak",
+      "value": 0.011918234363685058,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_kD1e-10_base/p_normal/err_own_peak",
+      "value": 0.004210438672539226,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "h2_compressible_nu_u/dd_normal/err_own_peak",
+      "value": 0.0007361582380507845,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g6_undrained.json",
+    "record_name": "g6_undrained.json",
+    "record_sha256": "7722952d50ba8cb8f87828bfcd2868105dd7860833ab18fce710e4b30f4b95b0",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/g6_undrained.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

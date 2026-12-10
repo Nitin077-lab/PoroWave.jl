@@ -1,0 +1,41 @@
+{
+    "schema_version": 1,
+    "gate": "g78",
+    "record": "g78_layered_free_field.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g78_layered_free_field.jl",
+    "entries": [
+        {
+            "path": "column",
+            "value": 4.7003706730546674e-5,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "tight_layers/slow_decay_length",
+            "value": 0.00033632863314277876,
+            "rtol": 1.0e-8,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003511029_222178",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003511029_222178",
+        "commit": "8722515",
+        "record_sha256": "65b986e7a441dffef15afb9e9a1dde52cf30d65595beee01cbc3b64cd6c52e24",
+        "producer_sha256": "02cb47af153d6e29ad2bd9fb69b78c097e1b071fcb772646da8b7fb9b2dda837",
+        "pending_contract_sha256": "d7e39faf527b6e362787647addc63da4f452ab221377d943330ed0d6850e67e8",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:19:56.059",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. Layered free field: shape difference against the finite-element column (discretisation) and the slow-wave decay length. The half-space, closed-form, energy-flux and interface checks are round-off assertions, not frozen."
+}

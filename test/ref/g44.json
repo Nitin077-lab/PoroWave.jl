@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "gate": "g44",
+  "record": "g44_interface_refinement.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/interface_active_power_percent_fixed_Darcy",
+      "value": 9.20964871060469,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.4420304124938089,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/traction_L2_percent[1]",
+      "value": 0.00016755042532227412,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/traction_L2_percent[2]",
+      "value": 0.39983564170421326,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/trace/maximum_normal_traction_phase_error_rad[1]",
+      "value": 2.80648302180894e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/interface_active_power_percent_fixed_Darcy",
+      "value": 9.209651165005265,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.44203041476679256,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/trace/traction_L2_percent[1]",
+      "value": 0.0001672418059423159,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/trace/traction_L2_percent[2]",
+      "value": 0.01035885823585642,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[4]/trace/maximum_normal_traction_phase_error_rad[1]",
+      "value": 2.8070487844548624e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/interface_active_power_percent_fixed_Darcy",
+      "value": 9.20965151516365,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.4420171114725802,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/trace/traction_L2_percent[1]",
+      "value": 0.00016664094044036598,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/trace/traction_L2_percent[2]",
+      "value": 0.024350930247840342,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[6]/trace/maximum_normal_traction_phase_error_rad[1]",
+      "value": 2.760068245048819e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/interface_active_power_percent_fixed_Darcy",
+      "value": 9.209648176721903,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/outer_active_power_percent_fixed_Darcy",
+      "value": 0.0007676491911238862,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/trace/traction_L2_percent[1]",
+      "value": 0.00016735269297896502,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/trace/traction_L2_percent[2]",
+      "value": 0.02585674854428426,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[8]/trace/maximum_normal_traction_phase_error_rad[1]",
+      "value": 2.8068248797172246e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/interface_power_20261012/original_evidence/runs/pw_20261012T173956_94849/results/runs/20261012T174001434_192569/g44_interface_refinement.json",
+    "record_name": "g44_interface_refinement.json",
+    "record_sha256": "0dba31f0b9f68843abe2003a5bdcf6454ffd98fcc9693ab5ace44ffc11dd8a74",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/interface_power_20261012/original_evidence/runs/pw_20261012T173956_94849/results/runs/20261012T174001434_192569/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g44",
+    "record_run_provenance": "results/interface_power_20261012/original_evidence/runs/pw_20261012T173956_94849/results/runs/20261012T174001434_192569/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 8
+  },
+  "case_identity_contract": [
+    {
+      "id": "N64_h0.025_L2_far0.5",
+      "h": 0.025,
+      "nt": 64
+    },
+    {
+      "id": "N64_h0.025_L4_far0.5",
+      "h": 0.025,
+      "nt": 64
+    },
+    {
+      "id": "N64_h0.025_L8_far0.5",
+      "h": 0.025,
+      "nt": 64
+    },
+    {
+      "id": "N64_h0.025_L16_far0.5",
+      "h": 0.025,
+      "nt": 64
+    },
+    {
+      "id": "N32_h0.025_L8_far0.5",
+      "h": 0.025,
+      "nt": 32
+    },
+    {
+      "id": "N128_h0.025_L8_far0.5",
+      "h": 0.025,
+      "nt": 128
+    },
+    {
+      "id": "N64_h0.0125_L8_far0.5",
+      "h": 0.0125,
+      "nt": 64
+    },
+    {
+      "id": "N64_h0.025_L8_far0.125",
+      "h": 0.025,
+      "nt": 64
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass",
+  "schema_alias": {
+    "version": "g44_radial_traction_phase_v1",
+    "proof_sha256": "fccdce2cb8ade2ef907e359ab2b4f115083b70720ac9ee562fbb146cf17c34e2"
+  }
+}

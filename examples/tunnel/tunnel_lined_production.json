@@ -1,0 +1,154 @@
+{
+  "schema": "porowave-problem/1",
+  "meta": {
+    "name": "Lined tunnel, production soil",
+    "description": "Illustrative bonded, sealed-wall and sealed-surface harmonic tunnel input: production Biot soil, h/R=2, lambda/R=100, k_D=1e-5 m/s, E_l/E_d=100 and t/R=0.05. TUST undrained amplitude convention is a normalization, not an undrained material assumption. This example needs its own mesh and boundary sensitivity checks; it is not a new qualified Part C result. VTU fields are explicitly requested for inspection."
+  },
+  "mesh": {
+    "generator": "tunnel_mesh",
+    "params": {
+      "R": 2.0,
+      "h": 4.0,
+      "Nth": 128,
+      "hmax": 5.0,
+      "a": 20.0,
+      "d": 24.0,
+      "Lx": 40.0,
+      "Ly": 44.0,
+      "Lpml": 40.0,
+      "Npml": 10,
+      "dr_wall": 0.01,
+      "tl": 0.1,
+      "Nl": 4
+    }
+  },
+  "materials": {
+    "soil": {
+      "type": "Biot",
+      "preset": "production_material",
+      "kD": 1e-05
+    },
+    "liner": {
+      "type": "Elastic",
+      "E": 2600000000.0,
+      "nu": 0.2,
+      "rho": 2500.0
+    }
+  },
+  "assign": {
+    "soil": "soil",
+    "liner": "liner"
+  },
+  "regions": {
+    "interior": [
+      "soil",
+      "liner"
+    ],
+    "layer": [
+      "soil"
+    ],
+    "exterior": [
+      "soil"
+    ],
+    "pml": [
+      "soil"
+    ]
+  },
+  "bcs": [
+    {
+      "type": "dirichlet",
+      "set": "outer",
+      "U": [
+        0,
+        0
+      ],
+      "W": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "sealed",
+      "set": "surface"
+    },
+    {
+      "type": "sealed",
+      "set": "wall"
+    },
+    {
+      "type": "bonded",
+      "set": "liner_outer",
+      "master": "wall"
+    }
+  ],
+  "loading": {
+    "type": "drm",
+    "incident": {
+      "type": "rayleigh",
+      "hydraulic": "sealed",
+      "ux0": "tust_undrained"
+    }
+  },
+  "pml": {
+    "attenuation": 10,
+    "reach": 30,
+    "m": 2
+  },
+  "analysis": {
+    "type": "harmonic",
+    "lambda_over_R": 100
+  },
+  "solver": {
+    "backend": "umfpack",
+    "refine": 1,
+    "pressure_scale": "G",
+    "nq": 3,
+    "wall_constraint": "nodal",
+    "q8": false
+  },
+  "outputs": [
+    {
+      "type": "wall",
+      "file": "wall.json",
+      "recovered": true
+    },
+    {
+      "type": "liner",
+      "file": "liner.json"
+    },
+    {
+      "type": "points",
+      "file": "points.json",
+      "points": [
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -7.0
+        ],
+        [
+          6.0,
+          -4.0
+        ],
+        [
+          30.0,
+          -4.0
+        ]
+      ]
+    },
+    {
+      "type": "vtu",
+      "file": "field.vtu",
+      "fields": [
+        "U",
+        "W",
+        "p",
+        "Wrec",
+        "stress"
+      ],
+      "phases": 0
+    }
+  ]
+}

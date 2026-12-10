@@ -1,0 +1,17 @@
+{
+  "scope": "Frozen independent G8 full-space n=0, tau=1, sealed dynamic liner oracle. No PoroWave imports. Purely radial slip degenerates to bonded. Draining and nonaxisymmetric slip are not supported by this oracle.",
+  "files": {
+    "axisymmetric_liner_reference.py": {
+      "original_path": "../uel_dynamic/axisymmetric_liner_reference.py",
+      "sha256": "b23df81feacfb4998c599b26e31fe7371334621b734ee53d1d8cd2f0dd27b045",
+      "bytes": 7944
+    },
+    "UW_Q8_SAT_sealed_h025_native_manifest.json": {
+      "original_path": "../uel_dynamic/UW_Q8_SAT_sealed_h025_native_manifest.json",
+      "sha256": "579d436500db39b9ae0f1b807f6c9a7160e31b42d82d8f54d65d934efec108f8",
+      "bytes": 487348
+    }
+  },
+  "runtime_dependency": "Python with mpmath; no NumPy or FE code required by imported solve/audit.",
+  "normalization": "Regular fast J0 incident amplitude chosen so incident solid ur(R)=1e-5 m; exp(-i omega t); absolute fluid W in original output, relative w=n(W-u)."
+}

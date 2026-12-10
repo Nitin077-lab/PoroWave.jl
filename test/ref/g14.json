@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "gate": "g14",
+  "record": "g14_absorbing.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "design/production_LR500_h2_unlined/stt",
+      "value": 0.0011227414309636218,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR500_h2_unlined/dd",
+      "value": 0.0009830574733488886,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR500_h2_unlined/p",
+      "value": 0.0007890764433494473,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/undrained_LR100_h2_unlined/stt",
+      "value": 0.002030087193518304,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR100_h2_unlined/stt",
+      "value": 0.0020275748544671133,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR100_h10_lined/N",
+      "value": 0.0003555635435559235,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR100_h10_lined/M",
+      "value": 0.00012795998511420668,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR100_h10_lined/stt",
+      "value": 0.00017952440803374218,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/production_LR500_h2_lined/N",
+      "value": 0.00013375929985676567,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "design/drained_LR500_h2_unlined/stt",
+      "value": 0.00043803168596242973,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "table/LR100_L1.0_a03.0_m2/stt",
+      "value": 0.0020275748544671133,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "table/LR100_L1.0_a03.0_m2/dd",
+      "value": 0.0019101757477347791,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "table/LR100_L1.0_a03.0_m2/p",
+      "value": 0.0013559671481875538,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "table/LR500_L1.0_a03.0_m2/stt",
+      "value": 0.0011227414309636218,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "table/LR100_L0.5_a00.0_m2/stt",
+      "value": 0.011899062529568278,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "table/LR100_L1.5_a010.0_m2/stt",
+      "value": 0.002699751232062141,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "time_domain_vs_pml/td_layer_vs_fd_pml/stt",
+      "value": 0.001743291061055769,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "time_domain_vs_pml/td_layer_vs_fd_pml/p",
+      "value": 0.0014311129291662806,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "time_domain_vs_pml/td_layer_vs_fd_pml/dd",
+      "value": 0.002030360549881965,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "time_domain_vs_pml/fd_layer_vs_fd_pml/stt",
+      "value": 0.0017113370073846305,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g14_absorbing.json",
+    "record_name": "g14_absorbing.json",
+    "record_sha256": "a3317f59c6422924dc3b1cbf777078c327cb775373bb10648f7010990659699e",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/g14_absorbing.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_limits/v2/results/runs/20261011T225958153_4121685/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

@@ -1,0 +1,41 @@
+{
+    "schema_version": 1,
+    "gate": "g98",
+    "record": "g98_refinement_acceptance.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g98_refinement_acceptance.jl",
+    "entries": [
+        {
+            "path": "a_solution_norm",
+            "value": 5.067313318326358,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "b_steps",
+            "value": 1,
+            "rtol": 0,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003601091_222721",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003601091_222721",
+        "commit": "8722515",
+        "record_sha256": "a51a46b3191e7c0615dab66b38b01e529449d189d427ba17f5dc3a615a20041d",
+        "producer_sha256": "c25efcd8340ae1f4eeff78e37784d3fb52e6786b0fc0f68a891580554c78b374",
+        "pending_contract_sha256": "a4b1d401d73be6ad0115ad5bd682c8d923a6400ab7773f4b4784649dc97aadc7",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:20:13.107",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. Solution norm of the well-conditioned fixture and the number of refinement steps taken under the limit set between the unrefined and the one-step backward errors (one by construction). Backward errors themselves are machine-dependent round-off quantities and are not frozen."
+}

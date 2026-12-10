@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "gate": "g39",
+  "record": "continuous_relative_transform_v1.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/overall/scaled_frobenius",
+      "value": 8.050039211326715e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/overall/scaled_maximum",
+      "value": 3.4031156174599383e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/overall/reference_frobenius",
+      "value": 2973684977.3274493,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/overall/scaled_frobenius",
+      "value": 1.1076259880361534e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/overall/scaled_maximum",
+      "value": 8.632912935783582e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[12]/overall/reference_frobenius",
+      "value": 5484404412.370128,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[13]/overall/scaled_frobenius",
+      "value": 6.144493311724404e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[13]/overall/scaled_maximum",
+      "value": 8.097040612906648e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[13]/overall/reference_frobenius",
+      "value": 48.01067910891664,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/overall/scaled_frobenius",
+      "value": 7.088363632139667e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/overall/scaled_maximum",
+      "value": 5.951922778050186e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/overall/reference_frobenius",
+      "value": 953.032522250267,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/blocks/U_r/scaled_frobenius",
+      "value": 1.7941700335448744e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/blocks/r_U/scaled_frobenius",
+      "value": 3.2494026579833085e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/blocks/r_r/scaled_frobenius",
+      "value": 1.9389971719319028e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[24]/blocks/r_scaled_pressure/scaled_frobenius",
+      "value": 0,
+      "rtol": 0,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/wall_hydraulics_20261012/evidence/pw_20261012T051154_90384/results/runs/20261012T051158185_21190/continuous_relative_transform_v1.json",
+    "record_name": "continuous_relative_transform_v1.json",
+    "record_sha256": "46ecc5ff99123714b42f3372b1cfea6e8d98ab27c96cfe46403615c86b0a27d3",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/wall_hydraulics_20261012/evidence/pw_20261012T051154_90384/results/runs/20261012T051158185_21190/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g39",
+    "record_run_provenance": "results/wall_hydraulics_20261012/evidence/pw_20261012T051154_90384/results/runs/20261012T051158185_21190/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 24
+  },
+  "case_identity_contract": [
+    {
+      "family": "production",
+      "geometry": "straight",
+      "tau": 1,
+      "nq": 3
+    },
+    {
+      "family": "production",
+      "geometry": "straight",
+      "tau": 1,
+      "nq": 5
+    },
+    {
+      "family": "production",
+      "geometry": "distorted",
+      "tau": 1,
+      "nq": 3
+    },
+    {
+      "family": "production",
+      "geometry": "distorted",
+      "tau": 1,
+      "nq": 5
+    },
+    {
+      "family": "production",
+      "geometry": "curved",
+      "tau": 1,
+      "nq": 3
+    },
+    {
+      "family": "production",
+      "geometry": "curved",
+      "tau": 1,
+      "nq": 5
+    },
+    {
+      "family": "production",
+      "geometry": "straight",
+      "tau": 1.7,
+      "nq": 3
+    },
+    {
+      "family": "production",
+      "geometry": "straight",
+      "tau": 1.7,
+      "nq": 5
+    },
+    {
+      "family": "production",
+      "geometry": "distorted",
+      "tau": 1.7,
+      "nq": 3
+    },
+    {
+      "family": "production",
+      "geometry": "distorted",
+      "tau": 1.7,
+      "nq": 5
+    },
+    {
+      "family": "production",
+      "geometry": "curved",
+      "tau": 1.7,
+      "nq": 3
+    },
+    {
+      "family": "production",
+      "geometry": "curved",
+      "tau": 1.7,
+      "nq": 5
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "straight",
+      "tau": 1,
+      "nq": 3
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "straight",
+      "tau": 1,
+      "nq": 5
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "distorted",
+      "tau": 1,
+      "nq": 3
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "distorted",
+      "tau": 1,
+      "nq": 5
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "curved",
+      "tau": 1,
+      "nq": 3
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "curved",
+      "tau": 1,
+      "nq": 5
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "straight",
+      "tau": 1.7,
+      "nq": 3
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "straight",
+      "tau": 1.7,
+      "nq": 5
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "distorted",
+      "tau": 1.7,
+      "nq": 3
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "distorted",
+      "tau": 1.7,
+      "nq": 5
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "curved",
+      "tau": 1.7,
+      "nq": 3
+    },
+    {
+      "family": "dimensionless",
+      "geometry": "curved",
+      "tau": 1.7,
+      "nq": 5
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

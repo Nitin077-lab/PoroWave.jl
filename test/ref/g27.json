@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "gate": "g27",
+  "record": "g27_conservative_layers.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/rows[4]/peak_errors[1]",
+      "value": 2.219633364440035e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/peak_errors[2]",
+      "value": 7.758587700456449e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/peak_errors[3]",
+      "value": 1.2518677649632847e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/peak_errors[4]",
+      "value": 3.891227756461644e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/closure",
+      "value": 1.1219695597539553e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/pressure_jump_relative",
+      "value": 1.83756905557861e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[4]/absolute_W_jump",
+      "value": 2.8055911452703905e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/peak_errors[1]",
+      "value": 3.8804741028811126e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/peak_errors[2]",
+      "value": 7.786555868246143e-07,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/peak_errors[3]",
+      "value": 2.172634974227509e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/peak_errors[4]",
+      "value": 1.5446672351849588e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/closure",
+      "value": 1.1534913596748157e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/pressure_jump_relative",
+      "value": 1.860254564025252e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[4]/absolute_W_jump",
+      "value": 1.2544519819202902e-09,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_20261012/evidence/pw_20261012T033354_62328/results/runs/20261012T033357796_4189838/g27_conservative_layers.json",
+    "record_name": "g27_conservative_layers.json",
+    "record_sha256": "2b58c53b218d8e554fb809051ace7d407d437c68d6cb30f131c829331f019a8d",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_20261012/evidence/pw_20261012T033354_62328/results/runs/20261012T033357796_4189838/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g27",
+    "record_run_provenance": "results/conservative_20261012/evidence/pw_20261012T033354_62328/results/runs/20261012T033357796_4189838/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 2
+  },
+  "case_identity_contract": [
+    {
+      "top": "drained"
+    },
+    {
+      "top": "sealed"
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

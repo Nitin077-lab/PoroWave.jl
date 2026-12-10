@@ -1,0 +1,59 @@
+{
+  "schema": "porowave-earthquake/1",
+  "meta": {
+    "name": "Equivalent-linear analysis of a shallow lined tunnel in sand",
+    "description": "Tunnel of radius 2 m, axis 4 m deep, liner 0.1 m (E_l = 100 E_d of the sand), impermeable liner and surface; sand G_max = 60 MPa, k_D = 1e-5 m/s; El Centro 1940 NS scaled to 0.1 g, outcrop motion at the base of the 20 m column (paper, Section 6.1, full analysis)."
+  },
+  "opening": {
+    "shape": "circle",
+    "radius": 2.0,
+    "depth": 4.0,
+    "wall": "impermeable"
+  },
+  "liner": {
+    "thickness": 0.1,
+    "E": 15600000000.0,
+    "nu": 0.2,
+    "rho": 2500.0,
+    "interface": "bonded"
+  },
+  "soil": {
+    "G": 60000000.0,
+    "nu": 0.3,
+    "porosity": 0.38,
+    "kD": 1e-05,
+    "rho_s": 2650.0,
+    "rho_f": 1000.0,
+    "curves": {
+      "type": "darendeli",
+      "PI": 0,
+      "OCR": 1,
+      "K0": 0.5
+    }
+  },
+  "surface": "impermeable",
+  "record": {
+    "file": "elcentro_NS.dat",
+    "units": "g",
+    "pga": 0.1,
+    "motion": "outcrop"
+  },
+  "analysis": {
+    "type": "equivalent_linear",
+    "magnitude": 6.9,
+    "tolerance": 0.02,
+    "max_iterations": 20,
+    "fmax": 8.0
+  },
+  "mesh": {
+    "level": 0,
+    "box": "auto",
+    "rows": {
+      "design_pga": 0.4
+    },
+    "zone": [
+      2.0,
+      2.0
+    ]
+  }
+}

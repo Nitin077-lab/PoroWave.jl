@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "gate": "g22",
+  "record": "g22_local_fluid.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/rows[1]/discharge_peak_relative",
+      "value": 0.0028557536077733576,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[1]/discharge_peak_relative",
+      "value": 0.01076642772231812,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[1]/element_closure",
+      "value": 0.0030301699909488318,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[1]/element_closure",
+      "value": 0.006404097066794622,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[1]/global_defect_abs",
+      "value": 1.4583910992346633e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[1]/global_defect_abs",
+      "value": 8.293628893359658e-23,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[1]/max_element_defect",
+      "value": 1.7852348116455098e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[1]/max_element_defect",
+      "value": 2.1562924849997772e-11,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[1]/paired_patch_closure",
+      "value": 0.0029376679813626193,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[1]/paired_patch_closure",
+      "value": 0.006306280705527235,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[1]/pressure_peak_relative",
+      "value": 0.00019955331424169873,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[1]/pressure_peak_relative",
+      "value": 0.00017909198285219753,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[2]/discharge_peak_relative",
+      "value": 0.0007768043058127866,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[2]/discharge_peak_relative",
+      "value": 0.0026930785210753662,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[2]/element_closure",
+      "value": 0.0008242849385710706,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[2]/element_closure",
+      "value": 0.001681066609359871,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[2]/global_defect_abs",
+      "value": 3.648659828318471e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[2]/global_defect_abs",
+      "value": 1.6544050876610362e-22,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/rows[2]/max_element_defect",
+      "value": 4.687142702757283e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/rows[2]/max_element_defect",
+      "value": 5.3999462103378004e-12,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/independent_20261011/collected_gates/g22/20261012T025034057_4178055/g22_local_fluid.json",
+    "record_name": "g22_local_fluid.json",
+    "record_sha256": "4cfe26eb429598cae597e0c71c9905ce279948c02f9f0d8b10788b68dbfccf0e",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/independent_20261011/collected_gates/g22/20261012T025034057_4178055/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g22",
+    "record_run_provenance": "results/independent_20261011/collected_gates/g22/20261012T025034057_4178055/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 2
+  },
+  "case_identity_contract": [
+    {
+      "top": "drained"
+    },
+    {
+      "top": "sealed"
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

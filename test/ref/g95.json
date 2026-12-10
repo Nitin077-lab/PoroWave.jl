@@ -1,0 +1,98 @@
+{
+    "schema_version": 1,
+    "gate": "g95",
+    "record": "g95_eql_region_gmax.json",
+    "rtol": 1.0e-8,
+    "values_status": "frozen",
+    "producer": "test/g95_eql_region_gmax.jl",
+    "entries": [
+        {
+            "path": "summary/N",
+            "value": 20919.52781213273,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "summary/M",
+            "value": 581.2416428280028,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "summary/GG_min_near",
+            "value": 0.4970594857485785,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "summary/GG_crown",
+            "value": 0.7980249581049486,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "summary/updated_fraction",
+            "value": 0.828125,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "crown_known/elements",
+            "value": 90,
+            "rtol": 0,
+            "atol": 0
+        },
+        {
+            "path": "crown_known/area_weighted",
+            "value": 0.5436415882699837,
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "region_cumulative_M",
+            "value": [
+                0.10714285714285714,
+                0.017857142857142856
+            ],
+            "rtol": 1.0e-8,
+            "atol": 0
+        },
+        {
+            "path": "rows/soft_elements",
+            "value": 322,
+            "rtol": 0,
+            "atol": 0
+        },
+        {
+            "path": "rows/stiff_elements",
+            "value": 702,
+            "rtol": 0,
+            "atol": 0
+        },
+        {
+            "path": "rows/peak_N_layered",
+            "value": 7.975207213011143e6,
+            "rtol": 1.0e-8,
+            "atol": 0
+        }
+    ],
+    "case_identity_contract": [
+    ],
+    "source": {
+        "baseline_class": "new gate, first reference (revision R1, December 2026)",
+        "host": "reference computer",
+        "run_id": "20261210T003531034_222445",
+        "run_dir": "<scratch>/final_suite/PoroWave.jl/results/runs/20261210T003531034_222445",
+        "commit": "8722515",
+        "record_sha256": "ac383bed32c9561c74868ca91cca75a2759d6c13c84f22d1dafe5ee293925fcb",
+        "producer_sha256": "e7ee250271139f46a0efe5fe1521976f061c5f05e8f9bbccf4c28ad88d9d3962",
+        "pending_contract_sha256": "20eea472ec30278d1cdcd1589aca135589b2e2b1682eee7b3c8d4ec9bfe472ec",
+        "julia": "1.12.7",
+        "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+        "threads": 8,
+        "gate_status_in_run": "PASS",
+        "frozen_utc": "2026-12-10T01:20:05.699",
+        "tolerance_policy": "fixed-reference peak and L2 scaling at 1e-8 relative, no absolute floor; integer counts exact (rtol 0); round-off and machine-dependent quantities are not frozen"
+    },
+    "scope": "Numerical regression only; not an independent physical validation. EQL region helpers: summary of the linear 2-D run, the known crown average, the cumulative changes of the verdict fixture, and the layered-row model. Re-solve and ramp comparisons are round-off assertions, not frozen."
+}

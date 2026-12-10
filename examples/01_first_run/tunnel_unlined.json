@@ -1,0 +1,87 @@
+{
+  "schema": "porowave-problem/1",
+  "meta": {
+    "name": "First run: unlined tunnel under a Rayleigh wave",
+    "description": "Circular opening of radius 2 m at 4 m depth in saturated ground; Rayleigh wave of 1 mm horizontal surface amplitude at 2 Hz; impermeable ground surface and wall."
+  },
+  "mesh": {
+    "generator": "tunnel_mesh",
+    "params": {
+      "R": 2.0,
+      "h": 4.0,
+      "Nth": 64,
+      "hmax": 0.8,
+      "a": 20.0,
+      "d": 24.0,
+      "Lx": 40.0,
+      "Ly": 44.0,
+      "Lpml": 40.0,
+      "Npml": 10,
+      "dr_wall": 0.01
+    }
+  },
+  "materials": {
+    "ground": {
+      "type": "Biot",
+      "preset": "production_material",
+      "kD": 1e-05
+    }
+  },
+  "assign": {
+    "soil": "ground"
+  },
+  "bcs": [
+    {
+      "type": "dirichlet",
+      "set": "outer",
+      "U": [
+        0,
+        0
+      ],
+      "W": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "sealed",
+      "set": "surface"
+    },
+    {
+      "type": "sealed",
+      "set": "wall"
+    }
+  ],
+  "loading": {
+    "type": "drm",
+    "incident": {
+      "type": "rayleigh",
+      "hydraulic": "sealed",
+      "ux0": 0.001
+    }
+  },
+  "pml": {
+    "attenuation": 10,
+    "reach": 30,
+    "m": 2
+  },
+  "analysis": {
+    "type": "harmonic",
+    "f": 2.0
+  },
+  "outputs": [
+    {
+      "type": "wall",
+      "file": "wall.json"
+    },
+    {
+      "type": "vtu",
+      "file": "field.vtu",
+      "fields": [
+        "U",
+        "p",
+        "stress"
+      ]
+    }
+  ]
+}

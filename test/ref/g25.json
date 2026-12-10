@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "gate": "g25",
+  "record": "g25_conservative_boundary.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/max_cell_defect",
+      "value": 3.787427223717048e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/max_cell_defect",
+      "value": 5.368515994880982e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/U_error",
+      "value": 4.166751326185844e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/U_error",
+      "value": 5.932103139069916e-17,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/face_jump",
+      "value": 1.734723475976807e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/face_jump",
+      "value": 3.469446951953614e-18,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/p_error",
+      "value": 5.551476994526291e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/p_error",
+      "value": 5.55145719979457e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/r_error",
+      "value": 2.438090239786009e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[2]/r_error",
+      "value": 2.29572200792433e-16,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/conservative_20261012/evidence/pw_20261012T033014_61610/results/runs/20261012T033018428_4188966/g25_conservative_boundary.json",
+    "record_name": "g25_conservative_boundary.json",
+    "record_sha256": "49ddb17a184dcbe65b017f502cde432314515cb8cdf9cd2babaad3dc1171cf20",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "versioned qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/conservative_20261012/evidence/pw_20261012T033014_61610/results/runs/20261012T033018428_4188966/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g25",
+    "record_run_provenance": "results/conservative_20261012/evidence/pw_20261012T033014_61610/results/runs/20261012T033018428_4188966/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 2
+  },
+  "case_identity_contract": [
+    {},
+    {}
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

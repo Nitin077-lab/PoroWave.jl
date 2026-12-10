@@ -1,0 +1,6 @@
+% Model,sealed_800.mph
+% Version,COMSOL 6.4.0.343
+% Date,"Oct 11 2026, 22:00"
+% Table,Table 2 - 
+% Darcy_W_per_m2,momentum_sigma_base_real_Pa,momentum_sigma_base_imag_Pa,reacf_real_Pa,reacf_imag_Pa
+1.7875046574688406E-11,1.6395340471407096,-5.68980404914401E-6,1.6395340463530488,-5.689803914452171E-6

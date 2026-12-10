@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "gate": "g13",
+  "record": "g13_timedomain.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "dt_convergence_rate",
+      "value": 2.0022214223829153,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "settling_cycles_1e-3",
+      "value": 4,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "ndof",
+      "value": 17197,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "f_Hz",
+      "value": 0.331756006118849,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[1]/disc_vs_fd/stt",
+      "value": 0.0018220228052303312,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[1]/disc_vs_fd/p",
+      "value": 0.0017912106571083373,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[1]/disc_vs_fd/dd",
+      "value": 0.0011522413298611102,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[2]/disc_vs_fd/stt",
+      "value": 0.00045270066839023254,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[2]/disc_vs_fd/p",
+      "value": 0.00044542873497082486,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[2]/disc_vs_fd/dd",
+      "value": 0.00028602166927372814,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[3]/disc_vs_fd/stt",
+      "value": 0.0001130010371639543,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[3]/disc_vs_fd/p",
+      "value": 0.0001112095942226045,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[3]/disc_vs_fd/dd",
+      "value": 7.137899262506624e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[4]/disc_vs_fd/stt",
+      "value": 0.0004963590598555969,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[4]/disc_vs_fd/p",
+      "value": 0.00047710474552796554,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[4]/disc_vs_fd/dd",
+      "value": 0.00032728257572975616,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[2]/td_vs_disc_by_cycle/4",
+      "value": 0.0003218333710592533,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[2]/td_vs_disc_by_cycle/14",
+      "value": 1.0195036558229019e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[4]/alpha",
+      "value": -0.05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "runs[4]/dt_over_T",
+      "value": 0.025,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/g13_timedomain.json",
+    "record_name": "g13_timedomain.json",
+    "record_sha256": "2334e097b529ae6854ba9da022e12b047ce2b2c49123a915e9ce281972f71559",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g13_timedomain.json",
+    "archive_reference_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

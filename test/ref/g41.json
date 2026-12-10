@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "gate": "g41",
+  "record": "g41_curved_lined_hydraulics.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "cases[1]/metrics/all_soil/pressure_induced/L2_percent",
+      "value": 0.0025240112812656194,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/all_soil/pressure_induced/maximum_percent",
+      "value": 0.009237972695569465,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/all_soil/relative_vector_induced/L2_percent",
+      "value": 0.8759560942752342,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/metrics/all_soil/relative_vector_induced/maximum_percent",
+      "value": 1.07078560927377,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/balance/closure",
+      "value": 2.3512368988383443e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[1]/balance/face_jump",
+      "value": 6.145329740524655e-25,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/all_soil/pressure_induced/L2_percent",
+      "value": 0.0024767865615312685,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/all_soil/pressure_induced/maximum_percent",
+      "value": 0.006417044713810948,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/all_soil/relative_vector_induced/L2_percent",
+      "value": 0.7244765617130232,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/metrics/all_soil/relative_vector_induced/maximum_percent",
+      "value": 0.879760195735103,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/balance/closure",
+      "value": 6.482767511686369e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[3]/balance/face_jump",
+      "value": 5.329651455642393e-25,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/metrics/all_soil/pressure_induced/L2_percent",
+      "value": 0.002525289484607606,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/metrics/all_soil/pressure_induced/maximum_percent",
+      "value": 0.006678708050649316,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/metrics/all_soil/relative_vector_induced/L2_percent",
+      "value": 0.7264809603274169,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/metrics/all_soil/relative_vector_induced/maximum_percent",
+      "value": 0.8522941233390303,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/balance/closure",
+      "value": 3.816649824612194e-10,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "cases[5]/balance/face_jump",
+      "value": 6.898906552594255e-25,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/wall_hydraulics_20261012/evidence/pw_20261012T052332_92521/results/runs/20261012T052336700_24109/g41_curved_lined_hydraulics.json",
+    "record_name": "g41_curved_lined_hydraulics.json",
+    "record_sha256": "850b2ebed37da459ecaec1fc3d300ffefe1f9e94d43288012d7afb889d337ab2",
+    "catalog_commit": "28ef661",
+    "baseline_class": "later qualification",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "completion_receipt": "results/wall_hydraulics_20261012/evidence/pw_20261012T052332_92521/results/runs/20261012T052336700_24109/summary.json",
+    "completion_status": "PASS",
+    "completion_gate_key": "g41",
+    "record_run_provenance": "results/wall_hydraulics_20261012/evidence/pw_20261012T052332_92521/results/runs/20261012T052336700_24109/provenance.json",
+    "provenance_note": "Catalog commit is not asserted equal to execution commit; retain actual source hashes and execution receipts.",
+    "case_count": 5,
+    "invalid_historical_observer_fields": [
+      "gradient_implied_relative_induced",
+      "strong_fluid_momentum",
+      "coupled_field_qualification"
+    ]
+  },
+  "case_identity_contract": [
+    {
+      "h": 0.05,
+      "nt": 32
+    },
+    {
+      "h": 0.025,
+      "nt": 32
+    },
+    {
+      "h": 0.0125,
+      "nt": 32
+    },
+    {
+      "h": 0.05,
+      "nt": 64
+    },
+    {
+      "h": 0.025,
+      "nt": 64
+    }
+  ],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

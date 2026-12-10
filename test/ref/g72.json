@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gate": "g72",
+  "record": "g72_relative_unknowns.json",
+  "rtol": 1e-8,
+  "entries": [
+    {"path": "undrained_kD1e-12/pairs", "value": 29931, "rtol": 0, "atol": 0},
+    {"path": "undrained_kD1e-6/pairs", "value": 29931, "rtol": 0, "atol": 0},
+    {"path": "production/pairs", "value": 29931, "rtol": 0, "atol": 0}
+  ],
+  "case_identity_contract": [],
+  "source": {
+    "baseline_class": "new gate, first reference (plan of 10 November 2026, Phase 1)",
+    "host": "reference computer",
+    "run_id": "20261111T065610811_864515",
+    "record_sha256_note": "values copied from that run's g72_relative_unknowns.json (G72 PASS, regression disabled for its first run)",
+    "commit": "a83ac2f"
+  },
+  "scope": "Numerical regression of the deterministic structure only (number of relative W-U pairs). The gate's assertions (backward error at round-off, agreement with the absolute form within 1e-7) are its physical/algebraic checks; backward errors and round-off differences are not frozen because they are machine-dependent."
+}

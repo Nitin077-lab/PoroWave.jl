@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "gate": "g8",
+  "record": "g8_radial.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "refinement[1]/p_wall_err_over_induced",
+      "value": 8.504308506743001e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "refinement[2]/p_wall_err_over_induced",
+      "value": 2.0156687882060322e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "refinement[3]/p_wall_err_over_induced",
+      "value": 4.053425198265044e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "refinement[4]/p_wall_err_over_induced",
+      "value": 2.5631795798528605e-06,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "refinement[1]/ur_wall_err_over_induced",
+      "value": 5.304476917366228e-07,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "refinement[1]/moment_err_rel",
+      "value": 1.6490092514395626e-05,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "refinement[4]/moment_err_rel",
+      "value": 6.077559213419313e-08,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "refinement[1]/thrust_err_rel",
+      "value": 2.4556149644723945e-09,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-08
+    },
+    {
+      "path": "refinement[1]/p_wall[1]",
+      "value": -56477.85006104653,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "refinement[1]/p_wall[2]",
+      "value": -17.259724031857548,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "refinement[1]/N[1]",
+      "value": 111997.1593359487,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "refinement[1]/dofs",
+      "value": 14080,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "refinement[4]/dofs",
+      "value": 23776,
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "path": "reference/p_wall[1]",
+      "value": -56477.84606704817,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "reference/p_wall[2]",
+      "value": -17.262779890215903,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "reference/thrust[1]",
+      "value": 111997.1596109706,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "reference/moment[1]",
+      "value": -46.641117506201944,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "reference/ur_wall[1]",
+      "value": 7.965715743833732e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "reference/p_incident_wall[1]",
+      "value": -56421.406444066095,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/g8_radial.json",
+    "record_name": "g8_radial.json",
+    "record_sha256": "aba9cddee51a623295a02a146485d8e6f1585b27a4030df90ec75d3ccd7f4ad6",
+    "baseline_class": "Reference execution 2026-10-11",
+    "historical_run_id": "20261011T225707117_4120493",
+    "historical_provenance": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/provenance.json",
+    "historical_provenance_sha256": "796ed7f4ba006bd2d9de4d27daa2973e606633b87c5ee88107508ab986f48a17",
+    "historical_summary": "results/foundation_20261011/regression_main/v2/results/runs/20261011T225707117_4120493/summary.json",
+    "historical_summary_sha256": "250b3f9d283ec729b8bfd081f5af503bc9d2175e018c65d0238034b6637a1d9c",
+    "historical_gate_status": "PASS",
+    "completion_receipt": "results/foundation_20261011/regression_main/v2/regression.exit",
+    "completion_receipt_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "completion_status": "0",
+    "record_witness": "qualification/dual_baseline_20261014/witnesses/g8/g8_radial.json",
+    "record_provenance_witness": "qualification/dual_baseline_20261014/witnesses/regression_main_v2/provenance.json",
+    "completion_witness": "qualification/dual_baseline_20261014/witnesses/regression_main_v2/exit_status.txt",
+    "summary_witness": "qualification/dual_baseline_20261014/witnesses/regression_main_v2/summary.json",
+    "published_reference": "test/ref/g8.json",
+    "published_reference_sha256": "55f45cb081769795aa017aee85643f48bcd5057c1981bd63a88e3df70e4c5b19",
+    "compatibility_contract": "qualification/dual_baseline_20261014/CONTRACT.json",
+    "scope_note": "Human-approved canonical numerical release baseline; original published family remains separate. Historical artifact only, not candidate seeded or independent continuum accuracy."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

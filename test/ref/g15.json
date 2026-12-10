@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "gate": "g15",
+  "record": "probe_strength.json",
+  "rtol": 1e-08,
+  "entries": [
+    {
+      "path": "P1_modes/production_1Hz/kappa_fast[1]",
+      "value": 1.4420534490295963e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/production_1Hz/kappa_slow[1]",
+      "value": 0.0033075432710965246,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/production_1Hz/kappa_slow[2]",
+      "value": 176.8081659516374,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/production_1Hz/strong_residual[1]",
+      "value": 3.498779903255514e-13,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-11
+    },
+    {
+      "path": "P1_modes/production_1Hz/generic_eigen_rel",
+      "value": 1.5963217585050015e-07,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-10
+    },
+    {
+      "path": "P1_modes/production_1Hz/fast_vs_gassmann_rel",
+      "value": 3.482200448410294e-06,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/production_1Hz/slow_vs_diffusive_rel",
+      "value": 1.8706959903652323e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/no_drag_limit/c_fast",
+      "value": 1834.8153416712273,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/no_drag_limit/c_slow",
+      "value": 109.20695946632215,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/no_drag_limit/rel_diff_vs_undamped",
+      "value": 5.3368916463820314e-05,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P1_modes/production_kD1e-12/strong_residual[1]",
+      "value": 8.562866229663208e-14,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-11
+    },
+    {
+      "path": "P2_rayleigh/scan[1]/k[1]",
+      "value": 0.009469587843491388,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P2_rayleigh/scan[1]/k_over_ks",
+      "value": 1.046896961010844,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P2_rayleigh/scan[56]/k[1]",
+      "value": 8.915594406303741,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P2_rayleigh/scan[56]/k_over_ks",
+      "value": 1.0811586760401029,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P2_rayleigh/surface_check_drained_kD1.0e-5/p_over_p_at_depth",
+      "value": 1.3832884442873968e-13,
+      "rtol": 1e-08,
+      "atol": 0,
+      "draft_absolute_floor_not_adopted": 1e-12
+    },
+    {
+      "path": "P3_mms_extremes/w_over_wc_2e-5/rate_U",
+      "value": 3.0113658904791207,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P3_mms_extremes/w_over_wc_2e-5/rate_W",
+      "value": 2.9620653386178017,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P3_mms_extremes/w_over_wc_2e-5/rate_p",
+      "value": 2.094861263439433,
+      "rtol": 1e-08,
+      "atol": 0
+    },
+    {
+      "path": "P3_mms_extremes/w_over_wc_2e3/rate_U",
+      "value": 3.025504518560483,
+      "rtol": 1e-08,
+      "atol": 0
+    }
+  ],
+  "source": {
+    "record": "results/probe_strength.json",
+    "record_name": "probe_strength.json",
+    "record_sha256": "92a27744e25eb385cdae1471381d8314ede1689d8e0bf7180c33fea26b242192",
+    "catalog_commit": "bf8bddd",
+    "baseline_class": "published v0.1.1 root",
+    "scope_note": "Archived numeric regression; not blanket physical acceptance.",
+    "archive_reference_record": "results/foundation_20261011/reporting_fix/20261011T230835068_4124853/probe_strength.json",
+    "archive_reference_provenance": "results/foundation_20261011/reporting_fix/20261011T230835068_4124853/provenance.json",
+    "archive_reference_summary": "results/foundation_20261011/reporting_fix/20261011T230835068_4124853/summary.json",
+    "archive_reference_status": "PASS",
+    "record_run_provenance": null,
+    "provenance_note": "Published root has no embedded run receipt; separate archived Reference PASS is not asserted byte-identical."
+  },
+  "case_identity_contract": [],
+  "scope": "Numerical regression only; archive replay is not a fresh scientific gate pass"
+}

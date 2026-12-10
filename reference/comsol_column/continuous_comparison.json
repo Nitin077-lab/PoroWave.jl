@@ -1,0 +1,443 @@
+{
+    "records": [
+        {
+            "base_discharge_mps_abs": 3.9516410105298804e-12,
+            "elements": 200,
+            "native_reaction_energy_audit": {
+                "reference_boundary_power_W_per_m2": 1.7922919227295567e-11,
+                "reaction_power_W_per_m2": 1.7922912270707976e-11,
+                "Darcy_vs_reference_relative": 2.954810446097494e-8,
+                "native_quadrature_Darcy_W_per_m2": 1.7922918697707278e-11,
+                "reaction_Darcy_relative_defect": 3.585911095214085e-7,
+                "reaction_vs_integrated_momentum_relative": 2.8298390750071613e-12,
+                "csv_sha256": "6f6b801b84ce1e437a850f91a1c7cbb2c00e2f89816b11b5bdc1a17b0a0d5c87"
+            },
+            "sampled_power_relative_defect": 19.34225771769735,
+            "darcy_power_W_per_m2": 1.7922149071336926e-11,
+            "top_p_Pa_abs": 0,
+            "comsol_vs_column_reference": {
+                "solid_displacement": {
+                    "reference_peak": 1.0028910548202499e-6,
+                    "relative_L2": 4.364270417824297e-9,
+                    "peak_normalized_error": 8.736223220573765e-8
+                },
+                "total_normal_stress": {
+                    "reference_peak": 1.6395340319130913,
+                    "relative_L2": 1.0914293934471944e-5,
+                    "peak_normalized_error": 0.0001774238180885832
+                },
+                "pore_pressure": {
+                    "reference_peak": 1.6281756384828778,
+                    "relative_L2": 2.161600186937794e-6,
+                    "peak_normalized_error": 2.504235672258887e-5
+                },
+                "relative_discharge": {
+                    "reference_peak": 4.56990432684173e-11,
+                    "relative_L2": 0.0033439875816391592,
+                    "peak_normalized_error": 0.08647097899418273
+                }
+            },
+            "csv_sha256": "f3e8cece4bd8c2f1803b4e1b7b7bfc043e5f9126c1fbfd263ecf6d4e633c5f4b",
+            "case": "drained",
+            "boundary_power_W_per_m2": 3.6457697526412597e-10,
+            "top_discharge_mps_abs": 4.28632093810026e-11,
+            "top_total_stress_Pa_abs": 9.350747036499645e-12
+        },
+        {
+            "base_discharge_mps_abs": 1.2452441007968282e-12,
+            "elements": 400,
+            "native_reaction_energy_audit": {
+                "reference_boundary_power_W_per_m2": 1.7922919227295567e-11,
+                "reaction_power_W_per_m2": 1.792292073569772e-11,
+                "Darcy_vs_reference_relative": 2.208701722800964e-9,
+                "native_quadrature_Darcy_W_per_m2": 1.7922919187709185e-11,
+                "reaction_Darcy_relative_defect": 8.636921915029829e-8,
+                "reaction_vs_integrated_momentum_relative": 3.165621681744978e-11,
+                "csv_sha256": "4cd9dc4eaf462ea6ce9ad9c3ebf25c0b1bed0202b03fef23991d618cc70b3cfd"
+            },
+            "sampled_power_relative_defect": 8.667200313196824,
+            "darcy_power_W_per_m2": 1.7923370240119857e-11,
+            "top_p_Pa_abs": 0,
+            "comsol_vs_column_reference": {
+                "solid_displacement": {
+                    "reference_peak": 1.0028910548202499e-6,
+                    "relative_L2": 1.2364025602727772e-10,
+                    "peak_normalized_error": 2.3948913452176745e-9
+                },
+                "total_normal_stress": {
+                    "reference_peak": 1.6395340319130913,
+                    "relative_L2": 4.2679828231462645e-6,
+                    "peak_normalized_error": 5.592692507479028e-5
+                },
+                "pore_pressure": {
+                    "reference_peak": 1.6281756384828778,
+                    "relative_L2": 6.109166696363887e-8,
+                    "peak_normalized_error": 6.844048529705291e-7
+                },
+                "relative_discharge": {
+                    "reference_peak": 4.56990432684173e-11,
+                    "relative_L2": 0.0012855287262714392,
+                    "peak_normalized_error": 0.02724880023146082
+                }
+            },
+            "csv_sha256": "2a3d2a7d53a99ab9a7c0a3fc3f268fc216f72c84a795bc699d5d45a481e12ceb",
+            "case": "drained",
+            "boundary_power_W_per_m2": 1.732688103988293e-10,
+            "top_discharge_mps_abs": 4.286320861312145e-11,
+            "top_total_stress_Pa_abs": 2.3874686931696003e-12
+        },
+        {
+            "base_discharge_mps_abs": 3.4999470080413254e-13,
+            "elements": 800,
+            "native_reaction_energy_audit": {
+                "reference_boundary_power_W_per_m2": 1.7922919227295567e-11,
+                "reaction_power_W_per_m2": 1.7922917811230003e-11,
+                "Darcy_vs_reference_relative": 1.9916178627474793e-9,
+                "native_quadrature_Darcy_W_per_m2": 1.792291919159996e-11,
+                "reaction_Darcy_relative_defect": 7.701702737234742e-8,
+                "reaction_vs_integrated_momentum_relative": 4.850735679461004e-10,
+                "csv_sha256": "cc24f723fb8dd43677e759ea041ce23e4b7ace2cde608c42218e5d638d5a978a"
+            },
+            "sampled_power_relative_defect": 2.8160206874858345,
+            "darcy_power_W_per_m2": 1.7923775032174165e-11,
+            "top_p_Pa_abs": 0,
+            "comsol_vs_column_reference": {
+                "solid_displacement": {
+                    "reference_peak": 1.0028910548202499e-6,
+                    "relative_L2": 5.989751324192368e-12,
+                    "peak_normalized_error": 5.921818290916635e-11
+                },
+                "total_normal_stress": {
+                    "reference_peak": 1.6395340319130913,
+                    "relative_L2": 1.4347168508976835e-6,
+                    "peak_normalized_error": 1.5721780167666158e-5
+                },
+                "pore_pressure": {
+                    "reference_peak": 1.6281756384828778,
+                    "relative_L2": 2.9550190123275005e-9,
+                    "peak_normalized_error": 1.6674091351679077e-8
+                },
+                "relative_discharge": {
+                    "reference_peak": 4.56990432684173e-11,
+                    "relative_L2": 0.0004318100924437126,
+                    "peak_normalized_error": 0.00765868770479116
+                }
+            },
+            "csv_sha256": "1c17fa783ab6f1e9e80c773e89b2276c066b08b6324af946fdab383bbec03d46",
+            "case": "drained",
+            "boundary_power_W_per_m2": 6.839749632061869e-11,
+            "top_discharge_mps_abs": 4.2863208453478214e-11,
+            "top_total_stress_Pa_abs": 7.959266766164948e-13
+        },
+        {
+            "local_sum_abs_defect_m2": 9.964868555135869e-14,
+            "porowave_mesh_level": 1,
+            "elements": 115,
+            "local_closure": 0.010414248059622122,
+            "porowave_vs_reference_L2_errors": {
+                "solid_displacement": 4.4976191056361173e-11,
+                "total_normal_stress": 8.751750610756662e-8,
+                "pore_pressure": 2.718347540207463e-7,
+                "relative_discharge": 0.0001958369886305487
+            },
+            "porowave_vs_reference_peak_errors": {
+                "solid_displacement": 4.4411054531442244e-10,
+                "total_normal_stress": 2.058469913345059e-7,
+                "pore_pressure": 3.2134120849445775e-6,
+                "relative_discharge": 0.0027229071627631243
+            },
+            "local_sum_abs_storage_m2": 4.811768647486153e-12,
+            "case": "drained",
+            "local_sum_abs_outward_m2": 4.756726838780805e-12,
+            "algebraic_physical_power_error": 6.793397224552865e-9,
+            "porowave_vs_comsol800_fixed_reference_peak_differences": {
+                "solid_displacement": 4.51734735900978e-10,
+                "total_normal_stress": 1.572189074966353e-5,
+                "pore_pressure": 3.2137811512634183e-6,
+                "relative_discharge": 0.007658687704869624
+            },
+            "global_defect_m2_abs": 4.104581591443771e-21
+        },
+        {
+            "local_sum_abs_defect_m2": 1.8198320698262046e-13,
+            "porowave_mesh_level": 2,
+            "elements": 230,
+            "local_closure": 0.01891841475893536,
+            "porowave_vs_reference_L2_errors": {
+                "solid_displacement": 4.124650636112234e-12,
+                "total_normal_stress": 2.1857477419246427e-8,
+                "pore_pressure": 9.014867364372105e-8,
+                "relative_discharge": 8.172775514012854e-5
+            },
+            "porowave_vs_reference_peak_errors": {
+                "solid_displacement": 5.2897915030542796e-11,
+                "total_normal_stress": 5.0490143404513687e-8,
+                "pore_pressure": 8.11478011149004e-7,
+                "relative_discharge": 0.0012734120651313873
+            },
+            "local_sum_abs_storage_m2": 4.8168393830256936e-12,
+            "case": "drained",
+            "local_sum_abs_outward_m2": 4.802529327382135e-12,
+            "algebraic_physical_power_error": 2.9804296069720317e-9,
+            "porowave_vs_comsol800_fixed_reference_peak_differences": {
+                "solid_displacement": 6.537945262665305e-11,
+                "total_normal_stress": 1.5721791106793505e-5,
+                "pore_pressure": 8.118354452335172e-7,
+                "relative_discharge": 0.007658687704869624
+            },
+            "global_defect_m2_abs": 9.310695776915925e-22
+        },
+        {
+            "local_sum_abs_defect_m2": 1.1210894840345297e-13,
+            "porowave_mesh_level": 4,
+            "elements": 460,
+            "local_closure": 0.01163833268678979,
+            "porowave_vs_reference_L2_errors": {
+                "solid_displacement": 6.14879996868504e-13,
+                "total_normal_stress": 5.483527765337875e-9,
+                "pore_pressure": 2.1510322158025387e-8,
+                "relative_discharge": 2.7763038529333717e-5
+            },
+            "porowave_vs_reference_peak_errors": {
+                "solid_displacement": 6.03324968960199e-12,
+                "total_normal_stress": 1.2524570166214893e-8,
+                "pore_pressure": 2.050703888674198e-7,
+                "relative_discharge": 0.0003746855732988152
+            },
+            "local_sum_abs_storage_m2": 4.818177602777446e-12,
+            "case": "drained",
+            "local_sum_abs_outward_m2": 4.814555145161903e-12,
+            "algebraic_physical_power_error": 7.679790381517008e-9,
+            "porowave_vs_comsol800_fixed_reference_peak_differences": {
+                "solid_displacement": 5.992163721905055e-11,
+                "total_normal_stress": 1.572178175928808e-5,
+                "pore_pressure": 2.0542238576401077e-7,
+                "relative_discharge": 0.007658687704869624
+            },
+            "global_defect_m2_abs": 2.7120630551924357e-21
+        },
+        {
+            "base_discharge_mps_abs": 3.951641009660819e-12,
+            "elements": 200,
+            "native_reaction_energy_audit": {
+                "reference_boundary_power_W_per_m2": 1.7875046613789415e-11,
+                "reaction_power_W_per_m2": 1.7875042379314925e-11,
+                "Darcy_vs_reference_relative": 5.953966821029837e-8,
+                "native_quadrature_Darcy_W_per_m2": 1.787504554951507e-11,
+                "reaction_Darcy_relative_defect": 1.7735340232744794e-7,
+                "reaction_vs_integrated_momentum_relative": 3.868985163074294e-12,
+                "csv_sha256": "d41fdaf09104fcf782a7373aeed813b36bb94f7770400cb3f344686ea731b6cc"
+            },
+            "sampled_power_relative_defect": 38.8320110673306,
+            "darcy_power_W_per_m2": 1.78735018116724e-11,
+            "top_p_Pa_abs": 0.003159113883610568,
+            "comsol_vs_column_reference": {
+                "solid_displacement": {
+                    "reference_peak": 1.0028931865260782e-6,
+                    "relative_L2": 6.180939787339014e-9,
+                    "peak_normalized_error": 8.76146520261663e-8
+                },
+                "total_normal_stress": {
+                    "reference_peak": 1.639534047152216,
+                    "relative_L2": 1.5457473735796276e-5,
+                    "peak_normalized_error": 0.00017793682642654825
+                },
+                "pore_pressure": {
+                    "reference_peak": 1.628175653657833,
+                    "relative_L2": 3.061386536461497e-6,
+                    "peak_normalized_error": 2.5114755456431207e-5
+                },
+                "relative_discharge": {
+                    "reference_peak": 4.582807143505829e-11,
+                    "relative_L2": 0.004742291836328258,
+                    "peak_normalized_error": 0.08647680554849602
+                }
+            },
+            "csv_sha256": "4d48037639164cd3621b3e0b77d9ae153ecf48b0ce50fbc9ec671696489498b9",
+            "case": "sealed",
+            "boundary_power_W_per_m2": 7.119375219744886e-10,
+            "top_discharge_mps_abs": 3.963065221722279e-12,
+            "top_total_stress_Pa_abs": 0.000291733485168503
+        },
+        {
+            "base_discharge_mps_abs": 1.245244100098561e-12,
+            "elements": 400,
+            "native_reaction_energy_audit": {
+                "reference_boundary_power_W_per_m2": 1.7875046613789415e-11,
+                "reaction_power_W_per_m2": 1.7875047688489767e-11,
+                "Darcy_vs_reference_relative": 4.426749444029281e-9,
+                "native_quadrature_Darcy_W_per_m2": 1.7875046534661062e-11,
+                "reaction_Darcy_relative_defect": 6.454968955982917e-8,
+                "reaction_vs_integrated_momentum_relative": 3.045353420982e-11,
+                "csv_sha256": "81779642059c71635dc6d6f9ddb6c13da16ad50fe163b5f0fafdb69e381b8afb"
+            },
+            "sampled_power_relative_defect": 17.41843940069546,
+            "darcy_power_W_per_m2": 1.7875951175411277e-11,
+            "top_p_Pa_abs": 0.003159075129673856,
+            "comsol_vs_column_reference": {
+                "solid_displacement": {
+                    "reference_peak": 1.0028931865260782e-6,
+                    "relative_L2": 1.7510672835811143e-10,
+                    "peak_normalized_error": 2.4017866269149074e-9
+                },
+                "total_normal_stress": {
+                    "reference_peak": 1.639534047152216,
+                    "relative_L2": 6.044571057023365e-6,
+                    "peak_normalized_error": 5.608860057456145e-5
+                },
+                "pore_pressure": {
+                    "reference_peak": 1.628175653657833,
+                    "relative_L2": 8.652166650403575e-8,
+                    "peak_normalized_error": 6.863699879379809e-7
+                },
+                "relative_discharge": {
+                    "reference_peak": 4.582807143505829e-11,
+                    "relative_L2": 0.0018230786552311435,
+                    "peak_normalized_error": 0.027250637066099166
+                }
+            },
+            "csv_sha256": "30899a7115a66dfbae1d15bc1607a482c5665342d19eeddb422c94e1c09f77b4",
+            "case": "sealed",
+            "boundary_power_W_per_m2": 3.2924712345410334e-10,
+            "top_discharge_mps_abs": 1.2488441416610046e-12,
+            "top_total_stress_Pa_abs": 9.195917029904717e-5
+        },
+        {
+            "base_discharge_mps_abs": 3.4999470085979416e-13,
+            "elements": 800,
+            "native_reaction_energy_audit": {
+                "reference_boundary_power_W_per_m2": 1.7875046613789415e-11,
+                "reaction_power_W_per_m2": 1.7875046178009388e-11,
+                "Darcy_vs_reference_relative": 2.187463302667797e-9,
+                "native_quadrature_Darcy_W_per_m2": 1.7875046574688406e-11,
+                "reaction_Darcy_relative_defect": 2.219177539191597e-8,
+                "reaction_vs_integrated_momentum_relative": 4.804174932123106e-10,
+                "csv_sha256": "d890f61aefd630d892aa82723c899febb375462485316a0f73cc204bf945eb0e"
+            },
+            "sampled_power_relative_defect": 5.66139496400539,
+            "darcy_power_W_per_m2": 1.787676276977022e-11,
+            "top_p_Pa_abs": 0.003159072653539246,
+            "comsol_vs_column_reference": {
+                "solid_displacement": {
+                    "reference_peak": 1.0028931865260782e-6,
+                    "relative_L2": 8.462690514187934e-12,
+                    "peak_normalized_error": 5.963347777659111e-11
+                },
+                "total_normal_stress": {
+                    "reference_peak": 1.639534047152216,
+                    "relative_L2": 2.031886654367706e-6,
+                    "peak_normalized_error": 1.5766855530974224e-5
+                },
+                "pore_pressure": {
+                    "reference_peak": 1.628175653657833,
+                    "relative_L2": 4.154019086118541e-9,
+                    "peak_normalized_error": 1.7010136517151273e-8
+                },
+                "relative_discharge": {
+                    "reference_peak": 4.582807143505829e-11,
+                    "relative_L2": 0.0006123738772690919,
+                    "peak_normalized_error": 0.007659204011210694
+                }
+            },
+            "csv_sha256": "28535adb897fb118e4d02c6278abdf4b9fd5925879f17581eed450020ba181c8",
+            "case": "sealed",
+            "boundary_power_W_per_m2": 1.1908417748726637e-10,
+            "top_discharge_mps_abs": 3.510065480986134e-13,
+            "top_total_stress_Pa_abs": 2.5850296459478167e-5
+        },
+        {
+            "local_sum_abs_defect_m2": 1.9938921344040848e-13,
+            "porowave_mesh_level": 1,
+            "elements": 115,
+            "local_closure": 0.010413551294338517,
+            "porowave_vs_reference_L2_errors": {
+                "solid_displacement": 6.303071762418007e-11,
+                "total_normal_stress": 8.751750516165873e-8,
+                "pore_pressure": 3.74847594900393e-7,
+                "relative_discharge": 0.0002777128729773084
+            },
+            "porowave_vs_reference_peak_errors": {
+                "solid_displacement": 4.4538957581487456e-10,
+                "total_normal_stress": 2.058468256843962e-7,
+                "pore_pressure": 3.2226012435456614e-6,
+                "relative_discharge": 0.002722923111167739
+            },
+            "local_sum_abs_storage_m2": 9.628666865815213e-12,
+            "case": "sealed",
+            "local_sum_abs_outward_m2": 9.518424054917026e-12,
+            "algebraic_physical_power_error": 1.0231530707199068e-8,
+            "porowave_vs_comsol800_fixed_reference_peak_differences": {
+                "solid_displacement": 4.5398174811607905e-10,
+                "total_normal_stress": 1.5766858174239856e-5,
+                "pore_pressure": 3.222605404096615e-6,
+                "relative_discharge": 0.00765920400111131
+            },
+            "global_defect_m2_abs": 1.2296268208385283e-21
+        },
+        {
+            "local_sum_abs_defect_m2": 3.640556912050293e-13,
+            "porowave_mesh_level": 2,
+            "elements": 230,
+            "local_closure": 0.01891296125666398,
+            "porowave_vs_reference_L2_errors": {
+                "solid_displacement": 5.583113015463495e-12,
+                "total_normal_stress": 2.1857480390884615e-8,
+                "pore_pressure": 1.2577093022210464e-7,
+                "relative_discharge": 0.00011590213388261837
+            },
+            "porowave_vs_reference_peak_errors": {
+                "solid_displacement": 5.3072451485353876e-11,
+                "total_normal_stress": 5.048977185285582e-8,
+                "pore_pressure": 8.138217705843519e-7,
+                "relative_discharge": 0.0012735427088570238
+            },
+            "local_sum_abs_storage_m2": 9.63883010588284e-12,
+            "case": "sealed",
+            "local_sum_abs_outward_m2": 9.61017518020129e-12,
+            "algebraic_physical_power_error": 1.7734957301757886e-9,
+            "porowave_vs_comsol800_fixed_reference_peak_differences": {
+                "solid_displacement": 6.621896671380888e-11,
+                "total_normal_stress": 1.576685560473914e-5,
+                "pore_pressure": 8.138232256030228e-7,
+                "relative_discharge": 0.00765920400111131
+            },
+            "global_defect_m2_abs": 5.044167325925724e-22
+        },
+        {
+            "local_sum_abs_defect_m2": 2.242881382218824e-13,
+            "porowave_mesh_level": 4,
+            "elements": 460,
+            "local_closure": 0.011635753041051449,
+            "porowave_vs_reference_L2_errors": {
+                "solid_displacement": 8.358713453880178e-13,
+                "total_normal_stress": 5.483527704141686e-9,
+                "pore_pressure": 2.996134424054514e-8,
+                "relative_discharge": 3.937047462620395e-5
+            },
+            "porowave_vs_reference_peak_errors": {
+                "solid_displacement": 6.3278834895851865e-12,
+                "total_normal_stress": 1.2524511407945752e-8,
+                "pore_pressure": 2.0564908021458861e-7,
+                "relative_discharge": 0.00037468955576055004
+            },
+            "local_sum_abs_storage_m2": 9.641513771047876e-12,
+            "case": "sealed",
+            "local_sum_abs_outward_m2": 9.63425956571718e-12,
+            "algebraic_physical_power_error": 4.249735603617308e-9,
+            "porowave_vs_comsol800_fixed_reference_peak_differences": {
+                "solid_displacement": 6.058537965928022e-11,
+                "total_normal_stress": 1.5766863422057024e-5,
+                "pore_pressure": 2.0564921417481339e-7,
+                "relative_discharge": 0.00765920400111131
+            },
+            "global_defect_m2_abs": 2.0041592479565318e-21
+        }
+    ],
+    "checks": {
+        "drained_comsol_reaction_Darcy_below_0.01percent": true,
+        "sealed_all_fields_below_one_percent": true,
+        "sealed_comsol_reaction_Darcy_below_0.01percent": true,
+        "drained_all_fields_below_one_percent": true
+    },
+    "scope": "Custom COMSOL 1D u-p weak form, not native pelw. Exp(+iwt) amplitudes conjugated. Fixed 801-point comparison to continuum column; PoroWave runs remote. Gradient-sampled power has quadrature and natural-boundary derivative error. Native reaction power is checked separately. This does not establish tunnel energy or elementwise conservation."
+}
