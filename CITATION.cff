@@ -4,6 +4,8 @@ title: "PoroWave"
 abstract: "Frequency domain finite element program for undrained and partially drained seismic analysis of lined openings in saturated ground (complete Biot equations, exact saturated free field of body and Rayleigh waves, poroelastic perfectly matched layers, liners of any smooth shape and water condition, equivalent-linear soil)."
 type: software
 version: 1.0.0
+doi: "10.5281/zenodo.25032740"
+date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/Nitin077-lab/PoroWave.jl"
 authors:

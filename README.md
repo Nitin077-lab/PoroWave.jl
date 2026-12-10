@@ -1,6 +1,9 @@
 <p align="center">
   <img src="docs/brand/porowave-2d-horizontal-color.svg" alt="PoroWave 2D" width="560">
 </p>
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25032740"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25032740.svg" alt="DOI 10.5281/zenodo.25032740"></a>
+</p>
 
 # PoroWave
 
